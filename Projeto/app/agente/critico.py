@@ -1,5 +1,6 @@
 """Crítico: congela a primeira revisão humana e mede o agente."""
 
+import logging
 from datetime import datetime
 
 from sqlalchemy import func
@@ -14,6 +15,8 @@ from app.models.models import (
     RegraVocabulario,
     SugestaoNormalizacao,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def congelar_primeira_revisao(
@@ -35,6 +38,25 @@ def acertou(sugerido_id: int, primeira_canonico_id: int | None) -> bool:
     return sugerido_id == primeira_canonico_id
 
 
+def status_dos_ciclos(cliente_caso_id: int, ciclos: list[CicloAgente]) -> list[str]:
+    """Status de leitura de cada ciclo, sem gravar: `em_andamento` que não é
+    dono da trava é um worker que morreu (`interrompida`)."""
+    status = [ciclo.status for ciclo in ciclos]
+    if "em_andamento" not in status:
+        return status
+    try:
+        dono = trava_normalizacao.task_em_andamento(cliente_caso_id)
+    except Exception:  # noqa: BLE001
+        # Fail-open: sem Redis as métricas saem com o status gravado.
+        logger.warning("Agente: trava indisponível nas métricas do caso %s", cliente_caso_id, exc_info=True)
+        return status
+    return [
+        "interrompida" if ciclo.status == "em_andamento" and (dono is None or ciclo.task_id != dono)
+        else ciclo.status
+        for ciclo in ciclos
+    ]
+
+
 def metricas(db: Session, cliente_caso_id: int) -> dict:
     """Formato de `MetricasAgente` (web/src/api/tipos.ts)."""
     ciclos_recentes = (
@@ -44,15 +66,9 @@ def metricas(db: Session, cliente_caso_id: int) -> dict:
         .limit(100)
         .all()
     )
-    dono = None
-    if any(ciclo.status == "em_andamento" for ciclo in ciclos_recentes):
-        dono = trava_normalizacao.task_em_andamento(cliente_caso_id)
-
+    ciclos_recentes.reverse()
     ciclos = []
-    for ciclo in reversed(ciclos_recentes):
-        status = ciclo.status
-        if status == "em_andamento" and (dono is None or ciclo.task_id != dono):
-            status = "interrompida"
+    for ciclo, status in zip(ciclos_recentes, status_dos_ciclos(cliente_caso_id, ciclos_recentes)):
         ciclos.append(
             {
                 "id": ciclo.id,

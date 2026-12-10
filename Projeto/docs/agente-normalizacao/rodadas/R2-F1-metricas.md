@@ -29,6 +29,16 @@ trabalho precisa também do acerto da previsão (`canonico_previsto_id` contra
 `primeira_revisao_canonico_id`). A proposta é entregar esse número no script nesta rodada. Levá-lo à tela
 muda o tipo `MetricasAgente`, o que se decide com Rafael.
 
+## Regras da medição
+
+- **Acerto da previsão** (`acerto_previsao`): quando a pessoa rejeita a sugestão da IA e a regra previa
+  outro produto, não há como saber se a previsão estava certa. O caso sai de `revisadas` e entra em
+  `indeterminadas`. Se a previsão era o próprio produto rejeitado, conta como erro. Na avaliação, preferir
+  "corrigir" a "rejeitar" reduz as indeterminadas.
+- **Regras aprovadas** (`regras_aprovadas`): soma as `ativa` e as `desativada`, para desativar uma regra não
+  mudar o passado. Isso supõe que **só uma regra `ativa` pode ser desativada**: a R2-F3 recusa desativar
+  regra `proposta` (o caminho dela é rejeitar).
+
 ## Critérios de pronto
 
 - [ ] `pytest -v` verde, com `critico.metricas` fora de `NAO_IMPLEMENTADAS`.

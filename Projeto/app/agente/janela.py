@@ -19,10 +19,20 @@ def _get_redis() -> redis.Redis:
 def _chave(cliente_caso_id: int) -> str:
     return f"agente:janela:{cliente_caso_id}"
 
+
+def nova_marca() -> str:
+    return uuid4().hex
+
+
+def gravar(cliente_caso_id: int, marca: str) -> None:
+    """Torna `marca` a atual do caso."""
+    _get_redis().set(_chave(cliente_caso_id), marca, ex=TTL_JANELA)
+
+
 def registrar(cliente_caso_id: int) -> str:
     """Grava uma marca nova para o caso e a devolve."""
-    marca = uuid4().hex
-    _get_redis().set(_chave(cliente_caso_id), marca, ex=TTL_JANELA)
+    marca = nova_marca()
+    gravar(cliente_caso_id, marca)
     return marca
 
 

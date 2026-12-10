@@ -15,7 +15,7 @@ vocabulário (F3). Não há migration.
 ## Fluxo
 
 ```
-fim do envio  -> ganchos.ao_concluir_upload -> janela.registrar -> passo(UploadConcluido) -> Esperar
+fim do envio  -> ganchos.ao_concluir_upload -> passo(UploadConcluido) -> Esperar -> janela.gravar
 countdown     -> task agente_janela_expirou -> ganchos.ao_expirar_janela -> passo(JanelaExpirou)
                  -> nada | Esperar | FecharLote
 FecharLote    -> adquire a trava -> normalizar_produtos_pendentes(disparo="automatico")
@@ -40,7 +40,7 @@ Não depende de nada, então é o melhor começo.
 ### 2. Janela (`janela.py`)
 
 - Chave `agente:janela:{cliente_caso_id}`, com TTL de 24 h.
-- `registrar` grava um `uuid4().hex` e o devolve. `marca_atual` lê a chave.
+- `nova_marca` gera um `uuid4().hex`, `gravar` o torna o atual, `registrar` faz os dois e `marca_atual` lê.
 - Cliente Redis no mesmo padrão de `app/core/trava_normalizacao.py`.
 - Em `tests/conftest.py`, uma fixture `autouse` troca as duas funções por um dicionário.
 
@@ -69,7 +69,7 @@ Sem I/O. Com `modo == "desligado"` ou `disparo == "manual"`, as duas percepçõe
 | `JanelaExpirou` | marca diferente da atual | `[]` |
 | `JanelaExpirou` | `uploads_em_andamento` | `[]` (o fim daquele envio abre outra janela) |
 | `JanelaExpirou` | `normalizacao_em_andamento` | `Esperar(caso, janela_segundos, marca)` |
-| `JanelaExpirou` | nenhuma das anteriores | `FecharLote(caso)` |
+| `JanelaExpirou` | nenhuma das anteriores | `FecharLote(caso, marca)` |
 | demais | | `[]` (os ramos de decisão são da R2-F3) |
 
 ### 5. Atuadores (`atuadores.executar`)
@@ -78,7 +78,8 @@ Sem I/O. Com `modo == "desligado"` ou `disparo == "manual"`, as duas percepçõe
 - `FecharLote`: gera o `task_id`, adquire a trava e enfileira
   `normalizar_produtos_pendentes.apply_async(args=[caso], kwargs={"disparo": "automatico"}, task_id=task_id)`.
   Se o enfileiramento falhar, libera a trava. Se a trava já tiver dono (outro disparo entrou entre a leitura
-  do estado e este ponto), reagenda com `janela.marca_atual`.
+  do estado e este ponto), reagenda com a marca que expirou, que a ação carrega. Reagendar com a atual
+  criaria duas esperas para a mesma janela.
 - Ação que ainda não tem atuador levanta `NotImplementedError`, para não sumir em silêncio.
 - `app.workers.tasks` é importado **dentro** da função, porque `tasks` importa `ganchos`.
 
@@ -87,8 +88,9 @@ então são enfileiradas na hora. Quem acrescentar ação com escrita e fila (R2
 
 ### 6. Ganchos e task
 
-- `ganchos.ao_concluir_upload`: sai logo se o disparo for `manual` (sem tocar no Redis). Senão registra a
-  marca, carrega o estado, aplica essa marca no estado com `dataclasses.replace` e executa o `passo`.
+- `ganchos.ao_concluir_upload`: sai logo se o disparo for `manual` (sem tocar no Redis). Senão gera a
+  marca, carrega o estado, aplica essa marca no estado com `dataclasses.replace`, executa o `passo` e os
+  atuadores e **só então** grava a marca. Uma falha no meio deixa a janela anterior valendo.
 - `ganchos.ao_expirar_janela(cliente_caso_id, marca)`: gancho **novo**, com o mesmo decorador, que monta o
   estado em sessão própria, executa `passo(JanelaExpirou(...))` e os atuadores.
 - Em `app/workers/tasks.py`, só a task `agente_janela_expirou`, de uma linha, chamando o gancho. É a única

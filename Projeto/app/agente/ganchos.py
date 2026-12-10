@@ -111,11 +111,14 @@ def ao_concluir_upload(cliente_caso_id: int, lote_id: str) -> None:
     """Abre ou renova a janela automática após o último arquivo do lote."""
     if config.disparo() == "manual":
         return None
-    marca = janela.registrar(cliente_caso_id)
+    marca = janela.nova_marca()
     with SessionLocal() as db:
         estado = replace(carregar_estado(db, cliente_caso_id), marca_janela=marca)
         acoes = AgenteNormalizacao(estado).passo(UploadConcluido(cliente_caso_id, lote_id))
         atuadores_agente.executar(db, acoes)
+    # A marca só vale depois do agendamento: se algo falhar antes, a janela
+    # anterior continua de pé e ainda fecha o lote.
+    janela.gravar(cliente_caso_id, marca)
 
 
 @_gancho(_nada)

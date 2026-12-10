@@ -5,7 +5,7 @@ from uuid import uuid4
 
 from sqlalchemy.orm import Session
 
-from app.agente import config, janela
+from app.agente import config
 from app.agente.acoes import Acao, Esperar, FecharLote
 from app.core import trava_normalizacao
 
@@ -26,11 +26,10 @@ def executar(db: Session, acoes: Sequence[Acao]) -> None:
 
             task_id = uuid4().hex
             if not trava_normalizacao.adquirir(acao.cliente_caso_id, task_id):
-                marca = janela.marca_atual(acao.cliente_caso_id)
-                if marca is None:
-                    raise RuntimeError("Não há janela ativa para reagendar o fechamento do lote.")
+                # Com a marca que expirou, e não a atual: se um envio novo já
+                # abriu outra janela, esta task sai sem fazer nada.
                 agente_janela_expirou.apply_async(
-                    args=[acao.cliente_caso_id, marca],
+                    args=[acao.cliente_caso_id, acao.marca],
                     countdown=config.janela_segundos(),
                 )
                 continue

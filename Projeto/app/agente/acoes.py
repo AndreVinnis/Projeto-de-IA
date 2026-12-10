@@ -15,6 +15,7 @@ class Esperar:
 @dataclass(frozen=True)
 class FecharLote:
     cliente_caso_id: int
+    marca: str  # a que expirou: é com ela que se reagenda se a trava estiver ocupada
 
 
 @dataclass(frozen=True)

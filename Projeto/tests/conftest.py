@@ -119,8 +119,11 @@ class JanelaAgenteFalsa:
     def registrar(self, cliente_caso_id):
         self.sequencia += 1
         marca = f"marca-{self.sequencia}"
-        self.marcas[cliente_caso_id] = marca
+        self.gravar(cliente_caso_id, marca)
         return marca
+
+    def gravar(self, cliente_caso_id, marca):
+        self.marcas[cliente_caso_id] = marca
 
     def marca_atual(self, cliente_caso_id):
         return self.marcas.get(cliente_caso_id)
@@ -131,6 +134,7 @@ def janela_agente(monkeypatch):
     """Substitui o Redis da janela de espera por um dicionário previsível."""
     fake = JanelaAgenteFalsa()
     monkeypatch.setattr("app.agente.janela.registrar", fake.registrar)
+    monkeypatch.setattr("app.agente.janela.gravar", fake.gravar)
     monkeypatch.setattr("app.agente.janela.marca_atual", fake.marca_atual)
     return fake
 
