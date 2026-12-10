@@ -1,0 +1,41 @@
+# Produção: React em /, API em /api/*, mesma origem, HTTPS automático.
+# DOMINIO e EMAIL_ACME vêm do .env.prod (via docker-compose.prod.yml).
+{
+	email {$EMAIL_ACME}
+}
+
+{$DOMINIO} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Por padrão o Caddy descarta o X-Forwarded-For que vem do cliente e
+	# manda só o IP real da conexão -- é nele que a API confia
+	# (--forwarded-allow-ips no docker-compose.prod.yml). Não configurar
+	# trusted_proxies aqui sem rever isso.
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+
+	handle {
+		root * /srv
+
+		# Arquivos com hash no nome (vite build) podem ficar em cache para
+		# sempre; o resto (index.html) nunca, senão o usuário fica com a SPA
+		# antiga depois de um deploy.
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		@naoAssets not path /assets/*
+		header @naoAssets Cache-Control "no-cache"
+
+		# Rotas do React Router (ex.: /redefinir-senha) caem no index.html.
+		try_files {path} /index.html
+		file_server
+	}
+}

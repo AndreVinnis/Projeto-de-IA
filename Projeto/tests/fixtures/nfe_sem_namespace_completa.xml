@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NF-e sintética, layout 4.00, SEM xmlns (como alguns exportadores remontam o XML).
+     Dados fictícios: não é nota real. -->
+<nfeProc versao="4.00">
+  <NFe>
+    <infNFe Id="NFe25240812345678000199550010000004561234567895" versao="4.00">
+      <ide>
+        <cUF>25</cUF>
+        <cNF>23456789</cNF>
+        <natOp>DEVOLUCAO DE COMPRA PARA COMERCIALIZACAO</natOp>
+        <mod>55</mod>
+        <serie>1</serie>
+        <nNF>456</nNF>
+        <dhEmi>2024-08-10T14:32:10-03:00</dhEmi>
+        <tpNF>0</tpNF>
+        <idDest>1</idDest>
+        <tpAmb>1</tpAmb>
+        <finNFe>4</finNFe>
+        <NFref>
+          <refNFe>25240699999999000199550010000000111111111111</refNFe>
+        </NFref>
+        <NFref>
+          <refNFe>25240699999999000199550010000000222222222222</refNFe>
+        </NFref>
+      </ide>
+      <emit>
+        <CNPJ>12345678000199</CNPJ>
+        <xNome>FORNECEDOR EXEMPLO LTDA</xNome>
+        <enderEmit>
+          <xLgr>RUA DAS FLORES</xLgr>
+          <UF>PB</UF>
+        </enderEmit>
+        <CRT>3</CRT>
+      </emit>
+      <dest>
+        <CNPJ>98765432000188</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+        <indIEDest>1</indIEDest>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>CARRE01</cProd>
+          <cEAN>7891234567895</cEAN>
+          <xProd>CARRE SUINO SADIA CX C/20 KG</xProd>
+          <NCM>02032900</NCM>
+          <CFOP>1202</CFOP>
+          <uCom>CX</uCom>
+          <qCom>50.0000</qCom>
+          <vUnCom>266.0100000000</vUnCom>
+          <vProd>13300.50</vProd>
+          <cEANTrib>SEM GTIN</cEANTrib>
+          <uTrib>KG</uTrib>
+          <qTrib>1000.0000</qTrib>
+          <vUnTrib>13.3005000000</vUnTrib>
+          <indTot>1</indTot>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>SEMTRIB</cProd>
+          <xProd>ITEM SEM CAMPOS TRIBUTAVEIS</xProd>
+          <NCM>02032900</NCM>
+          <CFOP>1202</CFOP>
+          <uCom>UN</uCom>
+          <qCom>3.0000</qCom>
+          <vUnCom>10.0000000000</vUnCom>
+          <vProd>30.00</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>13330.50</vNF>
+        </ICMSTot>
+      </total>
+      <transp>
+        <modFrete>0</modFrete>
+        <transporta>
+          <CNPJ>11222333000181</CNPJ>
+          <xNome>TRANSPORTADORA EXEMPLO</xNome>
+        </transporta>
+        <veicTransp>
+          <placa>ABC1D23</placa>
+          <UF>PB</UF>
+        </veicTransp>
+      </transp>
+    </infNFe>
+  </NFe>
+</nfeProc>

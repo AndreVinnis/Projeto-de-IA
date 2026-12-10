@@ -1,0 +1,44 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    target-branch: main
+    schedule:
+      interval: weekly
+    groups:
+      pip-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /web
+    target-branch: main
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  # Imagens base dos Dockerfiles (python, node, caddy, digest incluído).
+  # As imagens mysql e redis do compose não são cobertas por este ecossistema.
+  # python e node ficam sem saltos de versão maior e menor: trocar a versão do
+  # Python/Node é decisão manual (o CI testa em Python 3.12 e o tests.yml não
+  # builda a imagem), então o Dependabot só atualiza o digest e os patches.
+  - package-ecosystem: docker
+    directory: /docker
+    target-branch: main
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: node
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: main
+    schedule:
+      interval: weekly
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]

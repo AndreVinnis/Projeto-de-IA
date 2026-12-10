@@ -1,0 +1,120 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.linkVoltar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cor-link);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.linkVoltar:hover {
+  text-decoration: underline;
+}
+
+.tituloComBadges {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+}
+
+.titulo {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--cor-texto);
+  margin: 0;
+}
+
+.mensagemErro {
+  color: var(--cor-erro);
+}
+
+.cardCabecalho {
+  min-width: 0;
+}
+
+/* Três colunas (dados da nota | série/data/arquivo | valor total). Grid em vez
+   de flex-wrap: a 1ª coluna encolhe (os valores longos quebram) e o valor total
+   fica sempre na linha de cima, no canto direito. Só empilha em tela estreita. */
+.colunasCabecalho {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) auto 1fr;
+  align-items: start;
+  gap: var(--espaco-5) 60px;
+}
+
+@media (max-width: 720px) {
+  .colunasCabecalho {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.colunaCabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  min-width: 0;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rotuloCampo {
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.valorCampo {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cor-texto);
+  /* A chave de acesso (44 dígitos) e nomes longos quebram em vez de alargar o card. */
+  overflow-wrap: anywhere;
+}
+
+.blocoValorTotal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  white-space: nowrap;
+  /* Canto superior direito do card; a margem negativa sobe um pouco, ainda
+     dentro do padding do Card (24px). */
+  justify-self: end;
+  margin-top: calc(-1 * var(--espaco-2));
+}
+
+.valorTotal {
+  line-height: 1.1;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--cor-texto);
+}
+
+.tituloSecao {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--cor-texto);
+  margin: 0 0 var(--espaco-2);
+}
+
+.naoNormalizado {
+  color: var(--cor-texto-secundario);
+  font-style: italic;
+}

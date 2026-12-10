@@ -1,0 +1,122 @@
+name: Testes
+
+on:
+  push:
+    # prod fica de fora: o push em prod só acontece pelo merge do PR main -> prod,
+    # que já rodou estes testes no gatilho pull_request, e o deploy-prod.yml
+    # chama os mesmos jobs de novo (workflow_call).
+    branches-ignore:
+      - main
+      - prod
+  pull_request:
+    branches:
+      - main
+      - prod
+  # Chamado pelo deploy-prod.yml, que roda exatamente os mesmos jobs.
+  workflow_call: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Configurar Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependências de sistema (mysqlclient)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends default-libmysqlclient-dev build-essential pkg-config
+
+      - name: Instalar dependências Python
+        run: pip install -r requirements-dev.txt
+
+      - name: Rodar testes
+        run: pytest -v
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Configurar Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Instalar dependências
+        working-directory: web
+        run: npm ci
+
+      - name: Checar tipos
+        working-directory: web
+        run: npx tsc --noEmit
+
+      - name: Build de produção
+        working-directory: web
+        run: npm run build
+
+  # Os testes rodam em SQLite e por isso não pegam erro de migration específico
+  # do MySQL (tipo de coluna, ALTER de enum, tamanho de índice). Migration é a
+  # parte irreversível do deploy, então ela roda aqui contra um MySQL real, na
+  # mesma tag do docker-compose.prod.yml (trocar nos dois), numa base vazia.
+  migrations:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0.46@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+        env:
+          MYSQL_ROOT_PASSWORD: root_teste_ci
+          MYSQL_DATABASE: nfe_ci
+          MYSQL_USER: nfe_ci
+          MYSQL_PASSWORD: senha_teste_ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      # Valores só de CI. A SECRET_KEY precisa ter 32+ caracteres: o
+      # app/core/config.py recusa subir sem chave forte, e o migrations/env.py
+      # importa settings.
+      DATABASE_URL: mysql+pymysql://nfe_ci:senha_teste_ci@127.0.0.1:3306/nfe_ci
+      SECRET_KEY: chave-de-teste-so-para-o-ci-com-mais-de-32-caracteres
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Configurar Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependências de sistema (mysqlclient)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends default-libmysqlclient-dev build-essential pkg-config
+
+      - name: Instalar dependências Python
+        run: pip install -r requirements.txt
+
+      - name: Aplicar migrations (base vazia)
+        run: alembic upgrade head
+
+      - name: Desfazer a última migration
+        run: alembic downgrade -1
+
+      - name: Aplicar de novo
+        run: alembic upgrade head

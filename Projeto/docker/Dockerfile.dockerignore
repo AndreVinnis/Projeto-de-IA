@@ -1,0 +1,36 @@
+# Usado só pelo docker/Dockerfile (o BuildKit procura <Dockerfile>.dockerignore
+# ao lado do Dockerfile e, se achar, usa no lugar do .dockerignore da raiz).
+# Separado porque a imagem do backend não precisa de web/ nem de frontend/, mas
+# o .dockerignore da raiz continua valendo para Dockerfile.caddy, .web e
+# .frontend, que precisam justamente dessas pastas.
+#
+# migrations/ e alembic.ini ficam de fora da lista de propósito: o serviço
+# `migrate` roda `alembic upgrade head` com esta imagem.
+
+# Segredos: sem isto o `COPY . .` embutiria o .env/.env.prod na imagem.
+.env
+.env.*
+!.env.example
+
+# Controle de versão, CI e ferramentas locais
+.git
+.github
+.gitignore
+.gitattributes
+.claude
+.vscode
+.idea
+.pytest_cache
+.venv
+venv
+**/__pycache__
+**/*.py[cod]
+
+# Fora do runtime do backend
+tests/
+frontend/
+web/
+docker-compose*.yml
+*.md
+requirements-dev.txt
+graphify-out/

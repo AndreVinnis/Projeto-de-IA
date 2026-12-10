@@ -1,0 +1,158 @@
+# Compose de DESENVOLVIMENTO. A imagem do backend roda como usuário `app`
+# (uid 10001, ver docker/Dockerfile). Um volume nfe_uploads criado antes dessa
+# mudança tem dono root e a API/worker não conseguem gravar nele. Correção
+# única, só para quem já tinha o volume:
+#
+#   docker compose run --rm --user root api chown -R 10001:10001 /tmp/nfe_uploads
+#
+# Volume novo herda o dono certo. Os testes (pytest) rodam fora do container:
+# a imagem não leva mais pytest (ver requirements-dev.txt).
+# Não mudar: o nome do projeto prefixa os volumes (leitodexml_db_data,
+# leitodexml_nfe_uploads). Trocar aqui aponta a stack para volumes novos e vazios.
+name: leitodexml
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-nfe_sistema}
+      MYSQL_USER: ${MYSQL_USER:-nfe_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-nfe_pass}
+      # Senha do usuário somente leitura do NL->SQL, usada por
+      # docker/mysql/criar_usuario_consulta.sh (ver README).
+      MYSQL_CONSULTA_PASSWORD: ${MYSQL_CONSULTA_PASSWORD:-}
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/mysql:/scripts:ro
+    healthcheck:
+      # 127.0.0.1 e não localhost: com localhost o ping vai pelo socket Unix e
+      # responde OK durante o servidor temporário da inicialização, antes de a
+      # porta 3306 abrir.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    restart: unless-stopped
+    ports:
+      - "1025:1025" # SMTP (usado pela API/worker para enviar e-mail)
+      - "8025:8025" # UI web para ver os e-mails capturados
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    # --proxy-headers: usa o X-Forwarded-For do proxy do Vite como IP do
+    # cliente (limite de tentativas por IP, app/core/limite_taxa.py), mas só
+    # quando a conexão vem de um IP em FORWARDED_ALLOW_IPS -- por padrão, o IP
+    # fixo do container `web` (ver `networks` no fim do arquivo). Com um IP
+    # exato, o uvicorn pega o último endereço não confiável do header, que é
+    # o que o Vite acrescenta. Nunca usar "*": com "*" o uvicorn 0.30 pega o
+    # primeiro endereço do header, que o próprio cliente escolhe.
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --proxy-headers --forwarded-allow-ips ${FORWARDED_ALLOW_IPS:-172.28.50.10}
+    volumes:
+      - .:/code
+      - nfe_uploads:/tmp/nfe_uploads
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # /docs e /openapi.json só em dev (default do app é desligado, ver
+      # app/core/config.py::expor_docs_api).
+      EXPOR_DOCS_API: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command: celery -A app.workers.celery_app worker --loglevel=info
+    volumes:
+      - .:/code
+      - nfe_uploads:/tmp/nfe_uploads
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      mailhog:
+        condition: service_started
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    command: streamlit run frontend/streamlit_app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      # Não usar env_file: .env aqui: o .env define API_BASE_URL para o
+      # backend (http://localhost:8000, usado nos links de aprovação
+      # clicados no navegador do host). Dentro do container do Streamlit,
+      # "localhost" é o próprio container -- a API só é alcançável pelo
+      # nome do serviço na rede do Compose.
+      - API_BASE_URL=http://api:8000
+    volumes:
+      - .:/code
+    depends_on:
+      - api
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+    command: npm run dev -- --host 0.0.0.0 --port 5173
+    ports:
+      - "5173:5173"
+    networks:
+      default:
+        # IP fixo: é o único endereço de onde a API aceita X-Forwarded-For
+        # (FORWARDED_ALLOW_IPS no serviço api).
+        ipv4_address: 172.28.50.10
+    environment:
+      # Vazio de propósito: o browser chama caminho relativo (/api/...), que
+      # o proxy do Vite (web/vite.config.ts, roda dentro deste container)
+      # encaminha para http://api:8000 -- é o proxy que resolve o nome do
+      # serviço, não o browser. Isso é o que faz o React e a API ficarem em
+      # mesma origem (localhost:5173) e o cookie HttpOnly de sessão
+      # funcionar sem CORS com credenciais. Ver "Onde fica o token" em
+      # web/README.md.
+      - VITE_API_BASE_URL=
+    volumes:
+      - ./web:/code
+      - web_node_modules:/code/node_modules
+    depends_on:
+      - api
+
+networks:
+  default:
+    # Sub-rede fixa só para o container `web` ter IP conhecido (ver acima).
+    # Se colidir com alguma rede local/VPN, troque aqui, em ipv4_address do
+    # `web` e em FORWARDED_ALLOW_IPS. Mudar isto exige `docker compose down`
+    # antes do próximo `up` (a rede é recriada).
+    ipam:
+      config:
+        - subnet: 172.28.50.0/24
+
+volumes:
+  db_data:
+  nfe_uploads:
+  web_node_modules:

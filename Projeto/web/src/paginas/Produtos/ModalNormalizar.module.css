@@ -1,0 +1,195 @@
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+}
+
+.desabilitado {
+  opacity: 0.55;
+}
+
+.rotulo {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cor-texto-secundario);
+}
+
+.linhaCampo {
+  display: flex;
+  gap: var(--espaco-2);
+}
+
+.campo {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-size: var(--tamanho-texto-base);
+}
+
+.campo:focus {
+  outline: 2px solid var(--cor-link);
+  outline-offset: 1px;
+}
+
+.campo:disabled {
+  background: var(--cor-superficie-alt);
+  cursor: not-allowed;
+}
+
+.ajuda {
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.aviso {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cor-erro);
+}
+
+.tituloLista {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.contador,
+.contadorAtivo {
+  padding: 2px 8px;
+  border-radius: var(--raio-pill);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--cor-superficie-alt);
+}
+
+.contadorAtivo {
+  background: var(--cor-accent-fundo);
+}
+
+.listaVazia {
+  padding: 20px 16px;
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio-borda);
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+  text-align: center;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.produto {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding: 6px 6px 6px 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background: var(--cor-superficie);
+}
+
+.desabilitado .produto {
+  background: var(--cor-superficie-alt);
+}
+
+.nomeProduto {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cor-texto);
+  overflow-wrap: anywhere;
+}
+
+.remover {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 6px;
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.remover:disabled {
+  cursor: not-allowed;
+}
+
+.opcaoTodos {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background: var(--cor-superficie);
+  cursor: pointer;
+}
+
+.opcaoTodos input {
+  margin-top: 2px;
+  accent-color: var(--cor-primaria);
+}
+
+.opcaoTodosMarcada {
+  border: 1.5px solid var(--cor-primaria);
+  background: var(--cor-accent-fundo);
+}
+
+.textosOpcao {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.textosOpcao strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.avisoFiltro {
+  padding: 12px;
+  border-radius: var(--raio-borda);
+  background: var(--cor-superficie-alt);
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.rodape {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dica,
+.dicaPendente {
+  flex: 1;
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.dicaPendente {
+  font-weight: 500;
+  color: var(--cor-erro);
+}

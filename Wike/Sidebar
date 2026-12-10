@@ -1,0 +1,21 @@
+### 🏢 Sistema de Análise de Notas Fiscais (XML) com IA
+**Sistema web para um escritório de advocacia tributarista para leitura e análise de NF-e em lote**
+
+---
+
+### 📌 Início
+* [Home |🏠](https://github.com/AndreVinnis/Leitor-de-XML/wiki)
+* [Instruções do Projeto |📖](https://github.com/AndreVinnis/Leitor-de-XML/wiki/Instruções-do-projeto)
+
+### 🛠️ Documentação Técnica
+* [Arquitetura |🏗️](https://github.com/AndreVinnis/Leitor-de-XML/wiki/Arquitetura)
+* [Regras de Negócio |⚙️](https://github.com/AndreVinnis/Leitor-de-XML/wiki/Regras-de-Negócio)
+* [Modelo de Dados |🗄️](https://github.com/AndreVinnis/Leitor-de-XML/wiki/Modelo-de-Dados)
+* [Segurança |🔒](https://github.com/AndreVinnis/Leitor-de-XML/wiki/Segurança)
+
+### 📋 Acompanhamento
+* [Pontos de Atenção |✅](https://github.com/AndreVinnis/Leitor-de-XML/wiki/Pontos-de-Atenção)
+
+---
+> 🐍 **Python**
+> 🐋 **Docker**

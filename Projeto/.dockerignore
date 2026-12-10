@@ -1,0 +1,24 @@
+# Vale para os Dockerfiles que precisam de web/ e frontend/ (Dockerfile.caddy,
+# .web e .frontend). O docker/Dockerfile do backend tem o seu próprio
+# docker/Dockerfile.dockerignore, mais restrito (sem tests/, web/, frontend/,
+# *.md). Os segredos têm que estar nos dois.
+#
+# Sem as linhas de .env abaixo, o `COPY . .` embutiria o .env/.env.prod
+# (senhas e chaves de IA) dentro da imagem. Em dev nada muda: o compose de
+# dev monta o diretório por bind mount, que não passa por aqui.
+.env
+.env.*
+!.env.example
+.git
+.github
+.pytest_cache
+**/__pycache__
+**/*.py[cod]
+.venv
+venv
+.vscode
+.idea
+.claude
+web/node_modules
+web/dist
+web/.env

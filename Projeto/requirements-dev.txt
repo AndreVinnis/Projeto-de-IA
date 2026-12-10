@@ -1,0 +1,8 @@
+# Dependências de desenvolvimento e de CI. A imagem de produção instala só o
+# requirements.txt (docker/Dockerfile).
+-r requirements.txt
+pytest==8.3.3
+# Só para tests/test_routes_auth_cookie.py exercitar o transporte de cookie
+# de verdade (fastapi-users exige AsyncSession) -- não é dependência de
+# produção, o driver assíncrono real é asyncmy (requirements.txt).
+aiosqlite==0.20.0

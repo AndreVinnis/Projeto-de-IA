@@ -1,0 +1,3220 @@
+{
+  "abreviacoes": {
+    "SUI": "SUINO",
+    "SUIN": "SUINO",
+    "SUINA": "SUINO"
+  },
+  "chave": [
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CARRE SUI CONG SADIA IWP",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "CARRE SUINO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CARRE SUI CONG SADIA IWP",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "CARRE SUINO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CARRE SUIN SADIA",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "CARRE SUINO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CARRE SUIN SADIA",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "CARRE SUINO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CARRE SUINA SADIA",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "CARRE SUINO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CARRE SUINA SADIA",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "CARRE SUINO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CARNE SUINA SADIA",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "CARNE SUINO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CARNE SUINA SADIA",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "CARNE SUINO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CARRE SUINO FATIADO SADIA",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "CARRE SUINO FATIADO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CARRE SUINO FATIADO SADIA",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "CARRE SUINO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CARRE SUINO DEFUMADO SADIA",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "CARRE SUINO DEFUMADO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CARRE SUINO DEFUMADO SADIA",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "CARRE SUINO DEFUMADO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CARRE SUINO TEMPERADO SADIA",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "CARRE SUINO TEMPERADO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CARRE SUINO TEMPERADO SADIA",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "CARRE SUINO TEMPERADO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "Peito de Frango Sem Pele Sadia",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "PEITO DE FRANGO SEM PELE"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "Peito de Frango Sem Pele Sadia",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "PEITO DE FRANGO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "Peito de Frango c/ osso Sadia",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "PEITO DE FRANGO C OSSO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "Peito de Frango c/ osso Sadia",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "PEITO DE FRANGO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "ARROZ INT TIO JOAO",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": []
+      },
+      "esperado": "ARROZ INT TIO JOAO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "ARROZ INT TIO JOAO",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": []
+      },
+      "esperado": "ARROZ TIO JOAO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "Linguiça Toscana (sem marca)",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "SEM",
+            "MARCA"
+          ]
+        ]
+      },
+      "esperado": "LINGUICA TOSCANA"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "Linguiça Toscana (sem marca)",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "SEM",
+            "MARCA"
+          ]
+        ]
+      },
+      "esperado": "LINGUICA TOSCANA"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "SALSICHA PIF PAF PIFPAF",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "PIF",
+            "PAF"
+          ],
+          [
+            "PIFPAF"
+          ]
+        ]
+      },
+      "esperado": "SALSICHA"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "SALSICHA PIF PAF PIFPAF",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "PIF",
+            "PAF"
+          ],
+          [
+            "PIFPAF"
+          ]
+        ]
+      },
+      "esperado": "SALSICHA"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CORTE NOBRE",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ]
+        ]
+      },
+      "esperado": "CORTE NOBRE"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CORTE NOBRE",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ]
+        ]
+      },
+      "esperado": "CORTE NOBRE"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "LINGUICA NOBRE",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ]
+        ]
+      },
+      "esperado": "LINGUICA"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "LINGUICA NOBRE",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ]
+        ]
+      },
+      "esperado": "LINGUICA"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "LINHA NOBRE",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ]
+        ]
+      },
+      "esperado": "LINHA NOBRE"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "LINHA NOBRE",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ]
+        ]
+      },
+      "esperado": "LINHA NOBRE"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "PECA NOBRE FRANGO",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ]
+        ]
+      },
+      "esperado": "PECA NOBRE FRANGO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "PECA NOBRE FRANGO",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ]
+        ]
+      },
+      "esperado": "PECA NOBRE FRANGO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "Presunto Corte Nobre Nobre",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ]
+        ]
+      },
+      "esperado": "PRESUNTO CORTE NOBRE"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "Presunto Corte Nobre Nobre",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ]
+        ]
+      },
+      "esperado": "PRESUNTO CORTE NOBRE"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "SADIA",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": ""
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "SADIA",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": ""
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CONG IWP 20KG",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": []
+      },
+      "esperado": ""
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CONG IWP 20KG",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": []
+      },
+      "esperado": ""
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": []
+      },
+      "esperado": ""
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": []
+      },
+      "esperado": ""
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "Nº 1",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": []
+      },
+      "esperado": "Nº 1"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "Nº 1",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": []
+      },
+      "esperado": "Nº 1"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "½ KG",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": []
+      },
+      "esperado": "½"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "½ KG",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": []
+      },
+      "esperado": "½"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "FRANGO SADIAS",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "FRANGO SADIAS"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "FRANGO SADIAS",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "SADIA"
+          ]
+        ]
+      },
+      "esperado": "FRANGO SADIAS"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "PRODUTO MARCA TESTE",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "MARCA",
+            "TESTE"
+          ]
+        ]
+      },
+      "esperado": "PRODUTO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "PRODUTO MARCA TESTE",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "MARCA",
+            "TESTE"
+          ]
+        ]
+      },
+      "esperado": "PRODUTO"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "NOBRE FRANGO CORTE",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ]
+        ]
+      },
+      "esperado": "FRANGO CORTE"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "NOBRE FRANGO CORTE",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ]
+        ]
+      },
+      "esperado": "FRANGO CORTE"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "LINGUICA BANDEJA OURO",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": false,
+        "sequencias_marca": [
+          [
+            "BANDEJA",
+            "OURO"
+          ]
+        ]
+      },
+      "esperado": "LINGUICA"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "LINGUICA BANDEJA OURO",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sem_duvida": true,
+        "sequencias_marca": [
+          [
+            "BANDEJA",
+            "OURO"
+          ]
+        ]
+      },
+      "esperado": "LINGUICA"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "nome": "CORTE NOBRE LINHA TESTE",
+        "palavras_comuns": [],
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ],
+          [
+            "TESTE"
+          ]
+        ]
+      },
+      "esperado": "CORTE LINHA"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [],
+        "nome": "CORTE NOBRE LINHA TESTE",
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ],
+          [
+            "TESTE"
+          ]
+        ]
+      },
+      "esperado": "CORTE LINHA"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [
+          "LINHA"
+        ],
+        "nome": "CORTE NOBRE LINHA TESTE",
+        "palavras_comuns": [
+          "TESTE"
+        ],
+        "sequencias_marca": [
+          [
+            "NOBRE"
+          ],
+          [
+            "TESTE"
+          ]
+        ]
+      },
+      "esperado": "CORTE LINHA TESTE"
+    }
+  ],
+  "chave_invalida": [
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [],
+        "nome": "",
+        "palavras_comuns": [],
+        "sequencias_marca": [
+          []
+        ]
+      },
+      "erro": "ValueError"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [],
+        "nome": "",
+        "palavras_comuns": [],
+        "sequencias_marca": [
+          "SADIA"
+        ]
+      },
+      "erro": "TypeError"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [],
+        "nome": "",
+        "palavras_comuns": [],
+        "sequencias_marca": [
+          [
+            "SADIA",
+            1
+          ]
+        ]
+      },
+      "erro": "TypeError"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [],
+        "nome": "",
+        "palavras_comuns": [],
+        "sequencias_marca": [
+          [
+            "sadia"
+          ]
+        ]
+      },
+      "erro": "ValueError"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [],
+        "nome": "",
+        "palavras_comuns": [],
+        "sequencias_marca": [
+          [
+            "PIF PAF"
+          ]
+        ]
+      },
+      "erro": "ValueError"
+    },
+    {
+      "entrada": {
+        "antes_de_palavra_comum": [],
+        "nome": "",
+        "palavras_comuns": [],
+        "sequencias_marca": [
+          [
+            ""
+          ]
+        ]
+      },
+      "erro": "ValueError"
+    }
+  ],
+  "constantes": {
+    "GENERICAS": [
+      "AVE",
+      "AVES",
+      "BANDEJA",
+      "BOV",
+      "BOVINA",
+      "BOVINO",
+      "CAIXA",
+      "CARNE",
+      "CARNES",
+      "CONG",
+      "CONGELADA",
+      "CONGELADAS",
+      "CONGELADO",
+      "CONGELADOS",
+      "CORTE",
+      "CORTES",
+      "DEF",
+      "DEFUMADA",
+      "DEFUMADAS",
+      "DEFUMADO",
+      "DEFUMADOS",
+      "DESOSSADA",
+      "DESOSSADO",
+      "ESPECIAL",
+      "EXTRA",
+      "FATIADA",
+      "FATIADO",
+      "FINA",
+      "FINO",
+      "GRANEL",
+      "GROSSA",
+      "GROSSO",
+      "IND",
+      "INDIV",
+      "INDIVIDUAL",
+      "INT",
+      "INTEIRA",
+      "INTEIRO",
+      "MOIDA",
+      "MOIDO",
+      "NAT",
+      "NATURA",
+      "NOVA",
+      "NOVO",
+      "PACOTE",
+      "PCT",
+      "PECA",
+      "PECAS",
+      "PEDACO",
+      "PEDACOS",
+      "PREMIUM",
+      "RESF",
+      "RESFRIADA",
+      "RESFRIADAS",
+      "RESFRIADO",
+      "RESFRIADOS",
+      "SUI",
+      "SUINA",
+      "SUINO",
+      "TEMP",
+      "TEMPERADA",
+      "TEMPERADAS",
+      "TEMPERADO",
+      "TEMPERADOS",
+      "TIPO",
+      "TRAD",
+      "TRADICIONAL",
+      "UND",
+      "UNID"
+    ],
+    "TERMOS_CONSERVACAO": [
+      "CG",
+      "CNG",
+      "CONG",
+      "CONGELADA",
+      "CONGELADAS",
+      "CONGELADO",
+      "CONGELADOS",
+      "IN NATURA",
+      "REFRIGERADA",
+      "REFRIGERADAS",
+      "REFRIGERADO",
+      "REFRIGERADOS",
+      "RESF",
+      "RESFRIADA",
+      "RESFRIADAS",
+      "RESFRIADO",
+      "RESFRIADOS"
+    ],
+    "TERMOS_EMBALAGEM": [
+      "A GRANEL",
+      "A VACUO",
+      "BANDEJA",
+      "BANDEJAS",
+      "BDJ",
+      "CAIXA",
+      "CX",
+      "EMBALADA",
+      "EMBALADO",
+      "GRANEL",
+      "INTEIRA",
+      "INTEIRAS",
+      "INTEIRO",
+      "INTEIROS",
+      "IWP",
+      "PACOTE",
+      "PCT",
+      "PVAR",
+      "VACUO"
+    ],
+    "TERMOS_EM_DUVIDA": [
+      "C OSSO",
+      "C PELE",
+      "COM OSSO",
+      "COM PELE",
+      "CUBOS",
+      "DESOSSADA",
+      "DESOSSADO",
+      "FATIADA",
+      "FATIADAS",
+      "FATIADO",
+      "FATIADOS",
+      "INT",
+      "MOIDA",
+      "MOIDO",
+      "PEDACOS",
+      "PICADA",
+      "PICADO",
+      "S OSSO",
+      "S PELE",
+      "SEM OSSO",
+      "SEM PELE",
+      "TIRAS"
+    ],
+    "VAZIAS": [
+      "A",
+      "C",
+      "COM",
+      "DA",
+      "DAS",
+      "DE",
+      "DO",
+      "DOS",
+      "E",
+      "EM",
+      "NA",
+      "NO",
+      "O",
+      "P",
+      "PARA",
+      "S",
+      "SEM"
+    ]
+  },
+  "constantes_triagem": {
+    "classes": [
+      "SIM",
+      "TALVEZ_SIM",
+      "TALVEZ_NAO",
+      "NAO"
+    ],
+    "confianca_sim": "0.9900",
+    "tamanho_max_motivo": 500
+  },
+  "contem_sequencia": [
+    {
+      "descricao": "SALSICHA PIF PAF 3KG",
+      "esperado": true,
+      "trecho": "PIF PAF"
+    },
+    {
+      "descricao": "PIF PAF",
+      "esperado": true,
+      "trecho": "PIF PAF"
+    },
+    {
+      "descricao": "PIF PAF SALSICHA",
+      "esperado": true,
+      "trecho": "PIF PAF"
+    },
+    {
+      "descricao": "SALSICHA PIF PAF",
+      "esperado": true,
+      "trecho": "PIF PAF"
+    },
+    {
+      "descricao": "PIF OUTRO PAF",
+      "esperado": false,
+      "trecho": "PIF PAF"
+    },
+    {
+      "descricao": "PIFPAF",
+      "esperado": false,
+      "trecho": "PIF PAF"
+    },
+    {
+      "descricao": "PIF PAF",
+      "esperado": true,
+      "trecho": "PIF"
+    },
+    {
+      "descricao": "PIF PAF",
+      "esperado": false,
+      "trecho": "PIF PAF SALSICHA"
+    },
+    {
+      "descricao": "",
+      "esperado": false,
+      "trecho": "PIF"
+    },
+    {
+      "descricao": "PIF",
+      "esperado": false,
+      "trecho": ""
+    },
+    {
+      "descricao": "",
+      "esperado": false,
+      "trecho": ""
+    },
+    {
+      "descricao": "PIF PAF",
+      "esperado": false,
+      "trecho": " \t"
+    },
+    {
+      "descricao": "pif paf",
+      "esperado": false,
+      "trecho": "PIF PAF"
+    },
+    {
+      "descricao": "PIF\tPAF\n",
+      "esperado": true,
+      "trecho": "PIF PAF"
+    }
+  ],
+  "nomes": [
+    {
+      "limpar_nome": "",
+      "limpar_nome_embalagem": "",
+      "nome": "",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "",
+      "limpar_nome_embalagem": "",
+      "nome": "  ",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "12 X 500 G",
+      "limpar_nome_embalagem": "12 X 500 G",
+      "nome": "12 X 500 G",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "5,5 KG",
+      "limpar_nome_embalagem": "5,5 KG",
+      "nome": "5,5 KG",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "C/20",
+      "limpar_nome_embalagem": "C/20",
+      "nome": "C/20",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "C/ OSSO",
+      "limpar_nome_embalagem": "C/ OSSO",
+      "nome": "C/ OSSO",
+      "termos_em_duvida": [
+        "C OSSO"
+      ]
+    },
+    {
+      "limpar_nome": "Nº 1",
+      "limpar_nome_embalagem": "Nº 1",
+      "nome": "Nº 1",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "½",
+      "limpar_nome_embalagem": "½",
+      "nome": "½ KG",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "CARRE SUI SADIA",
+      "limpar_nome_embalagem": "CARRE SUI CONG SADIA IWP",
+      "nome": "CARRE SUI CONG SADIA IWP",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "Carré Suíno Sadia",
+      "limpar_nome_embalagem": "Carré Suíno a Vácuo Sadia",
+      "nome": "Carré Suíno a Vácuo Sadia 18kg",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "Linguiça Toscana (sem marca)",
+      "limpar_nome_embalagem": "Linguiça Toscana (sem marca)",
+      "nome": "Linguiça Toscana (sem marca)",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "Congelado",
+      "limpar_nome_embalagem": "Congelado",
+      "nome": "Congelado",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "CONG IWP 20KG",
+      "limpar_nome_embalagem": "CONG IWP",
+      "nome": "CONG IWP 20KG",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "Carré Suíno Sadia",
+      "limpar_nome_embalagem": "Carré Suíno (Congelado) Sadia",
+      "nome": "Carré Suíno (Congelado) Sadia",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "Frango, Sadia",
+      "limpar_nome_embalagem": "Frango, congelado, Sadia",
+      "nome": "Frango, congelado, Sadia",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "Carré Suíno Sadia",
+      "limpar_nome_embalagem": "Carré Suíno Congelado-Sadia",
+      "nome": "Carré Suíno Congelado-Sadia",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "Linguiça Calabresa Perdigão",
+      "limpar_nome_embalagem": "Linguiça Calabresa Perdigão",
+      "nome": "Linguiça Calabresa Perdigão CX C/20 KG",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "Carré Suíno Defumado Sadia",
+      "limpar_nome_embalagem": "Carré Suíno Defumado Sadia",
+      "nome": "Carré Suíno Defumado Sadia",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "CARRE SUINO TEMPERADO SADIA",
+      "limpar_nome_embalagem": "CARRE SUINO TEMPERADO CONG SADIA",
+      "nome": "CARRE SUINO TEMPERADO CONG SADIA",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "Peito de Frango Sem Pele Sadia",
+      "limpar_nome_embalagem": "Peito de Frango Sem Pele Sadia",
+      "nome": "Peito de Frango Sem Pele Sadia",
+      "termos_em_duvida": [
+        "SEM PELE"
+      ]
+    },
+    {
+      "limpar_nome": "Peito de Frango c/ osso",
+      "limpar_nome_embalagem": "Peito de Frango c/ osso Cong",
+      "nome": "Peito de Frango c/ osso Cong",
+      "termos_em_duvida": [
+        "C OSSO"
+      ]
+    },
+    {
+      "limpar_nome": "Peito de Frango s/ pele",
+      "limpar_nome_embalagem": "Peito de Frango s/ pele",
+      "nome": "Peito de Frango s/ pele",
+      "termos_em_duvida": [
+        "S PELE"
+      ]
+    },
+    {
+      "limpar_nome": "ARROZ INT TIO JOAO",
+      "limpar_nome_embalagem": "ARROZ INT TIO JOAO",
+      "nome": "ARROZ INT TIO JOAO",
+      "termos_em_duvida": [
+        "INT"
+      ]
+    },
+    {
+      "limpar_nome": "FRANGO SADIA",
+      "limpar_nome_embalagem": "FRANGO INTEIRO CONG SADIA",
+      "nome": "FRANGO INTEIRO CONG SADIA",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "CARRE SUINO FATIADO SADIA",
+      "limpar_nome_embalagem": "CARRE SUINO FATIADO SADIA",
+      "nome": "CARRE SUINO FATIADO SADIA",
+      "termos_em_duvida": [
+        "FATIADO"
+      ]
+    },
+    {
+      "limpar_nome": "CARNE MOIDA DESOSSADA EM CUBOS",
+      "limpar_nome_embalagem": "CARNE MOIDA DESOSSADA EM CUBOS",
+      "nome": "CARNE MOIDA DESOSSADA EM CUBOS",
+      "termos_em_duvida": [
+        "CUBOS",
+        "DESOSSADA",
+        "MOIDA"
+      ]
+    },
+    {
+      "limpar_nome": "CORTE NOBRE",
+      "limpar_nome_embalagem": "CORTE NOBRE",
+      "nome": "CORTE NOBRE",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "PECA NOBRE FRANGO",
+      "limpar_nome_embalagem": "PECA NOBRE FRANGO",
+      "nome": "PECA NOBRE FRANGO",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "carré suíno",
+      "limpar_nome_embalagem": "carré suíno",
+      "nome": "carré suíno 5kg",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "Linguiça, — Perdigão",
+      "limpar_nome_embalagem": "Linguiça, à vácuo — Perdigão",
+      "nome": "  Linguiça, à vácuo — Perdigão; [500 G]...  ",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "FRANGO SADIA",
+      "limpar_nome_embalagem": "FRANGO SADIA",
+      "nome": "FRANGO 10 CX SADIA",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "PICANHA",
+      "limpar_nome_embalagem": "PICANHA",
+      "nome": "PICANHA 1.5KG",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "FRANGO",
+      "limpar_nome_embalagem": "FRANGO",
+      "nome": "FRANGO C/20",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "FRANGO _",
+      "limpar_nome_embalagem": "FRANGO CONG_IWP",
+      "nome": "FRANGO CONG_IWP",
+      "termos_em_duvida": []
+    },
+    {
+      "limpar_nome": "Frango,Sadia",
+      "limpar_nome_embalagem": "Frango,CONG,Sadia",
+      "nome": "Frango,CONG,Sadia",
+      "termos_em_duvida": []
+    }
+  ],
+  "normalizar": [
+    {
+      "entrada": null,
+      "esperado": ""
+    },
+    {
+      "entrada": "",
+      "esperado": ""
+    },
+    {
+      "entrada": "  \t\n",
+      "esperado": ""
+    },
+    {
+      "entrada": "  Perdigão-C/20kg ",
+      "esperado": "PERDIGAO C 20KG"
+    },
+    {
+      "entrada": "Nº 1",
+      "esperado": "Nº 1"
+    },
+    {
+      "entrada": "½ KG",
+      "esperado": "½ KG"
+    },
+    {
+      "entrada": "carré suíno",
+      "esperado": "CARRE SUINO"
+    },
+    {
+      "entrada": "carre\u0301 sui\u0301no",
+      "esperado": "CARRE SUINO"
+    },
+    {
+      "entrada": "A_B/C—D",
+      "esperado": "A B C D"
+    },
+    {
+      "entrada": "ação, pingüim",
+      "esperado": "ACAO PINGUIM"
+    },
+    {
+      "entrada": "Straße",
+      "esperado": "STRASSE"
+    }
+  ],
+  "palavras_de_identidade": {
+    "aliases_por_marca": [
+      [
+        "Sadia",
+        [
+          "SADIA"
+        ]
+      ],
+      [
+        "Seara",
+        [
+          "SEARA"
+        ]
+      ],
+      [
+        "Perdigão",
+        [
+          "PERDIGAO"
+        ]
+      ],
+      [
+        "Pif Paf",
+        [
+          "PIF PAF",
+          "PIFPAF"
+        ]
+      ],
+      [
+        "Nobre",
+        [
+          "NOBRE"
+        ]
+      ],
+      [
+        "Céu Azul",
+        [
+          "CEU AZUL"
+        ]
+      ]
+    ],
+    "casos": [
+      {
+        "chave": "CARRE SUINO",
+        "esperado": [
+          "CARRE"
+        ]
+      },
+      {
+        "chave": "CARNE SUINO",
+        "esperado": []
+      },
+      {
+        "chave": "SADIA SEARA",
+        "esperado": []
+      },
+      {
+        "chave": "12X500 C10 TP1",
+        "esperado": []
+      },
+      {
+        "chave": "PIF PAF SALSICHA",
+        "esperado": [
+          "SALSICHA"
+        ]
+      },
+      {
+        "chave": "",
+        "esperado": []
+      },
+      {
+        "chave": "LINGUICA DE FRANGO",
+        "esperado": [
+          "LINGUICA",
+          "FRANGO"
+        ]
+      },
+      {
+        "chave": "CEU AZUL QUEIJO",
+        "esperado": [
+          "QUEIJO"
+        ]
+      },
+      {
+        "chave": "COXA COXA",
+        "esperado": [
+          "COXA",
+          "COXA"
+        ]
+      },
+      {
+        "chave": "ABC",
+        "esperado": [
+          "ABC"
+        ]
+      },
+      {
+        "chave": "AB",
+        "esperado": []
+      }
+    ]
+  },
+  "sequencias_da_marca": [
+    {
+      "aliases_por_marca": [
+        [
+          "Sadia",
+          [
+            "SADIA"
+          ]
+        ],
+        [
+          "Pif Paf",
+          [
+            "PIF PAF",
+            "PIFPAF"
+          ]
+        ],
+        [
+          "Perdigão",
+          [
+            "PERDIGAO"
+          ]
+        ],
+        [
+          "Marca Teste",
+          [
+            "MARCA TESTE",
+            "MARCATESTE",
+            ""
+          ]
+        ]
+      ],
+      "esperado": [
+        [
+          "SEM",
+          "MARCA"
+        ]
+      ],
+      "marca": null
+    },
+    {
+      "aliases_por_marca": [
+        [
+          "Sadia",
+          [
+            "SADIA"
+          ]
+        ],
+        [
+          "Pif Paf",
+          [
+            "PIF PAF",
+            "PIFPAF"
+          ]
+        ],
+        [
+          "Perdigão",
+          [
+            "PERDIGAO"
+          ]
+        ],
+        [
+          "Marca Teste",
+          [
+            "MARCA TESTE",
+            "MARCATESTE",
+            ""
+          ]
+        ]
+      ],
+      "esperado": [
+        [
+          "SEM",
+          "MARCA"
+        ]
+      ],
+      "marca": ""
+    },
+    {
+      "aliases_por_marca": [
+        [
+          "Sadia",
+          [
+            "SADIA"
+          ]
+        ],
+        [
+          "Pif Paf",
+          [
+            "PIF PAF",
+            "PIFPAF"
+          ]
+        ],
+        [
+          "Perdigão",
+          [
+            "PERDIGAO"
+          ]
+        ],
+        [
+          "Marca Teste",
+          [
+            "MARCA TESTE",
+            "MARCATESTE",
+            ""
+          ]
+        ]
+      ],
+      "esperado": [
+        [
+          "SADIA"
+        ]
+      ],
+      "marca": "Sadia"
+    },
+    {
+      "aliases_por_marca": [
+        [
+          "Sadia",
+          [
+            "SADIA"
+          ]
+        ],
+        [
+          "Pif Paf",
+          [
+            "PIF PAF",
+            "PIFPAF"
+          ]
+        ],
+        [
+          "Perdigão",
+          [
+            "PERDIGAO"
+          ]
+        ],
+        [
+          "Marca Teste",
+          [
+            "MARCA TESTE",
+            "MARCATESTE",
+            ""
+          ]
+        ]
+      ],
+      "esperado": [
+        [
+          "SADIA"
+        ]
+      ],
+      "marca": "  sadia "
+    },
+    {
+      "aliases_por_marca": [
+        [
+          "Sadia",
+          [
+            "SADIA"
+          ]
+        ],
+        [
+          "Pif Paf",
+          [
+            "PIF PAF",
+            "PIFPAF"
+          ]
+        ],
+        [
+          "Perdigão",
+          [
+            "PERDIGAO"
+          ]
+        ],
+        [
+          "Marca Teste",
+          [
+            "MARCA TESTE",
+            "MARCATESTE",
+            ""
+          ]
+        ]
+      ],
+      "esperado": [
+        [
+          "PIF",
+          "PAF"
+        ],
+        [
+          "PIFPAF"
+        ]
+      ],
+      "marca": "Pif Paf"
+    },
+    {
+      "aliases_por_marca": [
+        [
+          "Sadia",
+          [
+            "SADIA"
+          ]
+        ],
+        [
+          "Pif Paf",
+          [
+            "PIF PAF",
+            "PIFPAF"
+          ]
+        ],
+        [
+          "Perdigão",
+          [
+            "PERDIGAO"
+          ]
+        ],
+        [
+          "Marca Teste",
+          [
+            "MARCA TESTE",
+            "MARCATESTE",
+            ""
+          ]
+        ]
+      ],
+      "esperado": [
+        [
+          "PERDIGAO"
+        ]
+      ],
+      "marca": "perdigão"
+    },
+    {
+      "aliases_por_marca": [
+        [
+          "Sadia",
+          [
+            "SADIA"
+          ]
+        ],
+        [
+          "Pif Paf",
+          [
+            "PIF PAF",
+            "PIFPAF"
+          ]
+        ],
+        [
+          "Perdigão",
+          [
+            "PERDIGAO"
+          ]
+        ],
+        [
+          "Marca Teste",
+          [
+            "MARCA TESTE",
+            "MARCATESTE",
+            ""
+          ]
+        ]
+      ],
+      "esperado": [
+        [
+          "MARCA",
+          "TESTE"
+        ],
+        [
+          "MARCATESTE"
+        ]
+      ],
+      "marca": "Marca Teste"
+    },
+    {
+      "aliases_por_marca": [
+        [
+          "Sadia",
+          [
+            "SADIA"
+          ]
+        ],
+        [
+          "Pif Paf",
+          [
+            "PIF PAF",
+            "PIFPAF"
+          ]
+        ],
+        [
+          "Perdigão",
+          [
+            "PERDIGAO"
+          ]
+        ],
+        [
+          "Marca Teste",
+          [
+            "MARCA TESTE",
+            "MARCATESTE",
+            ""
+          ]
+        ]
+      ],
+      "esperado": [
+        [
+          "OUTRA",
+          "MARCA"
+        ]
+      ],
+      "marca": "Outra Marca"
+    },
+    {
+      "aliases_por_marca": [
+        [
+          "Sadia",
+          [
+            "SADIA"
+          ]
+        ],
+        [
+          "Pif Paf",
+          [
+            "PIF PAF",
+            "PIFPAF"
+          ]
+        ],
+        [
+          "Perdigão",
+          [
+            "PERDIGAO"
+          ]
+        ],
+        [
+          "Marca Teste",
+          [
+            "MARCA TESTE",
+            "MARCATESTE",
+            ""
+          ]
+        ]
+      ],
+      "esperado": [],
+      "marca": "---"
+    }
+  ],
+  "sha256_nucleo": "57206bc03c311ef37dde490fa00334ba74a2994f67ebb1d7b378f1584e06a138",
+  "tokens": [
+    {
+      "entrada": "",
+      "esperado": []
+    },
+    {
+      "entrada": "  \t\n",
+      "esperado": []
+    },
+    {
+      "entrada": "PIF PAF",
+      "esperado": [
+        "PIF",
+        "PAF"
+      ]
+    },
+    {
+      "entrada": "  PIF\tPAF\nSADIA ",
+      "esperado": [
+        "PIF",
+        "PAF",
+        "SADIA"
+      ]
+    },
+    {
+      "entrada": "carré-C/20kg",
+      "esperado": [
+        "carré-C/20kg"
+      ]
+    },
+    {
+      "entrada": "Nº 1 ½ KG",
+      "esperado": [
+        "Nº",
+        "1",
+        "½",
+        "KG"
+      ]
+    }
+  ],
+  "triar": {
+    "casos": [
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 1,
+          "classe": "SIM",
+          "confianca": "0.9900",
+          "itens_historico": 3,
+          "motivo": "Mesma descrição, marca e NCM 02031900 já vinculados por você a \"Carré Suíno Sadia\" em 3 itens.",
+          "trava": null
+        },
+        "item": {
+          "descricao": "CARRE SUI CONG SADIA IWP",
+          "id": 101,
+          "marca": "Sadia",
+          "ncm": "02031900"
+        },
+        "nome": "sim_exato"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 1,
+          "classe": "TALVEZ_SIM",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "mesmo nome de produto já validado",
+          "trava": null
+        },
+        "item": {
+          "descricao": "CARRE SUI CONG IWP",
+          "id": 102,
+          "marca": "Sadia",
+          "ncm": "02031900"
+        },
+        "nome": "marca_diferente"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 6,
+          "classe": "TALVEZ_SIM",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "mesmo nome de produto já validado",
+          "trava": null
+        },
+        "item": {
+          "descricao": "CARRE SUI CONG IWP",
+          "id": 103,
+          "marca": null,
+          "ncm": "02031900"
+        },
+        "nome": "com_marca_x_sem_marca"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 1,
+          "classe": "TALVEZ_SIM",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "mesmo nome de produto já validado",
+          "trava": null
+        },
+        "item": {
+          "descricao": "CARRE SUI CONG SADIA IWP",
+          "id": 104,
+          "marca": "Sadia",
+          "ncm": "02032100"
+        },
+        "nome": "ncm_diferente"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "sem NCM completo",
+          "trava": 1
+        },
+        "item": {
+          "descricao": "CARRE SUI CONG SADIA IWP",
+          "id": 105,
+          "marca": "Sadia",
+          "ncm": null
+        },
+        "nome": "ncm_ausente"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "sem NCM completo",
+          "trava": 1
+        },
+        "item": {
+          "descricao": "CARRE SUI CONG SADIA IWP",
+          "id": 106,
+          "marca": "Sadia",
+          "ncm": "00000000"
+        },
+        "nome": "ncm_zeros"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "sem NCM completo",
+          "trava": 1
+        },
+        "item": {
+          "descricao": "CARRE SUI CONG SADIA IWP",
+          "id": 107,
+          "marca": "Sadia",
+          "ncm": "٠٢٠٣١٩٠٠"
+        },
+        "nome": "ncm_nao_ascii"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "descrição genérica",
+          "trava": 2
+        },
+        "item": {
+          "descricao": "SADIA",
+          "id": 108,
+          "marca": "Sadia",
+          "ncm": "02031900"
+        },
+        "nome": "so_marca"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "descrição genérica",
+          "trava": 2
+        },
+        "item": {
+          "descricao": "CARNE SUINA SADIA",
+          "id": 109,
+          "marca": "Sadia",
+          "ncm": "02031900"
+        },
+        "nome": "carne_suina"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 2,
+          "motivo": "vinculada a canônicos diferentes",
+          "trava": 4
+        },
+        "item": {
+          "descricao": "PERNIL SUINO SADIA",
+          "id": 110,
+          "marca": "Sadia",
+          "ncm": "02032900"
+        },
+        "nome": "historico_dividido"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 99,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 2,
+          "motivo": "canônico inexistente no caso",
+          "trava": 5
+        },
+        "item": {
+          "descricao": "PALETA SUINA SADIA",
+          "id": 111,
+          "marca": "Sadia",
+          "ncm": "02032900"
+        },
+        "nome": "canonico_apagado"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 2,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 1,
+          "motivo": "canônico de outra marca",
+          "trava": 5
+        },
+        "item": {
+          "descricao": "COSTELA SUINA SADIA",
+          "id": 112,
+          "marca": "Sadia",
+          "ncm": "02032900"
+        },
+        "nome": "canonico_outra_marca"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 10,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 1,
+          "motivo": "você rejeitou ou corrigiu \"Filé de Peito Sadia\" para esta descrição",
+          "trava": 6
+        },
+        "item": {
+          "descricao": "FILE PEITO SADIA",
+          "id": 113,
+          "marca": "Sadia",
+          "ncm": "02071400"
+        },
+        "nome": "canonico_recusado"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 3,
+          "classe": "SIM",
+          "confianca": "0.9900",
+          "itens_historico": 2,
+          "motivo": "Mesma descrição, marca e NCM 16010000 já vinculados por você a \"Linguiça Defumada Sadia\" em 2 itens.",
+          "trava": null
+        },
+        "item": {
+          "descricao": "LINGUICA DEFUMADA SADIA",
+          "id": 114,
+          "marca": "Sadia",
+          "ncm": "16010000"
+        },
+        "nome": "sim_linguica_defumada"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 1,
+          "classe": "TALVEZ_SIM",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "mesmo nome de produto já validado",
+          "trava": null
+        },
+        "item": {
+          "descricao": "CARRE SUINO SADIA 18KG",
+          "id": 115,
+          "marca": "Sadia",
+          "ncm": "02031900"
+        },
+        "nome": "talvez_sim_tamanho"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 1,
+          "classe": "TALVEZ_SIM",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "mesmo nome de produto já validado",
+          "trava": null
+        },
+        "item": {
+          "descricao": "CARRE SUINO RESFRIADO SADIA",
+          "id": 116,
+          "marca": "Sadia",
+          "ncm": "02031900"
+        },
+        "nome": "talvez_sim_conservacao"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "palavra em comum com produto validado",
+          "trava": null
+        },
+        "item": {
+          "descricao": "SOBRECOXA FRANGO SADIA",
+          "id": 117,
+          "marca": "Sadia",
+          "ncm": "02071400"
+        },
+        "nome": "coxa_x_sobrecoxa"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "sem precedente",
+          "trava": null
+        },
+        "item": {
+          "descricao": "LOMBO SUINO SADIA",
+          "id": 118,
+          "marca": "Sadia",
+          "ncm": "02031900"
+        },
+        "nome": "carre_x_lombo"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "sem precedente",
+          "trava": null
+        },
+        "item": {
+          "descricao": "COXAO MOLE SADIA",
+          "id": 119,
+          "marca": "Sadia",
+          "ncm": "02013000"
+        },
+        "nome": "coxa_x_coxao"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "palavra em comum com produto validado",
+          "trava": null
+        },
+        "item": {
+          "descricao": "CARRE SUINO TEMPERADO SADIA",
+          "id": 120,
+          "marca": "Sadia",
+          "ncm": "02031900"
+        },
+        "nome": "carre_x_temperado"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "candidatos divergentes",
+          "trava": null
+        },
+        "item": {
+          "descricao": "PERNIL SUINO SADIA 10KG",
+          "id": 121,
+          "marca": "Sadia",
+          "ncm": "02032900"
+        },
+        "nome": "divergentes_no_historico"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "candidatos divergentes",
+          "trava": null
+        },
+        "item": {
+          "descricao": "PICANHA SADIA 1KG",
+          "id": 122,
+          "marca": "Sadia",
+          "ncm": "02013000"
+        },
+        "nome": "divergentes_historico_x_nome"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 1,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "candidato sem a mesma marca, recusado ou de outro NCM",
+          "trava": null
+        },
+        "item": {
+          "descricao": "CARRE SUINO SADIA 18KG",
+          "id": 123,
+          "marca": "Sadia",
+          "ncm": "16010000"
+        },
+        "nome": "candidato_outro_ncm"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 10,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "candidato sem a mesma marca, recusado ou de outro NCM",
+          "trava": null
+        },
+        "item": {
+          "descricao": "FILE PEITO SADIA 1KG",
+          "id": 124,
+          "marca": "Sadia",
+          "ncm": "02071400"
+        },
+        "nome": "candidato_recusado"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "sem precedente",
+          "trava": null
+        },
+        "item": {
+          "descricao": "PICANHA BOVINA FRIBOI",
+          "id": 125,
+          "marca": "Friboi",
+          "ncm": "02013000"
+        },
+        "nome": "marca_fora_da_lista"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "descrição genérica",
+          "trava": 2
+        },
+        "item": {
+          "descricao": "SADIA SEARA",
+          "id": 126,
+          "marca": null,
+          "ncm": "02031900"
+        },
+        "nome": "marcas_em_conflito"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": null,
+          "classe": "TALVEZ_NAO",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "descrição genérica",
+          "trava": 2
+        },
+        "item": {
+          "descricao": "12X500 C10 TP1",
+          "id": 127,
+          "marca": null,
+          "ncm": "02031900"
+        },
+        "nome": "codigos_sem_letras"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 5,
+          "classe": "TALVEZ_SIM",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "mesmo nome de produto já validado",
+          "trava": null
+        },
+        "item": {
+          "descricao": "BISTECA SUINA SADIA 1KG",
+          "id": 128,
+          "marca": "Sadia",
+          "ncm": "02031900"
+        },
+        "nome": "carre_x_bisteca"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 2,
+          "classe": "SIM",
+          "confianca": "0.9900",
+          "itens_historico": 1,
+          "motivo": "Mesma descrição, marca e NCM 02031900 já vinculados por você a \"Carré Suíno Seara\" em 1 item.",
+          "trava": null
+        },
+        "item": {
+          "descricao": "CARRE SUI CONG SEARA",
+          "id": 129,
+          "marca": "Seara",
+          "ncm": "02031900"
+        },
+        "nome": "sim_marca_propria"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 4,
+          "classe": "SIM",
+          "confianca": "0.9900",
+          "itens_historico": 1,
+          "motivo": "Mesma descrição, marca e NCM 02071400 já vinculados por você a \"Coxa de Frango Sadia\" em 1 item.",
+          "trava": null
+        },
+        "item": {
+          "descricao": "COXA FRANGO SADIA",
+          "id": 130,
+          "marca": "Sadia",
+          "ncm": "02071400"
+        },
+        "nome": "sim_um_item"
+      },
+      {
+        "contexto": "padrao",
+        "esperado": {
+          "canonico_id": 4,
+          "classe": "TALVEZ_SIM",
+          "confianca": null,
+          "itens_historico": 0,
+          "motivo": "mesmo nome de produto já validado",
+          "trava": null
+        },
+        "item": {
+          "descricao": "COXA FRANGO SADIA 1KG",
+          "id": 131,
+          "marca": "Sadia",
+          "ncm": "02071400"
+        },
+        "nome": "talvez_sim_so_historico"
+      }
+    ],
+    "contextos": {
+      "padrao": {
+        "aliases_por_marca": [
+          [
+            "Sadia",
+            [
+              "SADIA"
+            ]
+          ],
+          [
+            "Seara",
+            [
+              "SEARA"
+            ]
+          ],
+          [
+            "Perdigão",
+            [
+              "PERDIGAO"
+            ]
+          ],
+          [
+            "Pif Paf",
+            [
+              "PIF PAF",
+              "PIFPAF"
+            ]
+          ],
+          [
+            "Nobre",
+            [
+              "NOBRE"
+            ]
+          ],
+          [
+            "Céu Azul",
+            [
+              "CEU AZUL"
+            ]
+          ]
+        ],
+        "antes_de_palavra_comum": [
+          "CARNE",
+          "CARNES",
+          "CORTE",
+          "CORTES",
+          "LINHA",
+          "PECA",
+          "PECAS"
+        ],
+        "canonicos": [
+          {
+            "id": 1,
+            "itens_vinculados": 3,
+            "marca_efetiva": "Sadia",
+            "ncm4": [
+              "0203"
+            ],
+            "nome": "Carré Suíno Sadia"
+          },
+          {
+            "id": 2,
+            "itens_vinculados": 3,
+            "marca_efetiva": "Seara",
+            "ncm4": [
+              "0203"
+            ],
+            "nome": "Carré Suíno Seara"
+          },
+          {
+            "id": 3,
+            "itens_vinculados": 2,
+            "marca_efetiva": "Sadia",
+            "ncm4": [
+              "1601"
+            ],
+            "nome": "Linguiça Defumada Sadia"
+          },
+          {
+            "id": 4,
+            "itens_vinculados": 1,
+            "marca_efetiva": "Sadia",
+            "ncm4": [
+              "0207"
+            ],
+            "nome": "Coxa de Frango Sadia"
+          },
+          {
+            "id": 5,
+            "itens_vinculados": 1,
+            "marca_efetiva": "Sadia",
+            "ncm4": [
+              "0203"
+            ],
+            "nome": "Bisteca Suína Sadia"
+          },
+          {
+            "id": 6,
+            "itens_vinculados": 1,
+            "marca_efetiva": null,
+            "ncm4": [
+              "0203"
+            ],
+            "nome": "Carré Suíno"
+          },
+          {
+            "id": 7,
+            "itens_vinculados": 0,
+            "marca_efetiva": "Sadia",
+            "ncm4": [
+              "0203"
+            ],
+            "nome": "Lombo Suíno Sadia"
+          },
+          {
+            "id": 8,
+            "itens_vinculados": 1,
+            "marca_efetiva": "Sadia",
+            "ncm4": [
+              "0203"
+            ],
+            "nome": "Pernil Suíno Sadia"
+          },
+          {
+            "id": 9,
+            "itens_vinculados": 1,
+            "marca_efetiva": "Sadia",
+            "ncm4": [
+              "0203"
+            ],
+            "nome": "Pernil Sadia"
+          },
+          {
+            "id": 10,
+            "itens_vinculados": 1,
+            "marca_efetiva": "Sadia",
+            "ncm4": [
+              "0207"
+            ],
+            "nome": "Filé de Peito Sadia"
+          },
+          {
+            "id": 11,
+            "itens_vinculados": 1,
+            "marca_efetiva": "Sadia",
+            "ncm4": [
+              "0201"
+            ],
+            "nome": "Picanha Bovina Sadia"
+          },
+          {
+            "id": 12,
+            "itens_vinculados": 1,
+            "marca_efetiva": "Sadia",
+            "ncm4": [
+              "0201"
+            ],
+            "nome": "Picanha Sadia"
+          }
+        ],
+        "historico": [
+          {
+            "canonico_id": 5,
+            "chave": "BISTECA SUINO",
+            "descricao_norm": "BISTECA SUINA SADIA",
+            "itens": 1,
+            "marca_norm": "SADIA",
+            "ncm": "02031900"
+          },
+          {
+            "canonico_id": 2,
+            "chave": "CARRE SUINO",
+            "descricao_norm": "CARRE SUI CONG IWP",
+            "itens": 1,
+            "marca_norm": "SEARA",
+            "ncm": "02031900"
+          },
+          {
+            "canonico_id": 1,
+            "chave": "CARRE SUINO",
+            "descricao_norm": "CARRE SUI CONG SADIA IWP",
+            "itens": 3,
+            "marca_norm": "SADIA",
+            "ncm": "02031900"
+          },
+          {
+            "canonico_id": 2,
+            "chave": "CARRE SUINO",
+            "descricao_norm": "CARRE SUI CONG SEARA",
+            "itens": 1,
+            "marca_norm": "SEARA",
+            "ncm": "02031900"
+          },
+          {
+            "canonico_id": 6,
+            "chave": "CARRE SUINO",
+            "descricao_norm": "CARRE SUINO",
+            "itens": 1,
+            "marca_norm": "",
+            "ncm": "02031900"
+          },
+          {
+            "canonico_id": 2,
+            "chave": "COSTELA SUINO",
+            "descricao_norm": "COSTELA SUINA SADIA",
+            "itens": 1,
+            "marca_norm": "SADIA",
+            "ncm": "02032900"
+          },
+          {
+            "canonico_id": 4,
+            "chave": "COXA FRANGO",
+            "descricao_norm": "COXA FRANGO SADIA",
+            "itens": 1,
+            "marca_norm": "SADIA",
+            "ncm": "02071400"
+          },
+          {
+            "canonico_id": 10,
+            "chave": "FILE PEITO",
+            "descricao_norm": "FILE PEITO SADIA",
+            "itens": 1,
+            "marca_norm": "SADIA",
+            "ncm": "02071400"
+          },
+          {
+            "canonico_id": 3,
+            "chave": "LINGUICA DEFUMADA",
+            "descricao_norm": "LINGUICA DEFUMADA SADIA",
+            "itens": 2,
+            "marca_norm": "SADIA",
+            "ncm": "16010000"
+          },
+          {
+            "canonico_id": 99,
+            "chave": "PALETA SUINO",
+            "descricao_norm": "PALETA SUINA SADIA",
+            "itens": 2,
+            "marca_norm": "SADIA",
+            "ncm": "02032900"
+          },
+          {
+            "canonico_id": 8,
+            "chave": "PERNIL SUINO",
+            "descricao_norm": "PERNIL SUINO SADIA",
+            "itens": 1,
+            "marca_norm": "SADIA",
+            "ncm": "02032900"
+          },
+          {
+            "canonico_id": 9,
+            "chave": "PERNIL SUINO",
+            "descricao_norm": "PERNIL SUINO SADIA",
+            "itens": 1,
+            "marca_norm": "SADIA",
+            "ncm": "02032900"
+          },
+          {
+            "canonico_id": 12,
+            "chave": "PICANHA FATIADA",
+            "descricao_norm": "PICANHA FATIADA SADIA",
+            "itens": 1,
+            "marca_norm": "SADIA",
+            "ncm": "02013000"
+          },
+          {
+            "canonico_id": 11,
+            "chave": "PICANHA",
+            "descricao_norm": "PICANHA SADIA",
+            "itens": 1,
+            "marca_norm": "SADIA",
+            "ncm": "02013000"
+          }
+        ],
+        "palavras_comuns": [
+          "NOBRE"
+        ],
+        "recusas": [
+          [
+            "FILE PEITO SADIA",
+            "SADIA",
+            10
+          ],
+          [
+            "FILE PEITO SADIA 1KG",
+            "SADIA",
+            10
+          ]
+        ]
+      }
+    }
+  },
+  "versao_nucleo": "2"
+}

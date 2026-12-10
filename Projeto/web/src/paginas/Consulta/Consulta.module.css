@@ -1,0 +1,304 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.titulo {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--cor-texto);
+  margin: 0;
+}
+
+.subtitulo {
+  font-size: 14px;
+  color: var(--cor-texto-secundario);
+  margin: 0;
+}
+
+.blocoPergunta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.rotuloPergunta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cor-texto-secundario);
+}
+
+.campoPergunta {
+  padding: var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-size: var(--tamanho-texto-base);
+  font-family: var(--fonte-base);
+  resize: vertical;
+}
+
+.campoPergunta:focus {
+  outline: 2px solid var(--cor-link);
+  outline-offset: 1px;
+}
+
+.acaoConsultar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.contadorPergunta {
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.blocoResposta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.caixaResposta {
+  padding: var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-size: var(--tamanho-texto-base);
+}
+
+.tituloFontes {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cor-texto);
+  margin: 0 0 12px 0;
+}
+
+.avisoRespostaIndisponivel {
+  padding: var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-base);
+  font-style: italic;
+}
+
+.avisoContagem {
+  padding: var(--espaco-3);
+  border: 1px solid var(--cor-accent);
+  border-radius: var(--raio-borda);
+  background: var(--cor-accent-fundo);
+  color: var(--cor-texto);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.avisoTruncado {
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+  margin: 0 0 12px 0;
+}
+
+.blocoSql {
+  margin: 0;
+}
+
+.blocoSql summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cor-texto-secundario);
+}
+
+.codigoSql {
+  margin: var(--espaco-2) 0 0 0;
+  padding: var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.blocoBloqueado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  align-items: flex-start;
+}
+
+.rotuloStatus {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cor-texto-secundario);
+  margin: 0;
+}
+
+.caixaBloqueio {
+  width: 100%;
+  padding: var(--espaco-3);
+  border-radius: var(--raio-borda);
+  background: var(--cor-erro-fundo);
+  border: 1px solid var(--cor-erro);
+}
+
+.bloqueioTitulo {
+  color: var(--cor-erro);
+  font-size: 14px;
+  margin: 0;
+}
+
+.estadoVazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-1);
+  padding: var(--espaco-5) 0;
+  text-align: center;
+}
+
+.estadoVazioTitulo {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cor-texto);
+  margin: 0;
+}
+
+.estadoVazioTexto {
+  font-size: 14px;
+  color: var(--cor-texto);
+  margin: 0 0 12px 0;
+}
+
+.tabelaWrapper {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela td {
+  font-size: 13px;
+  color: var(--cor-texto);
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela tr:last-child td {
+  border-bottom: none;
+}
+
+.celulaNumerica {
+  text-align: right;
+}
+
+.contagem {
+  font-size: 14px;
+  color: var(--cor-texto);
+  margin: 0 0 12px 0;
+}
+
+.avisoConsultando {
+  position: fixed;
+  bottom: var(--espaco-4);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding: var(--espaco-2) var(--espaco-3);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pill);
+  box-shadow: var(--sombra-flutuante);
+  color: var(--cor-texto);
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 50;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--cor-borda);
+  border-top-color: var(--cor-link);
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-3);
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+}
+
+.exportarItens {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--espaco-3);
+}
+
+.grupoCanceladas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+}
+
+.opcaoCanceladas {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  color: var(--cor-texto);
+  font-size: 13px;
+}
+
+.ajudaCanceladas,
+.escolhaUsada {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+
+.linkAviso {
+  color: var(--cor-link);
+  font-weight: 700;
+}

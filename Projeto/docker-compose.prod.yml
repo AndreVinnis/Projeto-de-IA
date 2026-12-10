@@ -1,0 +1,225 @@
+# Compose de PRODUÇÃO. O docker-compose.yml é só de desenvolvimento (portas
+# do banco/Redis publicadas, MailHog, --reload, bind mount do código).
+#
+# As imagens (backend e caddy) vêm do GHCR, publicadas pelo workflow
+# deploy-prod.yml, e a tag é sempre o SHA do commit (IMAGE_TAG). Nunca usar
+# `latest`: a tag é o que permite o rollback.
+#
+# IMAGE_TAG é obrigatória em TODO comando do compose (ps, logs, exec também),
+# porque a interpolação das imagens é avaliada em qualquer subcomando. Na VPS,
+# o passo 0 do Runbook define a tag em uso e um atalho para o comando:
+#
+#   export IMAGE_TAG=$(cat /opt/leitorxml/estado/tag_atual)
+#   DC="docker compose -p leitodexml-prod -f /opt/leitorxml/repo/docker-compose.prod.yml --env-file /opt/leitorxml/.env.prod"
+#
+# O `env_file: .env.prod` dos serviços é relativo a este arquivo, ou seja,
+# /opt/leitorxml/repo/.env.prod. Na VPS o arquivo de verdade fica em
+# /opt/leitorxml/.env.prod (fora do checkout), e lá existe um symlink
+# `ln -s ../.env.prod /opt/leitorxml/repo/.env.prod`, feito uma vez como root
+# depois do clone. O `.gitignore` ignora `.env.*`, então o link não aparece como
+# alteração no checkout.
+#
+# Quem faz o deploy é o deploy.sh (Apêndice B do Plano de Deploy), nesta ordem,
+# para a stack antiga continuar atendendo enquanto a nova é preparada:
+#
+#   1. $DC pull api caddy (com a tag nova)
+#   2. $DC run --rm migrate (com a tag nova, e se falhar aborta sem tocar no que roda)
+#   3. $DC up -d --no-deps api caddy, e health check
+#   4. $DC up -d --no-deps worker (o worker antigo drena a tarefa corrente
+#      enquanto a API nova já atende)
+#
+# Os `depends_on` abaixo (api e worker esperam o migrate) servem ao `up` manual
+# ou local, que sobe tudo de uma vez. O deploy.sh sobe com `--no-deps` e, por
+# isso, não depende deles.
+#
+# Para testar este compose na máquina de dev, com build local em vez de pull:
+#
+#   IMAGE_TAG=local docker compose -f docker-compose.prod.yml -f docker-compose.prod.build.yml --env-file .env.prod up -d --build
+#
+# ROLLBACK: subir a tag anterior pulando o `migrate`:
+#
+#   IMAGE_TAG=<sha-anterior> $DC up -d --no-deps api worker caddy
+#
+# O `migrate` fica de fora de propósito: a imagem antiga não conhece a revisão
+# do Alembic que a nova aplicou, e o `alembic upgrade head` dela falharia com
+# "Can't locate revision", derrubando api e worker junto. Por isso toda
+# migration precisa ser retrocompatível com o código anterior (ver "Política de
+# migrations" no README.md).
+#
+# Só no PRIMEIRO deploy, depois do primeiro `up` (com IMAGE_TAG e $DC definidos
+# como acima):
+#
+#   $DC exec db sh /scripts/criar_usuario_consulta.sh
+#   $DC exec api python -m app.scripts.criar_admin --superadmin --nome "X" --email a@b.com
+#
+# Só o Caddy publica portas (80/443). MySQL e Redis ficam só na rede interna.
+# O Streamlit (frontend/) fica de fora: o app em produção é o React (web/).
+
+# Nome diferente do de dev (leitodexml) de propósito: os volumes viram
+# leitodexml-prod_*, e um teste deste arquivo na máquina de dev não reaproveita
+# o banco de dev (que tem outras senhas -- o MySQL ignora MYSQL_*_PASSWORD
+# quando o volume já existe).
+name: leitodexml-prod
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+# Variáveis montadas a partir das senhas do .env.prod, para cada senha ficar
+# num lugar só. Têm precedência sobre o env_file.
+x-backend-env: &backend-env
+  DATABASE_URL: mysql+pymysql://${MYSQL_USER:?defina MYSQL_USER no .env.prod}:${MYSQL_PASSWORD:?defina MYSQL_PASSWORD no .env.prod}@db:3306/${MYSQL_DATABASE:?defina MYSQL_DATABASE no .env.prod}
+  DATABASE_URL_CONSULTA: mysql+pymysql://nfe_consulta:${MYSQL_CONSULTA_PASSWORD:?defina MYSQL_CONSULTA_PASSWORD no .env.prod}@db:3306/${MYSQL_DATABASE:?defina MYSQL_DATABASE no .env.prod}
+  REDIS_URL: redis://:${REDIS_PASSWORD:?defina REDIS_PASSWORD no .env.prod}@redis:6379/0
+  CELERY_BROKER_URL: redis://:${REDIS_PASSWORD:?defina REDIS_PASSWORD no .env.prod}@redis:6379/0
+  CELERY_RESULT_BACKEND: redis://:${REDIS_PASSWORD:?defina REDIS_PASSWORD no .env.prod}@redis:6379/1
+  # React e API na mesma origem (Caddy): links de e-mail, CORS e cookie
+  # apontam todos para o domínio público.
+  API_BASE_URL: https://${DOMINIO:?defina DOMINIO no .env.prod}
+  FRONTEND_BASE_URL: https://${DOMINIO:?defina DOMINIO no .env.prod}
+  CORS_ORIGINS: https://${DOMINIO:?defina DOMINIO no .env.prod}
+  COOKIE_SECURE: "true"
+  EXPOR_DOCS_API: "false"
+
+x-backend: &backend
+  # Dono do GHCR em minúsculas (o do repositório é AndreVinnisMacambira). Tem
+  # que bater com o REGISTRY que o deploy-prod.yml monta a partir do dono.
+  image: ghcr.io/andrevinnismacambira/leitor-de-xml-backend:${IMAGE_TAG:?defina IMAGE_TAG}
+  restart: unless-stopped
+  env_file:
+    - .env.prod
+  environment: *backend-env
+  logging: *logging
+
+services:
+  db:
+    # Tag exata, por digest. A mesma tag está no job `migrations` do
+    # .github/workflows/tests.yml: trocar nos dois.
+    image: mysql:8.0.46@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?defina MYSQL_ROOT_PASSWORD no .env.prod}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?defina MYSQL_DATABASE no .env.prod}
+      MYSQL_USER: ${MYSQL_USER:?defina MYSQL_USER no .env.prod}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?defina MYSQL_PASSWORD no .env.prod}
+      MYSQL_CONSULTA_PASSWORD: ${MYSQL_CONSULTA_PASSWORD:?defina MYSQL_CONSULTA_PASSWORD no .env.prod}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/mysql:/scripts:ro
+    healthcheck:
+      # 127.0.0.1 e não localhost: com localhost o ping vai pelo socket Unix e
+      # responde OK já durante o servidor temporário da inicialização, antes de
+      # a porta 3306 abrir, e o migrate do primeiro deploy pode falhar ao
+      # conectar. Com 127.0.0.1 o ping só passa quando o TCP está de pé.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    logging: *logging
+
+  redis:
+    image: redis:7.4.11-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD:?defina REDIS_PASSWORD no .env.prod} --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:?defina REDIS_PASSWORD no .env.prod}", "--no-auth-warning", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    logging: *logging
+
+  migrate:
+    <<: *backend
+    command: alembic upgrade head
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *backend
+    # Sem --reload. --proxy-headers só confia no X-Forwarded-For vindo do IP
+    # fixo do Caddy (ver `networks` no serviço caddy) -- é esse IP do cliente
+    # que o limite de tentativas usa (app/core/limite_taxa.py). Nunca "*".
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2 --proxy-headers --forwarded-allow-ips 172.28.60.10
+    volumes:
+      - nfe_uploads:/tmp/nfe_uploads
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  worker:
+    <<: *backend
+    # --concurrency explícito: sem ele o Celery usa o número de CPUs da máquina.
+    command: celery -A app.workers.celery_app worker --loglevel=info --concurrency=4
+    # A chamada ao Claude na normalização vai até 300 s (_TIMEOUT_SEGUNDOS em
+    # app/ai/normalizador_produtos.py). O padrão do Docker (10 s) mataria o
+    # lote no meio. Com folga acima de 300 s, o SIGTERM vira um warm shutdown
+    # do Celery, que espera a tarefa corrente: ela tem a chance de terminar, ou
+    # ao menos de commitar o lote em andamento, antes do SIGKILL. A
+    # normalização é UMA tarefa para todos os lotes e o código não trata o
+    # SIGTERM, então uma execução longa é cortada aos 330 s. Nesse caso a tarefa
+    # morre e NÃO é reentregue (só processar_xml_nfe tem acks_late), a trava de
+    # normalização fica presa até o TTL (900 s, e o usuário recebe 409 até lá)
+    # e um novo disparo retoma dos lotes já salvos. Por isso o deploy.sh sobe a
+    # API nova antes de trocar o worker.
+    stop_grace_period: 330s
+    volumes:
+      - nfe_uploads:/tmp/nfe_uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  caddy:
+    # React (estático) + Caddy servindo / e encaminhando /api/* para a API, com
+    # HTTPS automático (Let's Encrypt). Ver docker/Caddyfile e Dockerfile.caddy.
+    image: ghcr.io/andrevinnismacambira/leitor-de-xml-caddy:${IMAGE_TAG:?defina IMAGE_TAG}
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    environment:
+      DOMINIO: ${DOMINIO:?defina DOMINIO no .env.prod}
+      EMAIL_ACME: ${EMAIL_ACME:?defina EMAIL_ACME no .env.prod}
+    volumes:
+      - caddy_data:/data # certificados -- não apagar (limite de emissão do Let's Encrypt)
+      - caddy_config:/config
+    networks:
+      default:
+        # Único IP de onde a API aceita X-Forwarded-For (--forwarded-allow-ips).
+        ipv4_address: 172.28.60.10
+    depends_on:
+      api:
+        condition: service_healthy
+    logging: *logging
+
+networks:
+  default:
+    # Sub-rede diferente da de dev (172.28.50.0/24) para as duas stacks
+    # poderem coexistir na mesma máquina. Se trocar, ajustar o ipv4_address
+    # do caddy e o --forwarded-allow-ips da api.
+    ipam:
+      config:
+        - subnet: 172.28.60.0/24
+
+volumes:
+  db_data:
+  redis_data:
+  nfe_uploads:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,31 @@
+# Override SÓ para testar o compose de produção na máquina de dev, construindo
+# as imagens localmente em vez de puxá-las do GHCR:
+#
+#   IMAGE_TAG=local docker compose -f docker-compose.prod.yml -f docker-compose.prod.build.yml --env-file .env.prod up -d --build
+#
+# A VPS nunca usa este arquivo: lá as imagens vêm sempre do registry, pela tag
+# do SHA. Anchors YAML não atravessam arquivos, por isso o bloco de build se
+# repete em cada serviço backend (mesma imagem, então o build é cacheado).
+services:
+  migrate:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        APP_VERSION: ${IMAGE_TAG}
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        APP_VERSION: ${IMAGE_TAG}
+  worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        APP_VERSION: ${IMAGE_TAG}
+  caddy:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.caddy
