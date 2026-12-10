@@ -1,4 +1,6 @@
-from pydantic import field_validator
+from typing import Literal
+
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Valores que já apareceram como default/exemplo (incluindo o placeholder do
@@ -80,6 +82,14 @@ class Settings(BaseSettings):
     # antes da normalização (app/contagem/filtro_nomes.py). Fica gravada no
     # log de auditoria de cada execução filtrada.
     normalizacao_filtro_limiar: float = 0.65
+
+    # Agente de normalização (app/agente/). desligado = comportamento sem o
+    # agente; sombra = decide e registra, tudo vai à IA; ativo = o que a regra
+    # resolve não vai à IA. O teto da janela fica abaixo do visibility_timeout
+    # do Celery (1800 s).
+    agente_modo: Literal["desligado", "sombra", "ativo"] = "desligado"
+    agente_disparo: Literal["automatico", "manual"] = "manual"
+    agente_janela_segundos: int = Field(default=60, ge=1, le=900)
 
     # /docs, /redoc e /openapi.json. Desligado por default (produção): o
     # schema inteiro da API fica público com ele ligado. O compose de dev

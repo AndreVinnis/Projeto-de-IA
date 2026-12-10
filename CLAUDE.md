@@ -36,8 +36,10 @@ wins.
 
 ### Agent architecture (summary)
 
-Source of truth: `Projeto/docs/agente-normalizacao/escopo.md`. **Not
-implemented yet** (next step is R0).
+Source of truth: `Projeto/docs/agente-normalizacao/escopo.md`. **Only R0 is
+implemented** (contracts, migration `b7f2a9c4d1e8`, hooks and cycle recording);
+every other function of `app/agente/` raises `NotImplementedError` and every
+other hook does nothing until its front lands.
 
 - Package `app/agente/`: perception, action and state types; `agente.passo()`
   decides without I/O, `atuadores.py` is the only place that writes, and the
@@ -775,7 +777,7 @@ one's own account. Emailed approval links are refused if the admin is no longer
 active/admin. First superadmin: `criar_admin --superadmin` (promotes the account
 if the e-mail exists).
 
-**Fifteen Alembic migrations exist** (linear chain, no branches): `0c771bc92658`
+**Sixteen Alembic migrations exist** (linear chain, no branches): `0c771bc92658`
 (initial schema, recreating what was previously created via
 `Base.metadata.create_all`) → `baf1eebe0db2` (auth/approval fields on
 `usuarios`) → `d3a1f9c2b4e7` (scopes `produtos_canonicos` by
@@ -797,7 +799,9 @@ unique key, new `contagem_itens`) → `c7e3a9d1f5b2` (nullable `papel`,
 `itens_nota`) → `f3c9a7e1b5d2` (new `aprovacoes_filtro_normalizacao`
 table) → `a6d1c8e4f2b9` (new `regras_conversao` table,
 `produtos_canonicos.unidade_contagem` with `server_default 'KG'` and nine nullable
-columns on `contagem_itens`; current head). A pre-Alembic DB needs `alembic stamp
+columns on `contagem_itens`) → `b7f2a9c4d1e8` (new `ciclos_agente` and
+`regras_vocabulario` tables and the agent columns on `sugestoes_normalizacao`;
+current head). A pre-Alembic DB needs `alembic stamp
 0c771bc92658` before `upgrade head`; a fresh DB just needs `upgrade head`.
 
 **Known gaps** (don't assume these exist): reconciliation engine
@@ -808,8 +812,8 @@ single-use links (`app/api/routes_auth.py`) and an admin UI
 `POST /api/usuarios/{id}/aprovar|reprovar` and the batch
 `/aprovar-lote|/reprovar-lote` variants in `app/api/routes_usuarios.py`).
 **In progress in this clone:** the normalization agent (`app/agente/`, see
-"This is a university clone" at the top). Today only its docs exist: no package,
-settings, migration or screen yet.
+"This is a university clone" at the top). R0 is in place; no front is
+implemented yet and there is no agent screen.
 
 **`cliente_caso_id` access control is intentionally not implemented**: any
 authenticated, approved user can pass any `cliente_caso_id` to

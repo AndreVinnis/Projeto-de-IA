@@ -9,6 +9,7 @@ from pydantic import StringConstraints
 from sqlalchemy import and_, case, func, or_
 from sqlalchemy.orm import Session, aliased
 
+from app.agente import ganchos as ganchos_agente
 from app.ai.embeddings import gerar_embeddings, serializar_embedding
 from app.contagem import filtro_nomes, motivos
 from app.api.routes_contagem import SEM_CODIGO, ROTULO_SEM_CODIGO
@@ -811,6 +812,19 @@ async def transferir_canonico(
             .filter(SugestaoNormalizacao.produto_canonico_sugerido_id == produto_canonico_id)
             .update({"produto_canonico_sugerido_id": destino_id}, synchronize_session=False)
         )
+        # Previsão e primeira revisão do agente também são FK para o canônico,
+        # e o acerto é medido comparando-as com o sugerido.
+        for coluna in (
+            SugestaoNormalizacao.canonico_previsto_id,
+            SugestaoNormalizacao.primeira_revisao_canonico_id,
+        ):
+            # Lê antes: um UPDATE sem linha casando travaria, no MySQL, o
+            # intervalo do índice onde o worker insere as sugestões novas.
+            ids = [i for (i,) in db.query(SugestaoNormalizacao.id).filter(coluna == produto_canonico_id)]
+            if ids:
+                db.query(SugestaoNormalizacao).filter(SugestaoNormalizacao.id.in_(ids)).update(
+                    {coluna: destino_id}, synchronize_session=False
+                )
         # NOT NULL e sem ON DELETE CASCADE: repontar é a única saída que não
         # apaga achado nem deixa a FK barrar o delete. cliente_caso_id não
         # muda -- origem e destino são do mesmo caso, garantido acima.
@@ -857,6 +871,7 @@ async def listar_sugestoes(
     busca: str | None = Query(None, max_length=200),
     limit: int = 50,
     offset: int = 0,
+    origem: str | None = None,
     usuario: Usuario = Depends(usuario_atual_ativo),
 ):
     """
@@ -894,6 +909,11 @@ async def listar_sugestoes(
             except ValueError:
                 raise HTTPException(status_code=400, detail=f"Status inválido: {status}")
             query = query.filter(SugestaoNormalizacao.status == status_enum)
+
+        if origem is not None:
+            if origem not in ("ia", "regra"):
+                raise HTTPException(status_code=400, detail=f"Origem inválida: {origem}")
+            query = query.filter(SugestaoNormalizacao.origem == origem)
 
         if categoria is not None:
             query = query.filter(ProdutoCanonico.categoria == categoria)
@@ -942,6 +962,8 @@ async def listar_sugestoes(
                 "situacao_nota": nota.situacao.value if nota.situacao is not None else None,
                 "confianca": float(sugestao.confianca),
                 "status": sugestao.status.value,
+                "origem": sugestao.origem,
+                "motivo_triagem": sugestao.motivo_triagem,
                 "criado_em": sugestao.criado_em,
             }
             for sugestao, item, nota, canonico, vinculado in resultados
@@ -1046,8 +1068,17 @@ def _revisar(
         resumo = f"Sugestão {sugestao_id} rejeitada"
 
     db.add(LogAuditoria(usuario_id=usuario_id, acao=acao, resultado_resumo=resumo))
+    if status_anterior == StatusRevisao.PENDENTE:
+        ganchos_agente.ao_primeira_revisao(sugestao, item.produto_canonico_id if confirmado else None)
 
     return {"status": "ok", "sugestao_id": sugestao_id}
+
+
+def _avisar_agente(resultados: list[dict], usuario_id: int) -> None:
+    """Chamar DEPOIS do commit, só com as revisões que valeram."""
+    ids = [r["sugestao_id"] for r in resultados if r["status"] == "ok"]
+    if ids:
+        ganchos_agente.ao_revisar(ids, usuario_id)
 
 
 def _ordenar_sugestoes_lote(db: Session, ids: list[int]) -> list[int]:
@@ -1079,6 +1110,7 @@ async def confirmar_sugestoes_lote(
         casos = _casos_das_sugestoes(db, ids)
         db.commit()
         _disparar_recalculo(casos)
+        _avisar_agente(resultados, usuario.id)
         return {"resultados": resultados}
     finally:
         db.close()
@@ -1100,6 +1132,7 @@ async def rejeitar_sugestoes_lote(
         casos = _casos_das_sugestoes(db, ids)
         db.commit()
         _disparar_recalculo(casos)
+        _avisar_agente(resultados, usuario.id)
         return {"resultados": resultados}
     finally:
         db.close()
@@ -1116,6 +1149,7 @@ async def confirmar_sugestao(
         casos = _casos_das_sugestoes(db, [sugestao_id])
         db.commit()
         _disparar_recalculo(casos)
+        _avisar_agente([resultado], usuario.id)
         return resultado
     finally:
         db.close()
@@ -1132,6 +1166,7 @@ async def rejeitar_sugestao(
         casos = _casos_das_sugestoes(db, [sugestao_id])
         db.commit()
         _disparar_recalculo(casos)
+        _avisar_agente([resultado], usuario.id)
         return resultado
     finally:
         db.close()
@@ -1175,6 +1210,7 @@ async def corrigir_sugestao(
         )
         db.commit()
         _disparar_recalculo([nota.cliente_caso_id])
+        _avisar_agente([resultado], usuario.id)
         return resultado
     finally:
         db.close()

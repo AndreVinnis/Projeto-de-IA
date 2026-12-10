@@ -7,6 +7,9 @@ os.environ.setdefault("SECRET_KEY", "chave-de-teste-apenas-para-pytest-012345678
 # O compose de dev liga as docs da API no container `api`; os testes cobrem o
 # default de produção (desligado), então forçam o valor antes de importar o app.
 os.environ["EXPOR_DOCS_API"] = "false"
+# Mesmo motivo: o .env de quem desenvolve liga o agente de normalização.
+os.environ["AGENTE_MODO"] = "desligado"
+os.environ["AGENTE_DISPARO"] = "manual"
 
 import pytest
 from fastapi.testclient import TestClient
@@ -265,6 +268,7 @@ def db_session_factory(monkeypatch):
     monkeypatch.setattr("app.api.routes_quantidade.SessionLocal", TestSessionLocal)
     monkeypatch.setattr("app.scripts.conferir_contagem.SessionLocal", TestSessionLocal)
     monkeypatch.setattr("app.scripts.pacote_conferencia.SessionLocal", TestSessionLocal)
+    monkeypatch.setattr("app.agente.ganchos.SessionLocal", TestSessionLocal)
 
     yield TestSessionLocal
 

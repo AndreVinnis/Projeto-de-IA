@@ -8,6 +8,7 @@ from celery.utils.log import get_task_logger
 from sqlalchemy import insert
 from sqlalchemy.exc import IntegrityError
 
+from app.agente import ganchos as ganchos_agente
 from app.ai import consumo as consumo_normalizacao
 from app.ai.embeddings import gerar_embeddings, selecionar_candidatos_similares, serializar_embedding
 from app.ai.normalizador_produtos import ItemParaNormalizar, sugerir_normalizacao
@@ -150,6 +151,7 @@ def _disparar_varredura_se_lote_terminou(db, lote_id: str) -> None:
     lote = db.get(Lote, lote_id)
     if lote is not None:
         aplicar_eventos_pendentes.delay(lote.cliente_caso_id)
+        ganchos_agente.ao_concluir_upload(lote.cliente_caso_id, lote_id)
 
 
 def _marcar_processando(db, arquivo_lote_id: int) -> None:
@@ -782,6 +784,7 @@ def _processar_lote_normalizacao(
     usar_filtro_embedding: bool,
     embeddings_descricoes: dict[str, list[float]],
     memoria_resposta: dict | None = None,
+    campos_por_item: dict[int, dict] | None = None,
 ) -> dict:
     """
     Pede à IA as sugestões de um lote e adiciona na sessão os canônicos
@@ -1116,6 +1119,7 @@ def _processar_lote_normalizacao(
             _marcar_sem_sugestao(chave, "marca_diferente")
             continue
 
+        campos_resposta = ganchos_agente.campos_da_resposta(resultado)
         for item_id in itens_por_chave[chave]:
             db.add(
                 SugestaoNormalizacao(
@@ -1123,6 +1127,10 @@ def _processar_lote_normalizacao(
                     produto_canonico_sugerido_id=produto_canonico_id,
                     confianca=resultado.confianca,
                     status=StatusRevisao.PENDENTE,
+                    **ganchos_agente.campos_validos(
+                        {**campos_resposta, **(campos_por_item or {}).get(item_id, {})},
+                        catalogo.por_id,
+                    ),
                 )
             )
             sugestoes_criadas += 1
@@ -1215,6 +1223,7 @@ def normalizar_produtos_pendentes(
     repetir_sem_sugestao: bool = False,
     nomes: list[str] | None = None,
     usuario_id: int | None = None,
+    disparo: str = "manual",
 ) -> dict:
     """
     Busca itens de nota sem produto_canonico e sem sugestão pendente/já
@@ -1265,7 +1274,7 @@ def normalizar_produtos_pendentes(
                 "motivo": "Já existe uma normalização em andamento para este caso.",
             }
         return _normalizar_produtos_pendentes(
-            self, cliente_caso_id, task_id, repetir_sem_sugestao, nomes, usuario_id
+            self, cliente_caso_id, task_id, repetir_sem_sugestao, nomes, usuario_id, disparo
         )
     finally:
         if task_id is not None:
@@ -1290,6 +1299,8 @@ def _registrar_consumo_normalizacao(cliente_caso_id: int, task_id: str | None, r
             "sugestoes_criadas", "itens_ja_resolvidos", "itens_sem_resposta", "sugestoes_descartadas_marca",
             "itens_marcados_sem_sugestao", "consumo", "duracao_segundos",
             "itens_aprovados_filtro", "itens_retidos_filtro", "descricoes_aprovadas_filtro",
+            # Só existem com o agente ligado (app/agente/ganchos.py).
+            "ciclo_id", "chaves_pendentes", *ganchos_agente.CONTADORES_TRIAGEM,
         )
         resumo = {"cliente_caso_id": cliente_caso_id, "task_id": task_id}
         resumo.update({campo: resultado[campo] for campo in campos if campo in resultado})
@@ -1391,6 +1402,7 @@ def _normalizar_produtos_pendentes(
     repetir_sem_sugestao: bool = False,
     nomes: list[str] | None = None,
     usuario_id: int | None = None,
+    disparo: str = "manual",
 ) -> dict:
     inicio_execucao = time.perf_counter()
     db = SessionLocal()
@@ -1400,7 +1412,13 @@ def _normalizar_produtos_pendentes(
     # Contadores do filtro por nome (vazio sem `nomes`): entram em todo
     # retorno a partir do filtro, no progresso e no log de consumo.
     contadores_filtro: dict = {}
+    # Ciclo do agente (None em desligado ou se o registro falhar) e os números
+    # dele que o resultado da normalização não carrega.
+    ciclo_id: int | None = None
+    contadores_ciclo: dict = {}
+    contadores_triagem: dict = {}
     try:
+        ciclo_id = ganchos_agente.iniciar_ciclo(cliente_caso_id, task_id, disparo)
         # A marca de cada item é determinística (app/contagem/marca.py) e tem
         # de estar gravada antes de montar os lotes: ela entra no prompt, na
         # chave de deduplicação e na guarda contra canônico de outra marca.
@@ -1528,6 +1546,36 @@ def _normalizar_produtos_pendentes(
                 }
                 return resultado
 
+        def _verificar_trava() -> None:
+            if task_id is not None and not trava_normalizacao.renovar(cliente_caso_id, task_id):
+                raise _TravaPerdida()
+
+        motivo_trava_perdida = (
+            "A trava da normalização expirou antes do fim; processamento "
+            "interrompido para não duplicar sugestões."
+        )
+
+        # Contados antes da triagem do agente, que pode tirar chaves do envio.
+        contadores_ciclo = {
+            "itens_pendentes": len(itens_pendentes),
+            "chaves_pendentes": len(itens_por_chave),
+        }
+        try:
+            triagem_agente = ganchos_agente.triar_pendentes(
+                db, cliente_caso_id, ciclo_id, itens_por_chave, dados_por_chave, _verificar_trava
+            )
+        except _TravaPerdida:
+            resultado = {
+                "status": "falha_lote",
+                "motivo": motivo_trava_perdida,
+                "lote_com_falha": 1,
+                "lotes_salvos": 0,
+            }
+            return resultado
+        itens_por_chave = triagem_agente.itens_por_chave
+        contadores_triagem = triagem_agente.contadores
+        contadores_ciclo["enviadas_ia"] = len(itens_por_chave)
+
         def _carregar_catalogo() -> _CatalogoEmMemoria:
             return _CatalogoEmMemoria(
                 db.query(ProdutoCanonico)
@@ -1585,15 +1633,6 @@ def _normalizar_produtos_pendentes(
             except Exception as exc:  # noqa: BLE001
                 logger.warning("Normalização: falha ao publicar progresso: %r", exc)
 
-        def _verificar_trava() -> None:
-            if task_id is not None and not trava_normalizacao.renovar(cliente_caso_id, task_id):
-                raise _TravaPerdida()
-
-        motivo_trava_perdida = (
-            "A trava da normalização expirou antes do fim; processamento "
-            "interrompido para não duplicar sugestões."
-        )
-
         _publicar_progresso(0)
 
         # Catálogo pequeno: mantém o comportamento de sempre (lista cheia no
@@ -1602,7 +1641,7 @@ def _normalizar_produtos_pendentes(
         # lote -- ver LIMIAR_FILTRO_EMBEDDING acima.
         usar_filtro_embedding = len(catalogo.existentes) > LIMIAR_FILTRO_EMBEDDING
         embeddings_descricoes: dict[str, list[float]] = {}
-        if usar_filtro_embedding:
+        if usar_filtro_embedding and chaves:
             try:
                 vetores, erro = _executar_com_tentativas(
                     db,
@@ -1643,6 +1682,7 @@ def _normalizar_produtos_pendentes(
                     usar_filtro_embedding,
                     embeddings_descricoes,
                     memoria_resposta,
+                    triagem_agente.campos_por_item,
                 )
 
             try:
@@ -1693,8 +1733,13 @@ def _normalizar_produtos_pendentes(
             # devolvido) e o log ainda precisa dizer o que aconteceu.
             resultado.setdefault("status", "interrompida")
             resultado.update(contadores_filtro)
+            # O que a regra fez aparece mesmo que o registro do ciclo falhe.
+            resultado.update(contadores_triagem)
+            if ciclo_id is not None:
+                resultado.update(contadores_ciclo, ciclo_id=ciclo_id)
             resultado["consumo"] = consumo.para_dict()
             resultado["duracao_segundos"] = time.perf_counter() - inicio_execucao
+            ganchos_agente.encerrar_ciclo(ciclo_id, resultado)
             _registrar_consumo_normalizacao(cliente_caso_id, task_id, resultado)
         finally:
             consumo_normalizacao.encerrar(token_consumo)

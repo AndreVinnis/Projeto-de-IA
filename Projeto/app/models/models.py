@@ -8,6 +8,7 @@ from sqlalchemy import (
     DateTime,
     Enum as SAEnum,
     ForeignKey,
+    Index,
     Integer,
     LargeBinary,
     Numeric,
@@ -183,11 +184,12 @@ class StatusRevisao(str, Enum):
 
 class SugestaoNormalizacao(Base):
     """
-    Sugestão da IA de que um item pertence a um produto_canonico,
-    aguardando (ou já com) revisão humana obrigatória.
+    Sugestão (da IA ou de uma regra do agente) de que um item pertence a um
+    produto_canonico, aguardando (ou já com) revisão humana obrigatória.
     """
 
     __tablename__ = "sugestoes_normalizacao"
+    __table_args__ = (Index("ix_sugestoes_normalizacao_ciclo_id", "ciclo_id"),)
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     item_nota_id = Column(Integer, ForeignKey("itens_nota.id"), nullable=False, index=True)
@@ -199,6 +201,98 @@ class SugestaoNormalizacao(Base):
     revisado_por_usuario_id = Column(Integer, ForeignKey("usuarios.id"), nullable=True)
     revisado_em = Column(DateTime, nullable=True)
     criado_em = Column(DateTime, default=datetime.utcnow)
+
+    # Agente de normalização (app/agente/).
+    # 'ia' | 'regra'
+    origem = Column(String(5), nullable=False, default="ia", server_default="ia")
+    classe_triagem = Column(String(12), nullable=True)
+    motivo_triagem = Column(String(500), nullable=True)
+    # Previsão da regra, gravada também quando a sugestão é da IA (modo sombra).
+    canonico_previsto_id = Column(
+        Integer,
+        ForeignKey("produtos_canonicos.id", name="fk_sugestoes_canonico_previsto"),
+        nullable=True,
+    )
+    regras_aplicadas = Column(Text, nullable=True)  # JSON: ids de RegraVocabulario
+    mapeamentos_ia = Column(Text, nullable=True)  # JSON: lista de {de, para}
+    # Resultado da primeira revisão humana, congelado pelo crítico.
+    primeira_revisao_status = Column(String(10), nullable=True)
+    primeira_revisao_canonico_id = Column(
+        Integer,
+        ForeignKey("produtos_canonicos.id", name="fk_sugestoes_primeira_revisao_canonico"),
+        nullable=True,
+    )
+    primeira_revisao_em = Column(DateTime, nullable=True)
+    ciclo_id = Column(
+        Integer,
+        ForeignKey("ciclos_agente.id", name="fk_sugestoes_ciclo", ondelete="SET NULL"),
+        nullable=True,
+    )
+
+
+class CicloAgente(Base):
+    """
+    Uma execução da normalização com o agente ligado (modo sombra ou ativo),
+    com os contadores usados nas métricas. Ver app/agente/ganchos.py.
+    """
+
+    __tablename__ = "ciclos_agente"
+    __table_args__ = (Index("ix_ciclos_agente_caso_inicio", "cliente_caso_id", "iniciado_em"),)
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    cliente_caso_id = Column(Integer, ForeignKey("clientes_casos.id"), nullable=False)
+    modo = Column(String(10), nullable=False)  # 'sombra' | 'ativo'
+    disparo = Column(String(10), nullable=False)  # 'automatico' | 'manual'
+    iniciado_em = Column(DateTime, default=datetime.utcnow, nullable=False)
+    encerrado_em = Column(DateTime, nullable=True)
+    # em_andamento | ok | vazio | falha_lote | falha_filtro | erro_inesperado | interrompida
+    status = Column(String(30), nullable=False, default="em_andamento", server_default="em_andamento")
+    # chaves_pendentes, resolvidas_* e enviadas_ia contam chaves; os demais, itens.
+    chaves_pendentes = Column(Integer, nullable=False, default=0, server_default="0")
+    itens_pendentes = Column(Integer, nullable=False, default=0, server_default="0")
+    resolvidas_sim_exato = Column(Integer, nullable=False, default=0, server_default="0")
+    resolvidas_vocabulario = Column(Integer, nullable=False, default=0, server_default="0")
+    sugestoes_regra = Column(Integer, nullable=False, default=0, server_default="0")
+    enviadas_ia = Column(Integer, nullable=False, default=0, server_default="0")
+    sugestoes_ia = Column(Integer, nullable=False, default=0, server_default="0")
+    chamadas_ia = Column(Integer, nullable=False, default=0, server_default="0")
+    tokens_entrada = Column(Integer, nullable=False, default=0, server_default="0")
+    tokens_saida = Column(Integer, nullable=False, default=0, server_default="0")
+    tokens_cache_criacao = Column(Integer, nullable=False, default=0, server_default="0")
+    tokens_cache_leitura = Column(Integer, nullable=False, default=0, server_default="0")
+    task_id = Column(String(155), nullable=True)
+
+
+class RegraVocabulario(Base):
+    """
+    Substituição de termo aprendida das sugestões aprovadas (T1 -> TIPO 1).
+    O agente só cria regra 'proposta'; um administrador ativa ou rejeita.
+    Nunca é apagada, só desativada. Vale apenas para o caso.
+    """
+
+    __tablename__ = "regras_vocabulario"
+    __table_args__ = (
+        Index("ix_regras_vocabulario_caso_status", "cliente_caso_id", "status"),
+        Index("ix_regras_vocabulario_caso_origem", "cliente_caso_id", "termo_origem"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    cliente_caso_id = Column(Integer, ForeignKey("clientes_casos.id"), nullable=False)
+    termo_origem = Column(String(120), nullable=False)
+    termo_destino = Column(String(120), nullable=False)
+    # 'proposta' | 'ativa' | 'rejeitada' | 'desativada'
+    status = Column(String(12), nullable=False, default="proposta", server_default="proposta")
+    sugestao_origem_id = Column(
+        Integer, ForeignKey("sugestoes_normalizacao.id", ondelete="SET NULL"), nullable=True
+    )
+    previa = Column(Text, nullable=True)  # JSON do último resultado da prévia
+    motivo_rejeicao = Column(String(500), nullable=True)
+    substitui_regra_id = Column(Integer, ForeignKey("regras_vocabulario.id"), nullable=True)
+    criado_por_usuario_id = Column(Integer, ForeignKey("usuarios.id"), nullable=True)  # NULL = agente
+    revisado_por_usuario_id = Column(Integer, ForeignKey("usuarios.id"), nullable=True)
+    revisado_em = Column(DateTime, nullable=True)
+    vezes_usada = Column(Integer, nullable=False, default=0, server_default="0")
+    criado_em = Column(DateTime, default=datetime.utcnow, nullable=False)
 
 
 class TipoAchado(str, Enum):
