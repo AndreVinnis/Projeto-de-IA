@@ -6,6 +6,7 @@ Uso: python -m app.scripts.medir_normalizacao consumo --cliente-caso-id 3
      [--desde 2026-10-23] [--detalhes]
      python -m app.scripts.medir_normalizacao consistencia --cliente-caso-id 3
      [--detalhes]
+     python -m app.scripts.medir_normalizacao agente --cliente-caso-id 3
 
 Os três subcomandos são só leitura. Estimar e consistencia calculam a marca
 em memória com a regra de atribuir_marcas. Decimais saem como string no JSON.
@@ -36,7 +37,8 @@ from app.ai.consumo import ConsumoNormalizacao
 from app.core.database import SessionLocal
 from app.contagem import triagem, triagem_nucleo as nucleo
 from app.models.models import (
-    ItemNota, LogAuditoria, Nota, SituacaoNota, StatusRevisao, SugestaoNormalizacao,
+    CicloAgente, ItemNota, LogAuditoria, Nota, RegraVocabulario, SituacaoNota,
+    StatusRevisao, SugestaoNormalizacao,
 )
 from app.workers import tasks
 
@@ -332,6 +334,148 @@ def medir_consistencia(cliente_caso_id: int, detalhes: bool = False) -> dict:
     return relatorio
 
 
+def medir_agente(cliente_caso_id: int) -> list[dict]:
+    """Emite métricas sem descrições ou nomes, uma linha para cada ciclo."""
+    if cliente_caso_id <= 0:
+        raise ValueError("cliente_caso_id deve ser positivo")
+    db = SessionLocal()
+    try:
+        with db.no_autoflush:
+            ciclos = (
+                db.query(CicloAgente)
+                .filter(CicloAgente.cliente_caso_id == cliente_caso_id)
+                .order_by(CicloAgente.iniciado_em, CicloAgente.id)
+                .all()
+            )
+            ids = [ciclo.id for ciclo in ciclos]
+            revisoes_por_ciclo = {}
+            regras_por_ciclo = {}
+            if ids:
+                revisoes = (
+                    db.query(
+                        SugestaoNormalizacao.ciclo_id,
+                        SugestaoNormalizacao.origem,
+                        SugestaoNormalizacao.produto_canonico_sugerido_id,
+                        SugestaoNormalizacao.primeira_revisao_canonico_id,
+                        SugestaoNormalizacao.canonico_previsto_id,
+                    )
+                    .join(ItemNota, ItemNota.id == SugestaoNormalizacao.item_nota_id)
+                    .join(Nota, Nota.id == ItemNota.nota_id)
+                    .filter(
+                        Nota.cliente_caso_id == cliente_caso_id,
+                        SugestaoNormalizacao.ciclo_id.in_(ids),
+                        SugestaoNormalizacao.primeira_revisao_em.isnot(None),
+                    )
+                    .all()
+                )
+                for ciclo_id, origem, sugerido, revisado, previsto in revisoes:
+                    metricas_ciclo = revisoes_por_ciclo.setdefault(
+                        ciclo_id,
+                        {
+                            origem: {"revisadas": 0, "acertos": 0}
+                            for origem in ("ia", "regra")
+                        },
+                    )
+                    if origem in metricas_ciclo:
+                        metricas_ciclo[origem]["revisadas"] += 1
+                        metricas_ciclo[origem]["acertos"] += sugerido == revisado
+                    if previsto is not None:
+                        previsao = metricas_ciclo.setdefault(
+                            "previsao", {"revisadas": 0, "acertos": 0}
+                        )
+                        previsao["revisadas"] += 1
+                        previsao["acertos"] += previsto == revisado
+
+                decisoes_regra = (
+                    db.query(RegraVocabulario.status, SugestaoNormalizacao.ciclo_id)
+                    .join(
+                        SugestaoNormalizacao,
+                        SugestaoNormalizacao.id == RegraVocabulario.sugestao_origem_id,
+                    )
+                    .filter(
+                        RegraVocabulario.cliente_caso_id == cliente_caso_id,
+                        SugestaoNormalizacao.ciclo_id.in_(ids),
+                        RegraVocabulario.status.in_(("ativa", "rejeitada")),
+                    )
+                    .all()
+                )
+                for status, ciclo_id in decisoes_regra:
+                    decisoes = regras_por_ciclo.setdefault(
+                        ciclo_id, {"aprovadas": 0, "rejeitadas": 0}
+                    )
+                    decisoes["aprovadas" if status == "ativa" else "rejeitadas"] += 1
+            dados_ciclos = [
+                {
+                    "id": ciclo.id,
+                    "modo": ciclo.modo,
+                    "disparo": ciclo.disparo,
+                    "status": ciclo.status,
+                    "iniciado_em": ciclo.iniciado_em,
+                    "encerrado_em": ciclo.encerrado_em,
+                    "chaves_pendentes": ciclo.chaves_pendentes,
+                    "resolvidas_sim_exato": ciclo.resolvidas_sim_exato,
+                    "resolvidas_vocabulario": ciclo.resolvidas_vocabulario,
+                    "chamadas_ia": ciclo.chamadas_ia,
+                    "tokens_entrada": ciclo.tokens_entrada,
+                    "tokens_saida": ciclo.tokens_saida,
+                    "tokens_cache_criacao": ciclo.tokens_cache_criacao,
+                    "tokens_cache_leitura": ciclo.tokens_cache_leitura,
+                }
+                for ciclo in ciclos
+            ]
+    finally:
+        try:
+            db.rollback()
+        finally:
+            db.close()
+
+    linhas = []
+    for ciclo in dados_ciclos:
+        chaves = ciclo["chaves_pendentes"]
+        cobertura = (
+            Decimal(ciclo["resolvidas_sim_exato"] + ciclo["resolvidas_vocabulario"])
+            / Decimal(chaves)
+            if chaves
+            else Decimal(0)
+        )
+        duracao = (
+            (ciclo["encerrado_em"] - ciclo["iniciado_em"]).total_seconds()
+            if ciclo["encerrado_em"] is not None and ciclo["iniciado_em"] is not None
+            else None
+        )
+        revisoes = revisoes_por_ciclo.get(
+            ciclo["id"],
+            {"ia": {"revisadas": 0, "acertos": 0},
+             "regra": {"revisadas": 0, "acertos": 0},
+             "previsao": {"revisadas": 0, "acertos": 0}},
+        )
+        linhas.append(
+            {
+                "ciclo_id": ciclo["id"],
+                "modo": ciclo["modo"],
+                "disparo": ciclo["disparo"],
+                "status": ciclo["status"],
+                "cobertura": format(cobertura, ".4f"),
+                "chaves_pendentes": chaves,
+                "chamadas_ia": ciclo["chamadas_ia"],
+                "tokens_entrada": ciclo["tokens_entrada"],
+                "tokens_saida": ciclo["tokens_saida"],
+                "tokens_cache_criacao": ciclo["tokens_cache_criacao"],
+                "tokens_cache_leitura": ciclo["tokens_cache_leitura"],
+                "duracao_segundos": duracao,
+                "acerto_por_origem": {
+                    origem: revisoes[origem] for origem in ("ia", "regra")
+                },
+                "acerto_previsao": revisoes.get(
+                    "previsao", {"revisadas": 0, "acertos": 0}
+                ),
+                "regras_aprovadas": regras_por_ciclo.get(ciclo["id"], {}).get("aprovadas", 0),
+                "regras_rejeitadas": regras_por_ciclo.get(ciclo["id"], {}).get("rejeitadas", 0),
+            }
+        )
+    return linhas
+
+
 def _positivo(valor: str) -> int:
     try:
         numero = int(valor)
@@ -366,11 +510,17 @@ def main(argv: list[str] | None = None) -> int:
     consistencia = subcomandos.add_parser("consistencia", help="medir consistência do histórico humano")
     consistencia.add_argument("--cliente-caso-id", type=_positivo, required=True)
     consistencia.add_argument("--detalhes", action="store_true")
+    agente = subcomandos.add_parser("agente", help="medir ciclos do agente")
+    agente.add_argument("--cliente-caso-id", type=_positivo, required=True)
     args = parser.parse_args(argv)
     if args.comando == "consumo":
         relatorio = medir_consumo(args.cliente_caso_id, args.ultimas, args.desde)
     elif args.comando == "estimar":
         relatorio = medir_estimativa(args.cliente_caso_id, args.desde, args.detalhes)
+    elif args.comando == "agente":
+        for ciclo in medir_agente(args.cliente_caso_id):
+            print(json.dumps(ciclo, ensure_ascii=False, separators=(",", ":"), default=str))
+        return 0
     else:
         relatorio = medir_consistencia(args.cliente_caso_id, args.detalhes)
     print(json.dumps(relatorio, ensure_ascii=False, indent=2, default=str))

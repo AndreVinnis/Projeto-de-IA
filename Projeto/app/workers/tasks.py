@@ -154,6 +154,11 @@ def _disparar_varredura_se_lote_terminou(db, lote_id: str) -> None:
         ganchos_agente.ao_concluir_upload(lote.cliente_caso_id, lote_id)
 
 
+@celery_app.task(name="agente_janela_expirou")
+def agente_janela_expirou(cliente_caso_id: int, marca: str) -> None:
+    ganchos_agente.ao_expirar_janela(cliente_caso_id, marca)
+
+
 def _marcar_processando(db, arquivo_lote_id: int) -> None:
     """
     Marca o início do processamento com commit imediato, antes de qualquer

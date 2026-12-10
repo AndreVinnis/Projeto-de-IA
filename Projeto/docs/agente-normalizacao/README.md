@@ -5,9 +5,12 @@ aprendizagem descrito no trabalho da disciplina de Inteligência Artificial (UEP
 item, entre regra determinística e IA para sugerir o produto canônico, e aprende vocabulário com as sugestões
 da IA aprovadas pelo advogado.
 
-**Onde estamos:** a [R0](rodadas/R0-contratos.md) está implementada. A Frente 1 tem os planos
-[R1-F1](rodadas/R1-F1-janela.md) e [R2-F1](rodadas/R2-F1-metricas.md) escritos. Próximo passo: cada frente
-escrever e executar a sua R1.
+**Onde estamos:** a [R0](rodadas/R0-contratos.md), a janela e o crítico da Frente 1
+([R1-F1](rodadas/R1-F1-janela.md)) e suas métricas
+([R2-F1](rodadas/R2-F1-metricas.md)) estão implementados. A rota de métricas é
+`GET /api/agente/metricas?cliente_caso_id=...`, e o relatório por ciclo está no subcomando
+`python -m app.scripts.medir_normalizacao agente --cliente-caso-id N`. O fluxo automático ainda requer
+validação manual no Compose do clone. As demais frentes seguem pendentes.
 
 ## Nesta pasta
 

@@ -11,13 +11,18 @@ módulo).
 import json
 import logging
 from collections.abc import Callable, Collection
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from functools import wraps
 
 from sqlalchemy.orm import Session
 
 from app.agente import config
+from app.agente import atuadores as atuadores_agente
+from app.agente.agente import AgenteNormalizacao
+from app.agente.estado import carregar_estado
+from app.agente.percepcoes import JanelaExpirou, UploadConcluido
+from app.agente import janela
 from app.core.database import SessionLocal
 from app.models.models import CicloAgente, SugestaoNormalizacao
 
@@ -103,7 +108,23 @@ def campos_validos(campos: dict, canonicos: Collection[int]) -> dict:
 
 @_gancho(_nada)
 def ao_concluir_upload(cliente_caso_id: int, lote_id: str) -> None:
-    """Frente 1. Pode ser chamado mais de uma vez para o mesmo envio."""
+    """Abre ou renova a janela automática após o último arquivo do lote."""
+    if config.disparo() == "manual":
+        return None
+    marca = janela.registrar(cliente_caso_id)
+    with SessionLocal() as db:
+        estado = replace(carregar_estado(db, cliente_caso_id), marca_janela=marca)
+        acoes = AgenteNormalizacao(estado).passo(UploadConcluido(cliente_caso_id, lote_id))
+        atuadores_agente.executar(db, acoes)
+
+
+@_gancho(_nada)
+def ao_expirar_janela(cliente_caso_id: int, marca: str) -> None:
+    """Revalida a marca e executa as ações da janela na sessão do worker."""
+    with SessionLocal() as db:
+        estado = carregar_estado(db, cliente_caso_id)
+        acoes = AgenteNormalizacao(estado).passo(JanelaExpirou(cliente_caso_id, marca))
+        atuadores_agente.executar(db, acoes)
 
 
 @_gancho(_nada)
@@ -205,6 +226,9 @@ def ao_primeira_revisao(sugestao: SugestaoNormalizacao, canonico_id: int | None)
     primeira revisão). `canonico_id` é None na rejeição."""
     if config.modo() == "desligado":
         return None
+    from app.agente.critico import congelar_primeira_revisao
+
+    congelar_primeira_revisao(sugestao, canonico_id, datetime.utcnow())
 
 
 @_gancho(_nada)

@@ -63,11 +63,9 @@ ASSINATURAS = {
 }
 
 NAO_IMPLEMENTADAS = (
-    "estado.carregar_estado", "janela.registrar", "janela.marca_atual",
-    "agente.AgenteNormalizacao.passo", "atuadores.executar", "vocabulario.aplicar_vocabulario",
+    "vocabulario.aplicar_vocabulario",
     "desempenho.avaliar", "gerador.selecionar_para_ia", "aprendizagem.filtrar_candidatas",
-    "aprendizagem.calcular_previa", "critico.congelar_primeira_revisao", "critico.acertou",
-    "critico.metricas",
+    "aprendizagem.calcular_previa",
 )
 
 TIPOS = {

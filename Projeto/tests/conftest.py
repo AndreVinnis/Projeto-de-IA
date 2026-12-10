@@ -111,6 +111,30 @@ def trava_normalizacao(monkeypatch):
     return trava
 
 
+class JanelaAgenteFalsa:
+    def __init__(self):
+        self.marcas: dict[int, str] = {}
+        self.sequencia = 0
+
+    def registrar(self, cliente_caso_id):
+        self.sequencia += 1
+        marca = f"marca-{self.sequencia}"
+        self.marcas[cliente_caso_id] = marca
+        return marca
+
+    def marca_atual(self, cliente_caso_id):
+        return self.marcas.get(cliente_caso_id)
+
+
+@pytest.fixture(autouse=True)
+def janela_agente(monkeypatch):
+    """Substitui o Redis da janela de espera por um dicionário previsível."""
+    fake = JanelaAgenteFalsa()
+    monkeypatch.setattr("app.agente.janela.registrar", fake.registrar)
+    monkeypatch.setattr("app.agente.janela.marca_atual", fake.marca_atual)
+    return fake
+
+
 class TravaContagemFalsa:
     """Substitui o Redis de app/core/trava_contagem.py por dict/set, com a
     mesma semântica (trava só pelo dono; marca "sujo" consumida uma vez)."""
@@ -269,6 +293,8 @@ def db_session_factory(monkeypatch):
     monkeypatch.setattr("app.scripts.conferir_contagem.SessionLocal", TestSessionLocal)
     monkeypatch.setattr("app.scripts.pacote_conferencia.SessionLocal", TestSessionLocal)
     monkeypatch.setattr("app.agente.ganchos.SessionLocal", TestSessionLocal)
+    monkeypatch.setattr("app.api.routes_agente_metricas.SessionLocal", TestSessionLocal)
+    monkeypatch.setattr("app.scripts.medir_normalizacao.SessionLocal", TestSessionLocal)
 
     yield TestSessionLocal
 
