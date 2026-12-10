@@ -1,15 +1,10 @@
 # Compose de DESENVOLVIMENTO. A imagem do backend roda como usuário `app`
-# (uid 10001, ver docker/Dockerfile). Um volume nfe_uploads criado antes dessa
-# mudança tem dono root e a API/worker não conseguem gravar nele. Correção
-# única, só para quem já tinha o volume:
-#
-#   docker compose run --rm --user root api chown -R 10001:10001 /tmp/nfe_uploads
-#
-# Volume novo herda o dono certo. Os testes (pytest) rodam fora do container:
-# a imagem não leva mais pytest (ver requirements-dev.txt).
-# Não mudar: o nome do projeto prefixa os volumes (leitodexml_db_data,
-# leitodexml_nfe_uploads). Trocar aqui aponta a stack para volumes novos e vazios.
-name: leitodexml
+# (uid 10001, ver docker/Dockerfile). Os testes (pytest) rodam fora do
+# container: a imagem não leva mais pytest (ver requirements-dev.txt).
+# Nome próprio do clone: ele prefixa os volumes (fiscalis-agente_db_data,
+# fiscalis-agente_nfe_uploads), que assim não se misturam com os do projeto
+# original. Não voltar para o nome do original.
+name: fiscalis-agente
 services:
   db:
     image: mysql:8.0
@@ -60,7 +55,7 @@ services:
     # exato, o uvicorn pega o último endereço não confiável do header, que é
     # o que o Vite acrescenta. Nunca usar "*": com "*" o uvicorn 0.30 pega o
     # primeiro endereço do header, que o próprio cliente escolhe.
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --proxy-headers --forwarded-allow-ips ${FORWARDED_ALLOW_IPS:-172.28.50.10}
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --proxy-headers --forwarded-allow-ips ${FORWARDED_ALLOW_IPS:-172.28.70.10}
     volumes:
       - .:/code
       - nfe_uploads:/tmp/nfe_uploads
@@ -126,7 +121,7 @@ services:
       default:
         # IP fixo: é o único endereço de onde a API aceita X-Forwarded-For
         # (FORWARDED_ALLOW_IPS no serviço api).
-        ipv4_address: 172.28.50.10
+        ipv4_address: 172.28.70.10
     environment:
       # Vazio de propósito: o browser chama caminho relativo (/api/...), que
       # o proxy do Vite (web/vite.config.ts, roda dentro deste container)
@@ -150,7 +145,7 @@ networks:
     # antes do próximo `up` (a rede é recriada).
     ipam:
       config:
-        - subnet: 172.28.50.0/24
+        - subnet: 172.28.70.0/24
 
 volumes:
   db_data:

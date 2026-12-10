@@ -23,10 +23,10 @@ wins.
   `Projeto/.github/`, below the repository root, so GitHub ignores them. Run
   `pytest -v` (and `npx tsc --noEmit` + `npm run build` for React) locally before
   integrating, and test migrations on MySQL by hand.
-- `Projeto/docker-compose.yml` still sets `name: leitodexml`, the same Compose
-  project as the original, so it would **share its database and upload volumes**.
-  Until R0 renames it, always use `docker compose -p fiscalis-agente ...`
-  (this applies to every `docker compose` command below).
+- `Projeto/docker-compose.yml` uses `name: fiscalis-agente` and the subnet
+  `172.28.70.0/24`, so the clone has its own volumes and network. Never set
+  them back to the original's values (`-p` or `COMPOSE_PROJECT_NAME` included).
+  Host ports are the same, so don't run both stacks at once.
 - No production secret belongs in this clone. Don't open or print `.env*` files.
 - The Streamlit app stays frozen.
 - `app/contagem/triagem_nucleo.py` is still **not edited** (decision D12 of the
@@ -732,7 +732,7 @@ startup (`config.py`, empty/`change-me`/<32 chars refuses to boot, and
 live in `app/core/limite_taxa.py` (Redis fixed window, fail-open, applied
 to login/forgot-password/register via `include_router(dependencies=...)`,
 keyed by e-mail read by route path, never by Content-Type, and by IP, which
-relies on the `web` container's fixed IP 172.28.50.10 being the only
+relies on the `web` container's fixed IP 172.28.70.10 being the only
 `FORWARDED_ALLOW_IPS` entry in docker-compose.yml
 and to `/api/consulta` and `/normalizar` per user; tests swap Redis for a
 dict via the autouse `limite_taxa` fixture); `UserManager.validate_password`

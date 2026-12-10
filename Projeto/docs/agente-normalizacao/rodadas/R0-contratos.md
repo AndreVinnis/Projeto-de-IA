@@ -8,12 +8,10 @@ A R0 não implementa o agente. Ao final dela, o sistema com `AGENTE_MODO=desliga
 
 ## 0. Antes do primeiro `docker compose up`
 
-O `Projeto/docker-compose.yml` fixa `name: leitodexml`, o mesmo nome do projeto original. Numa máquina que já
-roda o produto, o clone usaria os mesmos volumes de banco e de uploads, e a migration desta rodada alteraria
-o banco de desenvolvimento do produto.
+Já feito, antes da R0: o `Projeto/docker-compose.yml` usa `name: fiscalis-agente` e a sub-rede
+`172.28.70.0/24`. O clone tem volumes de banco e de uploads e rede próprios, e o banco dele nasce vazio.
 
-- Primeiro item da R0: trocar para `name: fiscalis-agente` e atualizar o comentário que acompanha a linha.
-- Até lá, subir sempre com `docker compose -p fiscalis-agente ...`.
+- Não subir o clone com `-p` nem com `COMPOSE_PROJECT_NAME` apontando para o nome do projeto original.
 - Os dois ambientes publicam as mesmas portas, então não sobem ao mesmo tempo sem remapeamento.
 - Cada pessoa cria o próprio `.env`, com chaves de IA do trabalho. Nenhum segredo de produção entra no clone,
   e um `.env.prod` herdado da cópia deve ser removido da pasta pelo dono.
@@ -335,7 +333,7 @@ Arquivo `tests/test_agente_contratos.py`.
 
 ## 8. Critérios de pronto
 
-- [ ] `name:` do compose trocado antes de qualquer migration rodar.
+- [x] `name:` e sub-rede do compose próprios do clone.
 - [ ] `pytest -v` verde, sem alterar teste existente além do `conftest.py`.
 - [ ] `npx tsc --noEmit` e `npm run build` verdes em `web/`.
 - [ ] Em MySQL de verdade (o do compose do clone): `alembic upgrade head`, `downgrade -1` e `upgrade head`. Os
