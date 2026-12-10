@@ -224,7 +224,8 @@ Rotas novas em `app/api/routes_agente.py` (`/api/agente`; leitura com `usuario_a
 - `POST /vocabulario/{id}/ativar`, `/rejeitar` (motivo obrigatório), `/desativar`
 - `POST /vocabulario` (regra criada à mão pelo administrador: nasce `proposta` e segue o mesmo caminho de
   prévia e ativação)
-- `GET /metricas?cliente_caso_id=` (modo, disparo, série por ciclo e totais)
+- `GET /metricas?cliente_caso_id=` (modo, disparo, série por ciclo e totais), em arquivo próprio,
+  `app/api/routes_agente_metricas.py`, com o mesmo prefixo, para as frentes 1 e 3 não editarem o mesmo arquivo
 
 `GET /api/produtos/sugestoes` passa a devolver `origem`, `motivo_triagem` e aceitar o filtro `origem`.
 

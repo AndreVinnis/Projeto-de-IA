@@ -1,10 +1,10 @@
 # R0: contratos
 
-Atualizado em 10/12/2026. Responsável: a definir. Revisada por todos antes de entrar em
+Atualizado em 10/12/2026. Responsável: André. Revisada por todos antes de entrar em
 `feat/agente-normalizacao`. A fonte de verdade sobre o comportamento é o [`escopo.md`](../escopo.md), e este
 plano fixa os nomes, os tipos e as assinaturas que as quatro frentes compartilham.
 
-A R0 não implementa o agente. Ao final dela, o sistema com `AGENTE_MODO=desligado` se comporta como hoje.
+A R0 não implementa o agente. A única parte que já funciona é o registro do ciclo (seção 4.6). Ao final dela, o sistema com `AGENTE_MODO=desligado` se comporta como hoje.
 
 ## 0. Antes do primeiro `docker compose up`
 
@@ -202,36 +202,45 @@ def carregar_estado(db, cliente_caso_id: int) -> EstadoAgente
 | `desempenho.py` | `class DecisaoItem: item_id: int; classe: str; canonico_id: int \| None; motivo: str; confianca: Decimal \| None; resolvido_por: Literal["sim_exato", "vocabulario"] \| None; regras_aplicadas: tuple[int, ...]` · `avaliar(itens: Sequence[ItemTriagem], contexto: ContextoTriagem, regras: Sequence[RegraVocab]) -> dict[int, DecisaoItem]` (puro) | 2 |
 | `gerador.py` | `selecionar_para_ia(itens_por_chave: Mapping[str, Sequence[int]], decisoes: Mapping[int, DecisaoItem], modo: Modo) -> dict[str, list[int]]` (em `sombra` devolve tudo) | 2 |
 | `aprendizagem.py` | `class Mapeamento: de: str; para: str` · `class RegraCandidata: termo_origem: str; termo_destino: str` · `class ItemPrevia: item: ItemTriagem; canonico_vinculado_id: int \| None` · `class ResultadoPrevia: itens_tocados: int; conflitos: int; pendentes_resolvidos: int; itens_em_conflito: tuple[int, ...]` · `filtrar_candidatas(mapeamentos, descricao_original: str, nome_canonico: str, pares_conhecidos, termos_de_marca) -> list[RegraCandidata]` · `calcular_previa(candidata: RegraCandidata, regras_ativas, itens: Sequence[ItemPrevia], contexto: ContextoTriagem) -> ResultadoPrevia` (as duas puras) | 3 |
-| `critico.py` | `congelar_primeira_revisao(sugestao, canonico_id: int \| None, quando: datetime) -> None` · `acertou(sugerido_id: int, primeira_canonico_id: int \| None) -> bool` · `metricas(db, cliente_caso_id: int) -> dict` (formato de `MetricasAgente`, seção 6) | 3 |
+| `critico.py` | `congelar_primeira_revisao(sugestao, canonico_id: int \| None, quando: datetime) -> None` · `acertou(sugerido_id: int, primeira_canonico_id: int \| None) -> bool` · `metricas(db, cliente_caso_id: int) -> dict` (formato de `MetricasAgente`, seção 6) | 1 |
 
 `ItemTriagem` e `ContextoTriagem` vêm de `app/contagem/triagem_nucleo.py`, que não é editado.
 
 ### 4.6 `ganchos.py` e os pontos de ligação
 
 Único arquivo do agente que o código existente importa. Na R0 cada gancho **não faz nada** e devolve o valor
-neutro. Em `desligado` continua assim para sempre. Fora de `desligado`, uma exceção dentro do gancho é
+neutro, com exceção de `iniciar_ciclo` e `encerrar_ciclo`, que já são implementados. Em `desligado` todos
+são neutros para sempre. Fora de `desligado`, uma exceção dentro do gancho é
 registrada no log e engolida (fail-open), exceto no congelamento da primeira revisão, que é parte da
 transação da revisão.
 
 | Gancho | Chamado em | Neutro | Frente |
 |---|---|---|---|
 | `ao_concluir_upload(cliente_caso_id, lote_id)` | `tasks._disparar_varredura_se_lote_terminou` | `None` | 1 |
-| `iniciar_ciclo(cliente_caso_id, task_id) -> int \| None` | início de `_normalizar_produtos_pendentes` | `None` | 1 |
-| `encerrar_ciclo(ciclo_id, resultado: dict)` | `finally` de `_normalizar_produtos_pendentes` | `None` | 1 |
+| `iniciar_ciclo(cliente_caso_id, task_id, disparo) -> int \| None` | início de `_normalizar_produtos_pendentes` | `None` | R0 |
+| `encerrar_ciclo(ciclo_id, resultado: dict)` | `finally` de `_normalizar_produtos_pendentes`, depois de `consumo` entrar no resultado | `None` | R0 |
 | `triar_pendentes(db, cliente_caso_id, ciclo_id, itens_por_chave, dados_por_chave) -> ResultadoGanchoTriagem` | depois da deduplicação e do filtro por nome, antes de carregar o catálogo | os mesmos `itens_por_chave`, sem campos | 2 |
 | `campos_da_resposta(sugestao_ia) -> dict` | criação da `SugestaoNormalizacao` em `_processar_lote_normalizacao` | `{}` | 3 |
-| `ao_primeira_revisao(sugestao, canonico_id)` | dentro de `routes_produtos._revisar` | `None` | 3 |
+| `ao_primeira_revisao(sugestao, canonico_id)` | dentro de `routes_produtos._revisar` | `None` | 1 |
 | `ao_revisar(sugestao_ids, usuario_id)` | rotas de revisão, depois do commit | `None` | 3 |
 
 ```python
 class ResultadoGanchoTriagem:
     itens_por_chave: dict[str, list[int]]          # o que segue para a IA
     campos_por_item: dict[int, dict[str, object]]  # colunas extras da sugestão (previsão em sombra, ciclo_id)
+    contadores: dict[str, int]                     # resolvidas_*, sugestoes_regra e enviadas_ia
 ```
 
 Se a triagem falhar, `triar_pendentes` ainda devolve o `ciclo_id` de cada item, para o ciclo não perder as
 sugestões da IA. `_processar_lote_normalizacao` ganha o parâmetro opcional `campos_por_item`. Quem precisar de outro ponto de
 ligação combina com a equipe antes de editar `tasks.py`.
+
+**Registro do ciclo.** `normalizar_produtos_pendentes` ganha o argumento nomeado `disparo`, com padrão
+`manual` (só o disparo automático da Frente 1 passa `automatico`). `iniciar_ciclo` cria a linha em sessão
+própria. `encerrar_ciclo` grava `encerrado_em`, o status (`vazio` quando não há item pendente), os totais
+do resultado, os contadores da triagem e o `consumo` (`chamadas_ia` = `tentativas_claude`, mais os quatro
+tipos de token). Os mesmos números entram no `LogAuditoria` `normalizacao_execucao`. Uma falha no registro
+não muda o resultado da normalização. O módulo abre `SessionLocal`, então o `conftest.py` o repatcha.
 
 ## 5. Ajustes obrigatórios no código existente
 
@@ -330,6 +339,8 @@ Arquivo `tests/test_agente_contratos.py`.
 - Excluir um caso com regra e ciclo, e transferir um canônico citado na previsão e na primeira revisão. O
   teste liga `PRAGMA foreign_keys=ON`, porque o SQLite não cobra FK por padrão.
 - `GET /api/produtos/sugestoes` devolve os campos novos e filtra por origem.
+- Ciclo: em `sombra` e `ativo` a execução grava uma linha com status, contadores e tokens, inclusive quando
+  falha ou não há pendente. Em `desligado` não grava nada.
 
 ## 8. Critérios de pronto
 
@@ -349,38 +360,40 @@ Arquivo `tests/test_agente_contratos.py`.
 Todas dependem só da R0 e podem andar em paralelo. Cada uma escreve o próprio plano nesta pasta antes de
 codificar.
 
-**R1-F1, política e janela** (`feat/agente-f1-janela`). Implementa `carregar_estado`, `AgenteNormalizacao.passo`
-para `UploadConcluido` e `JanelaExpirou`, `janela.py`, a task `agente_janela_expirou`, os atuadores de
-`Esperar` e `FecharLote` e os ganchos de upload e de ciclo. Os testes cobrem a tabela percepção → ações sem
-banco, a janela com Redis simulado (marca velha, envio ainda processando, trava ocupada) e o registro do
-ciclo. Não depende das outras frentes, e entrega o `ciclo_id` que a F2 e a F3 vão gravar.
+**R1-F1, política, janela e crítico** (Myllena, `feat/agente-f1-janela`). Implementa `carregar_estado`,
+`AgenteNormalizacao.passo` para `UploadConcluido` e `JanelaExpirou`, `janela.py`, a task
+`agente_janela_expirou`, os atuadores de `Esperar` e `FecharLote`, o gancho de upload,
+`congelar_primeira_revisao`, `acertou` e `ao_primeira_revisao`. Os testes cobrem a tabela percepção → ações
+sem banco, a janela com Redis simulado (marca velha, envio ainda processando, trava ocupada) e o congelamento
+da primeira revisão. Não depende das outras frentes. As métricas, a rota e o script ficam para a R2-F1.
 
-**R1-F2, elemento de desempenho puro** (`feat/agente-f2-triagem`). Implementa `aplicar_vocabulario`,
+**R1-F2, elemento de desempenho puro** (André, `feat/agente-f2-triagem`). Implementa `aplicar_vocabulario`,
 `desempenho.avaliar`, `gerador.selecionar_para_ia` e a exclusão de D6 em `triagem.carregar_contexto`, ainda
 sem ligar nada ao worker. Os testes cobrem a sequência mais longa primeiro, a ausência de encadeamento, a
 preservação do texto original, `T1 KG`, as travas 4 a 6 e a recusa pela descrição original. A ligação ao
-worker fica para a R2-F2, depois da R1-F1. A F3 depende desta rodada para calcular a prévia.
+worker fica para a R2-F2, que só depende desta rodada. A F3 também depende dela para calcular a prévia.
 
-**R1-F3, o que a IA ensina e o crítico** (`feat/agente-f3-aprendizagem`). Implementa o campo `mapeamentos` na
-tool e no system prompt (com `_MAX_TOKENS` revisto e leitura tolerante), `campos_da_resposta`,
-`congelar_primeira_revisao`, `acertou` e `filtrar_candidatas`. Todas as peças saem sem depender das outras
-frentes. A prévia, as rotas do vocabulário e as métricas ficam para a R2-F3, que usa o `aplicar_vocabulario`
-da R1-F2 e os ciclos da R1-F1.
+**R1-F3, o que a IA ensina** (Wellington, `feat/agente-f3-aprendizagem`). Implementa o campo `mapeamentos` na
+tool e no system prompt (com `_MAX_TOKENS` revisto e leitura tolerante), `campos_da_resposta` e
+`filtrar_candidatas`. Todas as peças saem sem depender das outras frentes. A prévia, as rotas do vocabulário
+e os ramos de decisão do agente ficam para a R2-F3, que usa o `aplicar_vocabulario` da R1-F2 e o `passo` da
+R1-F1.
 
-**R1-F4, telas com dados simulados e base de avaliação** (`feat/agente-f4-telas`). Faz o selo, o motivo e o
-filtro de origem na aba Sugestões (já com dados reais, entregues pela R0), e a aba Vocabulário e o card do
-agente com dados simulados nos tipos da seção 6. Em paralelo, prepara a amostra anonimizada dividida por
-período e o roteiro de avaliação, inclusive o segundo ambiente da linha de base. A troca dos dados simulados
-pelas rotas reais depende da R2-F3.
+**R1-F4, telas com dados simulados e base de avaliação** (Rafael, `feat/agente-f4-telas`). Faz o selo, o
+motivo e o filtro de origem na aba Sugestões (já com dados reais, entregues pela R0), e a aba Vocabulário e o
+card do agente com dados simulados nos tipos da seção 6. Em paralelo, prepara a amostra anonimizada dividida
+por período e o roteiro de avaliação, inclusive o segundo ambiente da linha de base. A troca dos dados
+simulados pelas rotas reais depende da R2-F1 (métricas) e da R2-F3 (vocabulário).
 
 ```mermaid
 flowchart LR
-    R0 --> F1[R1-F1] --> G2[R2-F2<br/>triagem no worker]
-    R0 --> F2[R1-F2] --> G2
-    R0 --> F3[R1-F3] --> G3[R2-F3<br/>prévia, rotas, métricas]
+    R0 --> F1[R1-F1] --> G1[R2-F1<br/>métricas, rota, script]
+    R0 --> F2[R1-F2] --> G2[R2-F2<br/>triagem no worker]
+    R0 --> F3[R1-F3] --> G3[R2-F3<br/>prévia e rotas]
     F2 --> G3
     F1 --> G3
     R0 --> F4[R1-F4] --> G4[R2-F4<br/>rotas reais na tela]
+    G1 --> G4
     G3 --> G4
     G2 --> INT[Integração]
     G4 --> INT
