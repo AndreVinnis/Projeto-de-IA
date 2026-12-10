@@ -55,10 +55,13 @@ implemented yet** (next step is R0).
 
 | Front | Owner | Components | Delivers | Branch |
 |---|---|---|---|---|
-| 1. Agent program and trigger | a definir | State, `agente.passo()`, actuators, 60 s window | The agent decides and acts on each event | `feat/agente-f1-...` |
-| 2. Performance element | a definir | Applied vocabulary, rule × LLM triage, `regra` suggestions, shadow mode | Covered items don't go to the LLM | `feat/agente-f2-...` |
-| 3. Learning and critic | a definir | LLM mappings, candidate rules, preview, vocabulary routes, first review, metrics | Vocabulary grows with human approval | `feat/agente-f3-...` |
-| 4. Interface and evaluation | a definir | React screens, test data, evaluation script and report | The team sees and measures the agent | `feat/agente-f4-...` |
+| R0. Contracts | André | Migration, types, hooks, cycle recording | The base all fronts share | `feat/agente-r0-...` |
+| 1. Agent program, trigger and critic | Myllena | State, `agente.passo()`, actuators, 60 s window, first review, metrics | The agent decides and acts on each event, and is measured | `feat/agente-f1-...` |
+| 2. Performance element | André | Applied vocabulary, rule × LLM triage, `regra` suggestions, shadow mode | Covered items don't go to the LLM | `feat/agente-f2-...` |
+| 3. Learning | Wellington | LLM mappings, candidate rules, preview, vocabulary routes | Vocabulary grows with human approval | `feat/agente-f3-...` |
+| 4. Interface and evaluation | Rafael | React screens, test data, evaluation script and report | The team sees and measures the agent | `feat/agente-f4-...` |
+
+André also owns the end-to-end integration.
 
 **Order:** R0 (contracts, `rodadas/R0-contratos.md`) comes before everything and
 is reviewed by all; then the four fronts run in parallel, followed by
