@@ -164,6 +164,7 @@ class Esperar:          cliente_caso_id: int; segundos: int; marca: str
 class FecharLote:       cliente_caso_id: int
 class SugerirPorRegra:  item_ids: tuple[int, ...]; canonico_id: int; confianca: Decimal
                         classe: str; motivo: str; regras_aplicadas: tuple[int, ...] = ()
+                        ciclo_id: int | None = None
 class EnviarIA:         itens_por_chave: Mapping[str, tuple[int, ...]]
 class ProporRegra:      cliente_caso_id: int; termo_origem: str; termo_destino: str
                         sugestao_origem_id: int
@@ -219,7 +220,7 @@ transação da revisão.
 | `ao_concluir_upload(cliente_caso_id, lote_id)` | `tasks._disparar_varredura_se_lote_terminou` | `None` | 1 |
 | `iniciar_ciclo(cliente_caso_id, task_id, disparo) -> int \| None` | início de `_normalizar_produtos_pendentes` | `None` | R0 |
 | `encerrar_ciclo(ciclo_id, resultado: dict)` | `finally` de `_normalizar_produtos_pendentes`, depois de `consumo` entrar no resultado | `None` | R0 |
-| `triar_pendentes(db, cliente_caso_id, ciclo_id, itens_por_chave, dados_por_chave) -> ResultadoGanchoTriagem` | depois da deduplicação e do filtro por nome, antes de carregar o catálogo | os mesmos `itens_por_chave`, sem campos | 2 |
+| `triar_pendentes(db, cliente_caso_id, ciclo_id, itens_por_chave, dados_por_chave, verificar_trava) -> ResultadoGanchoTriagem` | depois da deduplicação e do filtro por nome, antes de carregar o catálogo | os mesmos `itens_por_chave`, sem campos | 2 |
 | `campos_da_resposta(sugestao_ia) -> dict` | criação da `SugestaoNormalizacao` em `_processar_lote_normalizacao` | `{}` | 3 |
 | `ao_primeira_revisao(sugestao, canonico_id)` | dentro de `routes_produtos._revisar` | `None` | 1 |
 | `ao_revisar(sugestao_ids, usuario_id)` | rotas de revisão, depois do commit | `None` | 3 |
@@ -232,8 +233,26 @@ class ResultadoGanchoTriagem:
 ```
 
 Se a triagem falhar, `triar_pendentes` ainda devolve o `ciclo_id` de cada item, para o ciclo não perder as
-sugestões da IA. `_processar_lote_normalizacao` ganha o parâmetro opcional `campos_por_item`. Quem precisar de outro ponto de
+sugestões da IA. Quem grava dentro de `triar_pendentes` commita ali mesmo e chama `verificar_trava()` antes
+do commit (é a mesma conferência dos lotes da IA, que levanta quando a trava do caso foi perdida). `_processar_lote_normalizacao` ganha o parâmetro opcional `campos_por_item`. Quem precisar de outro ponto de
 ligação combina com a equipe antes de editar `tasks.py`.
+
+**Regras fixadas na implementação**, que as frentes seguem sem editar `tasks.py`:
+
+- `triar_pendentes` é implementado em `ganchos._triar` (F2). A casca já faz o rollback, deixa passar a trava
+  perdida e, em falha, devolve o `ciclo_id` de cada item. A R0 já preenche o `ciclo_id` nas sugestões da IA.
+- `dados_por_chave` traz só o primeiro item de cada chave. A F2 relê o NCM de cada item.
+- O que os ganchos acrescentam à sugestão da IA passa por `ganchos.campos_validos`: só `classe_triagem`,
+  `motivo_triagem`, `canonico_previsto_id`, `regras_aplicadas`, `mapeamentos_ia` e `ciclo_id`.
+- Uma chave conta em `resolvidas_*` quando todos os itens dela foram resolvidos. `enviadas_ia` é contado pelo
+  worker.
+- `ao_primeira_revisao` só é chamado quando a sugestão estava pendente.
+- Com filtro por nome, o ciclo conta só os itens aprovados. Ele não marca que houve filtro: quem precisar
+  separar usa o `ciclo_id` do log `normalizacao_execucao`.
+- Um worker morto deixa o ciclo em `em_andamento`. Ninguém deduz "normalização em andamento" desta tabela (a
+  fonte é a trava), e a R2-F1 trata ciclo antigo sem trava como `interrompida`.
+- A task `agente_janela_expirou` (F1) fica em `app/workers/tasks.py`, que é o módulo que o worker registra.
+- A mensagem de fim da tela de Produtos conta só `sugestoes_criadas` (IA). A F4 soma `sugestoes_regra`.
 
 **Registro do ciclo.** `normalizar_produtos_pendentes` ganha o argumento nomeado `disparo`, com padrão
 `manual` (só o disparo automático da Frente 1 passa `automatico`). `iniciar_ciclo` cria a linha em sessão
@@ -345,13 +364,14 @@ Arquivo `tests/test_agente_contratos.py`.
 ## 8. Critérios de pronto
 
 - [x] `name:` e sub-rede do compose próprios do clone.
-- [ ] `pytest -v` verde, sem alterar teste existente além do `conftest.py`.
-- [ ] `npx tsc --noEmit` e `npm run build` verdes em `web/`.
-- [ ] Em MySQL de verdade (o do compose do clone): `alembic upgrade head`, `downgrade -1` e `upgrade head`. Os
+- [x] `pytest -v` verde, sem alterar teste existente além do `conftest.py`.
+- [x] `npx tsc --noEmit` e `npm run build` verdes em `web/`.
+- [x] Em MySQL de verdade (o do compose do clone, ou um container `mysql:8.0` descartável): `alembic upgrade head`, `downgrade -1` e `upgrade head`. Os
       workflows estão em `Projeto/.github/`, fora da raiz do repositório, então o GitHub não os executa e essa
       conferência é manual.
-- [ ] `alembic revision --autogenerate` não encontra diferença (apagar a revisão de teste em seguida).
-- [ ] `triagem_nucleo.py` sem alteração (`tests/test_triagem_nucleo.py` verde).
+- [x] `alembic revision --autogenerate` (ou `alembic check`) não encontra diferença da R0. Sobra uma anterior a ela,
+      em `eventos_nfe.protocolo` (nulo no modelo, `NOT NULL` no banco), que não deve entrar em migration do agente.
+- [x] `triagem_nucleo.py` sem alteração (`tests/test_triagem_nucleo.py` verde).
 - [ ] Com `AGENTE_MODO=desligado`, um upload seguido de "Normalizar" se comporta como antes.
 - [ ] Plano revisado pelas quatro frentes e responsáveis anotados em `divisao-do-trabalho.md`.
 

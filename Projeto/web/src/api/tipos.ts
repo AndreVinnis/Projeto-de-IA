@@ -152,6 +152,9 @@ export interface SugestaoNormalizacao {
   fornecedor: string | null;
   confianca: number;
   status: StatusRevisao;
+  origem: OrigemSugestao;
+  /** Por que a regra sugeriu (ou o que ela previu, no modo sombra). */
+  motivo_triagem: string | null;
   criado_em: string;
 }
 
@@ -469,4 +472,72 @@ export interface GrupoDescricao {
 export interface ListaGruposDescricao {
   itens: GrupoDescricao[];
   total: number;
+}
+
+// -- Agente de normalização (app/agente/) ---------------------------------
+
+export type OrigemSugestao = "ia" | "regra";
+export type ModoAgente = "desligado" | "sombra" | "ativo";
+export type StatusRegraVocabulario = "proposta" | "ativa" | "rejeitada" | "desativada";
+
+export interface PreviaRegraVocabulario {
+  itens_tocados: number;
+  conflitos: number;
+  pendentes_resolvidos: number;
+  itens_em_conflito: number[];
+}
+
+export interface RegraVocabulario {
+  id: number;
+  termo_origem: string;
+  termo_destino: string;
+  status: StatusRegraVocabulario;
+  sugestao_origem_id: number | null;
+  descricao_origem: string | null;
+  nome_canonico_origem: string | null;
+  previa: PreviaRegraVocabulario | null;
+  motivo_rejeicao: string | null;
+  substitui_regra_id: number | null;
+  vezes_usada: number;
+  revisado_em: string | null;
+  criado_em: string;
+}
+
+export interface ListaRegrasVocabulario {
+  itens: RegraVocabulario[];
+  total: number;
+}
+
+export interface CicloAgente {
+  id: number;
+  modo: ModoAgente;
+  disparo: "automatico" | "manual";
+  status: string;
+  iniciado_em: string;
+  encerrado_em: string | null;
+  chaves_pendentes: number;
+  itens_pendentes: number;
+  resolvidas_sim_exato: number;
+  resolvidas_vocabulario: number;
+  sugestoes_regra: number;
+  enviadas_ia: number;
+  sugestoes_ia: number;
+  chamadas_ia: number;
+  tokens_entrada: number;
+  tokens_saida: number;
+  tokens_cache_criacao: number;
+  tokens_cache_leitura: number;
+}
+
+export interface AcertoPorOrigem {
+  revisadas: number;
+  acertos: number;
+}
+
+export interface MetricasAgente {
+  modo: ModoAgente;
+  disparo: "automatico" | "manual";
+  ciclos: CicloAgente[];
+  acerto: Record<OrigemSugestao, AcertoPorOrigem>;
+  regras: Record<StatusRegraVocabulario, number>;
 }

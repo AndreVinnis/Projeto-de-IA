@@ -6,6 +6,7 @@ from app.core.database import SessionLocal
 from app.models.models import (
     AchadoReconciliacao,
     ArquivoLote,
+    CicloAgente,
     ClienteCaso,
     ContagemItem,
     EventoNFe,
@@ -16,6 +17,7 @@ from app.models.models import (
     NotaReferencia,
     ProdutoCanonico,
     RegraConversao,
+    RegraVocabulario,
     SugestaoNormalizacao,
     Usuario,
 )
@@ -137,6 +139,15 @@ async def excluir_caso(
             else []
         )
 
+        # regras_vocabulario aponta para sugestões e para si mesma
+        # (substitui_regra_id): solta a autorreferência e sai antes delas.
+        db.query(RegraVocabulario).filter(RegraVocabulario.cliente_caso_id == caso_id).update(
+            {RegraVocabulario.substitui_regra_id: None}, synchronize_session=False
+        )
+        db.query(RegraVocabulario).filter(RegraVocabulario.cliente_caso_id == caso_id).delete(
+            synchronize_session=False
+        )
+
         if item_ids:
             db.query(SugestaoNormalizacao).filter(
                 SugestaoNormalizacao.item_nota_id.in_(item_ids)
@@ -145,6 +156,11 @@ async def excluir_caso(
             db.query(SugestaoNormalizacao).filter(
                 SugestaoNormalizacao.produto_canonico_sugerido_id.in_(produto_ids)
             ).delete(synchronize_session=False)
+
+        # Depois das sugestões, que apontam para o ciclo.
+        db.query(CicloAgente).filter(CicloAgente.cliente_caso_id == caso_id).delete(
+            synchronize_session=False
+        )
 
         db.query(AchadoReconciliacao).filter(
             AchadoReconciliacao.cliente_caso_id == caso_id
