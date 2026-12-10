@@ -5,7 +5,8 @@ aprendizagem descrito no trabalho da disciplina de Inteligência Artificial (UEP
 item, entre regra determinística e IA para sugerir o produto canônico, e aprende vocabulário com as sugestões
 da IA aprovadas pelo advogado.
 
-**Onde estamos:** escopo e divisão do trabalho fechados. Próximo passo: rodada R0 (contratos).
+**Onde estamos:** escopo e divisão do trabalho fechados, plano da R0 escrito em
+[`rodadas/R0-contratos.md`](rodadas/R0-contratos.md). Próximo passo: a equipe revisar o plano e executar a R0.
 
 ## Nesta pasta
 

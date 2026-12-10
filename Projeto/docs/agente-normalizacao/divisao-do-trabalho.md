@@ -32,7 +32,11 @@ para trabalharem em paralelo sem conflito:
 - as configurações `AGENTE_MODO`, `AGENTE_DISPARO` e `AGENTE_JANELA_SEGUNDOS`;
 - o pacote `app/agente/` com os tipos de percepção, ação e estado e as assinaturas das funções de cada
   componente (corpo com `NotImplementedError`), mais os testes de contrato;
-- os tipos TypeScript das respostas novas da API, para a Frente 4 começar com dados simulados.
+- os tipos TypeScript das respostas novas da API, para a Frente 4 começar com dados simulados;
+- os ganchos que o worker e as rotas chamam (`app/agente/ganchos.py`), a exclusão de caso e a transferência
+  de canônico ajustadas às tabelas novas e `origem` na lista de sugestões.
+
+O plano está em [`rodadas/R0-contratos.md`](rodadas/R0-contratos.md).
 
 Depois da R0, nenhuma frente cria migration sozinha: se precisar de coluna nova, combina com a equipe e
 entra uma migration de cada vez, na ordem da cadeia.
@@ -58,8 +62,8 @@ entra uma migration de cada vez, na ordem da cadeia.
 ### Frente 3: aprendizagem e crítico
 
 - Campo `mapeamentos` no schema da tool e no system prompt do normalizador; gravação em `mapeamentos_ia`.
-- `aprendizagem.py`: regras candidatas ao confirmar sugestão da IA (gancho em `_revisar`), filtros de descarte
-  e prévia.
+- `aprendizagem.py`: regras candidatas ao confirmar sugestão da IA (gancho nas rotas de revisão, depois do
+  commit), filtros de descarte e prévia.
 - `routes_agente.py`: vocabulário (listar, prévia, ativar, rejeitar, desativar, criar) e métricas.
 - `critico.py`: congelamento da primeira revisão e cálculo das métricas; subcomando
   `medir_normalizacao agente`.
