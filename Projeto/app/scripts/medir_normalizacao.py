@@ -8,7 +8,7 @@ Uso: python -m app.scripts.medir_normalizacao consumo --cliente-caso-id 3
      [--detalhes]
      python -m app.scripts.medir_normalizacao agente --cliente-caso-id 3
 
-Os três subcomandos são só leitura. Estimar e consistencia calculam a marca
+Os quatro subcomandos são só leitura. Estimar e consistencia calculam a marca
 em memória com a regra de atribuir_marcas. Decimais saem como string no JSON.
 Sem --detalhes, os novos relatórios não expõem descrições, nomes ou motivos.
 No estimar, --desde restringe apenas as médias de tokens.
@@ -33,6 +33,7 @@ import sys
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 
+from app.agente.critico import status_dos_ciclos
 from app.ai.consumo import ConsumoNormalizacao
 from app.core.database import SessionLocal
 from app.contagem import triagem, triagem_nucleo as nucleo
@@ -381,10 +382,15 @@ def medir_agente(cliente_caso_id: int) -> list[dict]:
                         metricas_ciclo[origem]["acertos"] += sugerido == revisado
                     if previsto is not None:
                         previsao = metricas_ciclo.setdefault(
-                            "previsao", {"revisadas": 0, "acertos": 0}
+                            "previsao", {"revisadas": 0, "acertos": 0, "indeterminadas": 0}
                         )
-                        previsao["revisadas"] += 1
-                        previsao["acertos"] += previsto == revisado
+                        # Rejeitar a sugestão da IA não diz qual era o produto
+                        # certo: só julga a previsão que apontava o mesmo.
+                        if revisado is None and previsto != sugerido:
+                            previsao["indeterminadas"] += 1
+                        else:
+                            previsao["revisadas"] += 1
+                            previsao["acertos"] += previsto == revisado
 
                 decisoes_regra = (
                     db.query(RegraVocabulario.status, SugestaoNormalizacao.ciclo_id)
@@ -395,7 +401,7 @@ def medir_agente(cliente_caso_id: int) -> list[dict]:
                     .filter(
                         RegraVocabulario.cliente_caso_id == cliente_caso_id,
                         SugestaoNormalizacao.ciclo_id.in_(ids),
-                        RegraVocabulario.status.in_(("ativa", "rejeitada")),
+                        RegraVocabulario.status.in_(("ativa", "desativada", "rejeitada")),
                     )
                     .all()
                 )
@@ -403,13 +409,14 @@ def medir_agente(cliente_caso_id: int) -> list[dict]:
                     decisoes = regras_por_ciclo.setdefault(
                         ciclo_id, {"aprovadas": 0, "rejeitadas": 0}
                     )
-                    decisoes["aprovadas" if status == "ativa" else "rejeitadas"] += 1
+                    # Só se desativa o que foi ativado: a aprovação continua contando.
+                    decisoes["rejeitadas" if status == "rejeitada" else "aprovadas"] += 1
             dados_ciclos = [
                 {
                     "id": ciclo.id,
                     "modo": ciclo.modo,
                     "disparo": ciclo.disparo,
-                    "status": ciclo.status,
+                    "status": status,
                     "iniciado_em": ciclo.iniciado_em,
                     "encerrado_em": ciclo.encerrado_em,
                     "chaves_pendentes": ciclo.chaves_pendentes,
@@ -421,7 +428,7 @@ def medir_agente(cliente_caso_id: int) -> list[dict]:
                     "tokens_cache_criacao": ciclo.tokens_cache_criacao,
                     "tokens_cache_leitura": ciclo.tokens_cache_leitura,
                 }
-                for ciclo in ciclos
+                for ciclo, status in zip(ciclos, status_dos_ciclos(cliente_caso_id, ciclos))
             ]
     finally:
         try:
@@ -446,8 +453,7 @@ def medir_agente(cliente_caso_id: int) -> list[dict]:
         revisoes = revisoes_por_ciclo.get(
             ciclo["id"],
             {"ia": {"revisadas": 0, "acertos": 0},
-             "regra": {"revisadas": 0, "acertos": 0},
-             "previsao": {"revisadas": 0, "acertos": 0}},
+             "regra": {"revisadas": 0, "acertos": 0}},
         )
         linhas.append(
             {
@@ -467,7 +473,7 @@ def medir_agente(cliente_caso_id: int) -> list[dict]:
                     origem: revisoes[origem] for origem in ("ia", "regra")
                 },
                 "acerto_previsao": revisoes.get(
-                    "previsao", {"revisadas": 0, "acertos": 0}
+                    "previsao", {"revisadas": 0, "acertos": 0, "indeterminadas": 0}
                 ),
                 "regras_aprovadas": regras_por_ciclo.get(ciclo["id"], {}).get("aprovadas", 0),
                 "regras_rejeitadas": regras_por_ciclo.get(ciclo["id"], {}).get("rejeitadas", 0),

@@ -26,7 +26,11 @@ from app.models.models import (
 )
 from app.scripts import medir_normalizacao
 from app.workers import tasks
-from tests.test_routes_produtos_sugestoes_lista import _criar_usuario
+from tests.test_routes_produtos_sugestoes_lista import _criar_caso, _criar_sugestao, _criar_usuario
+
+
+# Guardadas na importação, antes de a fixture autouse trocá-las.
+_REGISTRAR_REAL, _GRAVAR_REAL = janela.registrar, janela.gravar
 
 
 def _estado(**alteracoes):
@@ -53,7 +57,7 @@ def _estado(**alteracoes):
             {"normalizacao_em_andamento": True},
             [Esperar(7, 60, "atual")],
         ),
-        (JanelaExpirou(7, "atual"), {}, [FecharLote(7)]),
+        (JanelaExpirou(7, "atual"), {}, [FecharLote(7, "atual")]),
     ],
 )
 def test_politica_da_janela(percepcao, alteracoes, esperado):
@@ -123,7 +127,7 @@ def test_atuador_fecha_lote_com_disparo_automatico(
     enfileirar = MagicMock()
     monkeypatch.setattr(tasks.normalizar_produtos_pendentes, "apply_async", enfileirar)
 
-    atuadores.executar(None, [FecharLote(12)])
+    atuadores.executar(None, [FecharLote(12, "m")])
 
     enfileirar.assert_called_once()
     assert enfileirar.call_args.kwargs["args"] == [12]
@@ -139,12 +143,12 @@ def test_atuador_libera_trava_quando_enfileiramento_falha(monkeypatch, trava_nor
     )
 
     with pytest.raises(RuntimeError, match="broker"):
-        atuadores.executar(None, [FecharLote(13)])
+        atuadores.executar(None, [FecharLote(13, "m")])
 
     assert trava_normalizacao.task_em_andamento(13) is None
 
 
-def test_trava_ocupada_reagenda_com_marca_atual(
+def test_trava_ocupada_reagenda_com_a_marca_que_expirou(
     monkeypatch, trava_normalizacao, janela_agente
 ):
     monkeypatch.setattr(settings, "agente_janela_segundos", 37)
@@ -153,10 +157,10 @@ def test_trava_ocupada_reagenda_com_marca_atual(
     reagendar = MagicMock()
     monkeypatch.setattr(tasks.agente_janela_expirou, "apply_async", reagendar)
 
-    atuadores.executar(None, [FecharLote(14)])
+    atuadores.executar(None, [FecharLote(14, "marca-expirada")])
 
     reagendar.assert_called_once_with(
-        args=[14, "marca-mais-recente"],
+        args=[14, "marca-expirada"],
         countdown=37,
     )
 
@@ -321,7 +325,7 @@ def test_metricas_da_rota_e_script_isolam_casos_e_mostram_orfaos(
     assert len(resultado) == 1
     assert resultado[0]["cobertura"] == "0.0000"
     assert resultado[0]["tokens_entrada"] == 11
-    assert resultado[0]["acerto_previsao"] == {"revisadas": 1, "acertos": 0}
+    assert resultado[0]["acerto_previsao"] == {"revisadas": 1, "acertos": 0, "indeterminadas": 0}
     assert resultado[0]["regras_aprovadas"] == 1
     assert resultado[0]["regras_rejeitadas"] == 1
     assert "DESCRICAO PRIVADA" not in repr(resultado)
@@ -330,3 +334,124 @@ def test_metricas_da_rota_e_script_isolam_casos_e_mostram_orfaos(
     linha = capsys.readouterr().out.strip()
     assert "\n" not in linha
     assert "DESCRICAO PRIVADA" not in linha
+
+
+@pytest.mark.parametrize("falha", ["estado", "agendamento"])
+def test_falha_no_fim_do_envio_preserva_a_janela_anterior(
+    db_session_factory, monkeypatch, janela_agente, falha
+):
+    monkeypatch.setattr(settings, "agente_modo", "ativo")
+    monkeypatch.setattr(settings, "agente_disparo", "automatico")
+    agendar = MagicMock()
+    normalizar = MagicMock()
+    monkeypatch.setattr(tasks.agente_janela_expirou, "apply_async", agendar)
+    monkeypatch.setattr(tasks.normalizar_produtos_pendentes, "apply_async", normalizar)
+    ganchos.ao_concluir_upload(17, "lote-1")
+    marca = janela_agente.marca_atual(17)
+
+    with monkeypatch.context() as quebrado:
+        erro = MagicMock(side_effect=RuntimeError("infra fora"))
+        if falha == "estado":
+            quebrado.setattr(ganchos, "carregar_estado", erro)
+        else:
+            quebrado.setattr(tasks.agente_janela_expirou, "apply_async", erro)
+        ganchos.ao_concluir_upload(17, "lote-2")
+
+    assert janela_agente.marca_atual(17) == marca
+    ganchos.ao_expirar_janela(17, marca)
+    normalizar.assert_called_once()
+
+
+def test_janela_grava_a_marca_com_validade(monkeypatch):
+    monkeypatch.setattr(janela, "gravar", _GRAVAR_REAL)
+    redis_falso = MagicMock()
+    monkeypatch.setattr(janela, "_get_redis", lambda: redis_falso)
+
+    marca = _REGISTRAR_REAL(3)
+
+    redis_falso.set.assert_called_once_with("agente:janela:3", marca, ex=janela.TTL_JANELA)
+
+
+def test_primeira_revisao_pelas_rotas_alimenta_o_acerto(
+    db_session_factory, client, logar_usuario, monkeypatch
+):
+    monkeypatch.setattr(settings, "agente_modo", "sombra")
+    with db_session_factory() as db:
+        usuario = _criar_usuario(db)
+        caso_id = _criar_caso(db).id
+        for numero in "345":
+            _criar_sugestao(db, caso_id, numero * 44, f"ITEM {numero}", f"Produto {numero}")
+        confirmada, rejeitada, corrigida = db.query(SugestaoNormalizacao).order_by(
+            SugestaoNormalizacao.id
+        ).all()
+        confirmada.origem = "regra"
+        db.commit()
+        ids = (confirmada.id, rejeitada.id, corrigida.id)
+        outro_canonico = confirmada.produto_canonico_sugerido_id
+    logar_usuario(usuario)
+    base = "/api/produtos/sugestoes"
+
+    client.post(f"{base}/{ids[0]}/confirmar")
+    client.post(f"{base}/{ids[1]}/rejeitar")
+    client.post(f"{base}/{ids[2]}/corrigir", json={"produto_canonico_id": outro_canonico})
+
+    with db_session_factory() as db:
+        status = [db.get(SugestaoNormalizacao, i).primeira_revisao_status for i in ids]
+        assert status == ["confirmada", "rejeitada", "corrigida"]
+        acerto = metricas(db, caso_id)["acerto"]
+    assert acerto == {"ia": {"revisadas": 2, "acertos": 0}, "regra": {"revisadas": 1, "acertos": 1}}
+
+
+@pytest.mark.parametrize(
+    ("dono", "esperado"),
+    [("viva", "em_andamento"), ("outra", "interrompida"), (RuntimeError("redis"), "em_andamento")],
+)
+def test_rota_e_script_leem_o_mesmo_status_do_ciclo(db_session_factory, monkeypatch, dono, esperado):
+    with db_session_factory() as db:
+        caso_id = _criar_caso(db).id
+        db.add(CicloAgente(cliente_caso_id=caso_id, modo="ativo", disparo="manual", task_id="viva"))
+        db.commit()
+    consulta = MagicMock(side_effect=dono) if isinstance(dono, Exception) else MagicMock(return_value=dono)
+    monkeypatch.setattr("app.core.trava_normalizacao.task_em_andamento", consulta)
+
+    with db_session_factory() as db:
+        assert metricas(db, caso_id)["ciclos"][0]["status"] == esperado
+    assert medir_normalizacao.medir_agente(caso_id)[0]["status"] == esperado
+
+
+def test_previsao_diferente_de_sugestao_rejeitada_fica_indeterminada(db_session_factory):
+    with db_session_factory() as db:
+        caso = _criar_caso(db)
+        ciclo = CicloAgente(cliente_caso_id=caso.id, modo="sombra", disparo="manual", status="ok")
+        db.add(ciclo)
+        db.flush()
+        rejeitada, canonico = _adicionar_sugestao(db, caso, "6", ciclo)
+        corrigida, outro = _adicionar_sugestao(db, caso, "7", ciclo, primeira_id=canonico.id)
+        rejeitada.canonico_previsto_id = outro.id  # previu outro produto
+        corrigida.canonico_previsto_id = canonico.id  # previu o que a pessoa escolheu
+        db.commit()
+        caso_id = caso.id
+
+    linha = medir_normalizacao.medir_agente(caso_id)[0]
+
+    assert linha["acerto_previsao"] == {"revisadas": 1, "acertos": 1, "indeterminadas": 1}
+    assert linha["acerto_por_origem"]["ia"] == {"revisadas": 2, "acertos": 0}
+
+
+def test_regra_desativada_continua_contando_como_aprovada(db_session_factory):
+    with db_session_factory() as db:
+        caso = _criar_caso(db)
+        ciclo = CicloAgente(cliente_caso_id=caso.id, modo="ativo", disparo="manual", status="ok")
+        db.add(ciclo)
+        db.flush()
+        sugestao, _ = _adicionar_sugestao(db, caso, "8", ciclo)
+        db.add(RegraVocabulario(
+            cliente_caso_id=caso.id, termo_origem="T1", termo_destino="TIPO 1",
+            status="desativada", sugestao_origem_id=sugestao.id,
+        ))
+        db.commit()
+        caso_id = caso.id
+
+    linha = medir_normalizacao.medir_agente(caso_id)[0]
+
+    assert (linha["regras_aprovadas"], linha["regras_rejeitadas"]) == (1, 0)

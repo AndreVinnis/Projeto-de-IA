@@ -88,7 +88,7 @@ TIPOS = {
     },
     "acoes": {
         "Esperar": "cliente_caso_id segundos marca",
-        "FecharLote": "cliente_caso_id",
+        "FecharLote": "cliente_caso_id marca",
         "SugerirPorRegra": "item_ids canonico_id confianca classe motivo regras_aplicadas ciclo_id",
         "EnviarIA": "itens_por_chave",
         "ProporRegra": "cliente_caso_id termo_origem termo_destino sugestao_origem_id",

@@ -1,7 +1,6 @@
 """Programa do agente: percepção + estado -> ações. Sem I/O."""
 
-from app.agente.acoes import Acao
-from app.agente.acoes import Esperar, FecharLote
+from app.agente.acoes import Acao, Esperar, FecharLote
 from app.agente.estado import EstadoAgente
 from app.agente.percepcoes import JanelaExpirou, Percepcao, UploadConcluido
 
@@ -38,6 +37,6 @@ class AgenteNormalizacao:
                         percepcao.marca,
                     )
                 ]
-            return [FecharLote(percepcao.cliente_caso_id)]
+            return [FecharLote(percepcao.cliente_caso_id, percepcao.marca)]
 
         return []

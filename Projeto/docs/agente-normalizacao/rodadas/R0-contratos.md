@@ -161,7 +161,7 @@ Percepcao = UploadConcluido | JanelaExpirou | LoteTriado | RespostaIA | DecisaoS
 
 ```python
 class Esperar:          cliente_caso_id: int; segundos: int; marca: str
-class FecharLote:       cliente_caso_id: int
+class FecharLote:       cliente_caso_id: int; marca: str
 class SugerirPorRegra:  item_ids: tuple[int, ...]; canonico_id: int; confianca: Decimal
                         classe: str; motivo: str; regras_aplicadas: tuple[int, ...] = ()
                         ciclo_id: int | None = None
