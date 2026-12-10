@@ -2,6 +2,70 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## This is a university clone
+
+This repository is a **clone of the production system** (original repository
+`AndreVinnis/Leitor-de-XML`), used by André, Myllena, Rafael and Wellington for
+the Artificial Intelligence course at UEPB. The goal here is to implement the
+**normalization agent**: a learning agent that decides, item by item, between a
+deterministic rule and the LLM to suggest the canonical product, and learns
+vocabulary from the LLM suggestions that a human approves. Its docs are in
+`Projeto/docs/agente-normalizacao/`. Where this section conflicts with the rest
+of this file (CI, deploy, rollout gates of the rule-based roadmap), this section
+wins.
+
+### Clone rules
+
+- **Never push to the product repository** and never run the production deploy.
+  `git remote -v` must not point to `AndreVinnis/Leitor-de-XML`; if it does, stop
+  and ask.
+- The deploy workflows don't apply here. No workflow runs at all: they live in
+  `Projeto/.github/`, below the repository root, so GitHub ignores them. Run
+  `pytest -v` (and `npx tsc --noEmit` + `npm run build` for React) locally before
+  integrating, and test migrations on MySQL by hand.
+- `Projeto/docker-compose.yml` still sets `name: leitodexml`, the same Compose
+  project as the original, so it would **share its database and upload volumes**.
+  Until R0 renames it, always use `docker compose -p fiscalis-agente ...`
+  (this applies to every `docker compose` command below).
+- No production secret belongs in this clone. Don't open or print `.env*` files.
+- The Streamlit app stays frozen.
+- `app/contagem/triagem_nucleo.py` is still **not edited** (decision D12 of the
+  scope).
+- The migration policy still applies, and **only round R0 creates the agent's
+  migration**. A later column is agreed with the team, one migration at a time.
+
+### Agent architecture (summary)
+
+Source of truth: `Projeto/docs/agente-normalizacao/escopo.md`. **Not
+implemented yet** (next step is R0).
+
+- Package `app/agente/`: perception, action and state types; `agente.passo()`
+  decides without I/O, `atuadores.py` is the only place that writes, and the
+  existing worker and routes reach the agent only through `ganchos.py`.
+- `AGENTE_MODO`: `desligado` (default, today's behaviour), `sombra` (decides and
+  records, everything still goes to the LLM), `ativo` (items resolved by rule
+  skip the LLM).
+- `AGENTE_DISPARO`: `manual` (default) or `automatico` (closes the batch by
+  itself after an upload).
+- `AGENTE_JANELA_SEGUNDOS`: quiet window after the last upload, default 60.
+- The agent only creates PENDING suggestions and PROPOSED vocabulary rules. A
+  human writes the item link, and an admin activates a rule.
+
+### Division of work
+
+| Front | Owner | Components | Delivers | Branch |
+|---|---|---|---|---|
+| 1. Agent program and trigger | a definir | State, `agente.passo()`, actuators, 60 s window | The agent decides and acts on each event | `feat/agente-f1-...` |
+| 2. Performance element | a definir | Applied vocabulary, rule × LLM triage, `regra` suggestions, shadow mode | Covered items don't go to the LLM | `feat/agente-f2-...` |
+| 3. Learning and critic | a definir | LLM mappings, candidate rules, preview, vocabulary routes, first review, metrics | Vocabulary grows with human approval | `feat/agente-f3-...` |
+| 4. Interface and evaluation | a definir | React screens, test data, evaluation script and report | The team sees and measures the agent | `feat/agente-f4-...` |
+
+**Order:** R0 (contracts, `rodadas/R0-contratos.md`) comes before everything and
+is reviewed by all; then the four fronts run in parallel, followed by
+integration and evaluation. The base branch is `feat/agente-normalizacao`, and
+fronts merge into it in the team repository only. **Every round has a short plan
+in `Projeto/docs/agente-normalizacao/rodadas/`**, pytest tests and one commit.
+
 ## What this is
 
 FastAPI + Celery + MySQL system for a tax-law firm to ingest batches of Brazilian
@@ -740,6 +804,9 @@ single-use links (`app/api/routes_auth.py`) and an admin UI
 (`web/src/paginas/AprovacaoDeCadastros`, backed by
 `POST /api/usuarios/{id}/aprovar|reprovar` and the batch
 `/aprovar-lote|/reprovar-lote` variants in `app/api/routes_usuarios.py`).
+**In progress in this clone:** the normalization agent (`app/agente/`, see
+"This is a university clone" at the top). Today only its docs exist: no package,
+settings, migration or screen yet.
 
 **`cliente_caso_id` access control is intentionally not implemented**: any
 authenticated, approved user can pass any `cliente_caso_id` to
