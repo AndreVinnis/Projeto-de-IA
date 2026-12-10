@@ -1,20 +1,47 @@
 """Único lugar do agente que escreve."""
 
+import json
 from collections.abc import Sequence
 from uuid import uuid4
 
 from sqlalchemy.orm import Session
 
 from app.agente import config
-from app.agente.acoes import Acao, Esperar, FecharLote
+from app.agente.acoes import Acao, Esperar, FecharLote, SugerirPorRegra
 from app.core import trava_normalizacao
+from app.models.models import RegraVocabulario, StatusRevisao, SugestaoNormalizacao
+
+
+def _sugerir_por_regra(db: Session, acao: SugerirPorRegra) -> None:
+    """Sugestão PENDENTE: o vínculo do item é sempre da pessoa que revisa."""
+    for item_id in acao.item_ids:
+        db.add(
+            SugestaoNormalizacao(
+                item_nota_id=item_id,
+                produto_canonico_sugerido_id=acao.canonico_id,
+                confianca=acao.confianca,
+                status=StatusRevisao.PENDENTE,
+                origem="regra",
+                classe_triagem=acao.classe,
+                motivo_triagem=acao.motivo[:500],
+                regras_aplicadas=json.dumps(list(acao.regras_aplicadas)) if acao.regras_aplicadas else None,
+                ciclo_id=acao.ciclo_id,
+            )
+        )
+    if acao.regras_aplicadas:
+        db.query(RegraVocabulario).filter(RegraVocabulario.id.in_(acao.regras_aplicadas)).update(
+            {RegraVocabulario.vezes_usada: RegraVocabulario.vezes_usada + len(acao.item_ids)},
+            synchronize_session=False,
+        )
 
 
 def executar(db: Session, acoes: Sequence[Acao]) -> None:
     """Não faz commit. O que vai para o Celery é enfileirado depois do commit
     de quem chama."""
     for acao in acoes:
-        if isinstance(acao, Esperar):
+        if isinstance(acao, SugerirPorRegra):
+            _sugerir_por_regra(db, acao)
+        elif isinstance(acao, Esperar):
             from app.workers.tasks import agente_janela_expirou
 
             agente_janela_expirou.apply_async(

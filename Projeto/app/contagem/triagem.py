@@ -104,7 +104,9 @@ def carregar_contexto(
             .select_from(SugestaoNormalizacao)
             .join(ItemNota, ItemNota.id == SugestaoNormalizacao.item_nota_id)
             .join(Nota, Nota.id == ItemNota.nota_id)
-            .filter(Nota.cliente_caso_id == cliente_caso_id).all()
+            .filter(Nota.cliente_caso_id == cliente_caso_id,
+                    SugestaoNormalizacao.status.in_(
+                        (StatusRevisao.REJEITADO, StatusRevisao.CONFIRMADO))).all()
         )
         recusas = set()
         for item_id, descricao, gravada, atual, status, sugerido in linhas_recusas:

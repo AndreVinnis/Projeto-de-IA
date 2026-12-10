@@ -46,6 +46,20 @@ class EstadoAgente:
     pares_conhecidos: frozenset[tuple[str, str]] = frozenset()
 
 
+def carregar_vocabulario_ativo(db: Session, cliente_caso_id: int) -> tuple[RegraVocab, ...]:
+    """Só o vocabulário, sem o Redis que `carregar_estado` consulta."""
+    linhas = (
+        db.query(RegraVocabulario.id, RegraVocabulario.termo_origem, RegraVocabulario.termo_destino)
+        .filter(
+            RegraVocabulario.cliente_caso_id == cliente_caso_id,
+            RegraVocabulario.status == "ativa",
+        )
+        .order_by(RegraVocabulario.id)
+        .all()
+    )
+    return tuple(RegraVocab(*linha) for linha in linhas)
+
+
 def carregar_estado(db: Session, cliente_caso_id: int) -> EstadoAgente:
     marca = janela.marca_atual(cliente_caso_id)
     task_id = trava_normalizacao.task_em_andamento(cliente_caso_id)
