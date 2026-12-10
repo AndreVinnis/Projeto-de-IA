@@ -7,6 +7,8 @@ itens. A sessão pertence ao chamador; todas as consultas desativam autoflush.
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 
+from sqlalchemy import exists
+
 from app.contagem import motor, triagem_nucleo as nucleo
 from app.contagem.marca import (
     ALIASES_PALAVRA_COMUM,
@@ -48,6 +50,14 @@ def carregar_contexto(
     db, cliente_caso_id: int, marcas_por_item: Mapping[int, str | None] | None = None,
 ) -> nucleo.ContextoTriagem:
     listas = listas_do_fiscalis()
+    # Vínculo que veio da confirmação, sem troca, de uma sugestão de regra não
+    # ensina a regra: senão ela reforçaria os próprios acertos e erros.
+    confirmou_a_regra = exists().where(
+        SugestaoNormalizacao.item_nota_id == ItemNota.id,
+        SugestaoNormalizacao.origem == "regra",
+        SugestaoNormalizacao.status == StatusRevisao.CONFIRMADO,
+        SugestaoNormalizacao.produto_canonico_sugerido_id == ItemNota.produto_canonico_id,
+    )
     with db.no_autoflush:
         linhas = (
             db.query(ItemNota.id, ItemNota.descricao_original, ItemNota.marca,
@@ -55,7 +65,8 @@ def carregar_contexto(
             .join(Nota, Nota.id == ItemNota.nota_id)
             .filter(Nota.cliente_caso_id == cliente_caso_id,
                     Nota.situacao != SituacaoNota.CANCELADA,
-                    ItemNota.produto_canonico_id.isnot(None))
+                    ItemNota.produto_canonico_id.isnot(None),
+                    ~confirmou_a_regra)
             .order_by(ItemNota.id).all()
         )
         grupos = Counter()

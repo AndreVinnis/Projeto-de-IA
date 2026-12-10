@@ -63,8 +63,7 @@ ASSINATURAS = {
 }
 
 NAO_IMPLEMENTADAS = (
-    "vocabulario.aplicar_vocabulario",
-    "desempenho.avaliar", "gerador.selecionar_para_ia", "aprendizagem.filtrar_candidatas",
+    "aprendizagem.filtrar_candidatas",
     "aprendizagem.calcular_previa",
 )
 
