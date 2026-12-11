@@ -9,5 +9,14 @@ from app.agente.desempenho import DecisaoItem
 def selecionar_para_ia(
     itens_por_chave: Mapping[str, Sequence[int]], decisoes: Mapping[int, DecisaoItem], modo: Modo
 ) -> dict[str, list[int]]:
-    """Em `sombra` devolve tudo."""
-    raise NotImplementedError("Frente 2")
+    """Só em `ativo` o item resolvido por regra deixa de ir à IA. Em `sombra`
+    devolve tudo. Item sem decisão vai à IA."""
+    selecionados = {}
+    for chave, ids in itens_por_chave.items():
+        restantes = [
+            i for i in ids
+            if modo != "ativo" or i not in decisoes or decisoes[i].resolvido_por is None
+        ]
+        if restantes:
+            selecionados[chave] = restantes
+    return selecionados

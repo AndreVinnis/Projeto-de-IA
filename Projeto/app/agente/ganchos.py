@@ -17,14 +17,17 @@ from functools import wraps
 
 from sqlalchemy.orm import Session
 
-from app.agente import config
+from app.agente import config, desempenho, gerador
 from app.agente import atuadores as atuadores_agente
+from app.agente.acoes import SugerirPorRegra
 from app.agente.agente import AgenteNormalizacao
-from app.agente.estado import carregar_estado
+from app.agente.estado import carregar_estado, carregar_vocabulario_ativo
 from app.agente.percepcoes import JanelaExpirou, UploadConcluido
 from app.agente import janela
+from app.contagem import triagem
+from app.contagem.triagem_nucleo import ItemTriagem
 from app.core.database import SessionLocal
-from app.models.models import CicloAgente, SugestaoNormalizacao
+from app.models.models import CicloAgente, ItemNota, Nota, ProdutoCanonico, SugestaoNormalizacao
 
 logger = logging.getLogger(__name__)
 
@@ -195,9 +198,13 @@ def triar_pendentes(
     trava_perdida: list[Exception] = []
 
     def _verificar() -> None:
+        from app.workers.tasks import _TravaPerdida
+
         try:
             verificar_trava()
-        except Exception as exc:
+        except _TravaPerdida as exc:
+            # Só a trava perdida para a execução. Um erro do Redis aqui é uma
+            # falha da triagem como outra: a IA confere a trava antes de gastar.
             trava_perdida.append(exc)
             raise
 
@@ -212,9 +219,106 @@ def triar_pendentes(
         return _sem_triagem(*argumentos)
 
 
+def _pendentes(db, cliente_caso_id: int, ids: set[int], *colunas) -> list:
+    """Lê pelo caso e filtra em Python: um `IN` com dezenas de milhares de ids
+    faz o MySQL desistir do índice."""
+    from app.workers.tasks import filtrar_pendentes
+
+    consulta = filtrar_pendentes(db.query(ItemNota.id, *colunas), cliente_caso_id)
+    return [linha for linha in consulta if linha[0] in ids]
+
+
 def _triar(db, cliente_caso_id, ciclo_id, itens_por_chave, dados_por_chave, verificar_trava) -> ResultadoGanchoTriagem:
-    """Frente 2 implementa aqui."""
-    return _sem_triagem(db, cliente_caso_id, ciclo_id, itens_por_chave)
+    """
+    Regra ou IA, item a item. Em `ativo` grava as sugestões da regra, em commit
+    próprio, e tira esses itens do envio. Em `sombra` só leva a previsão para a
+    sugestão da IA. O commit é o último passo: antes dele, qualquer falha manda
+    tudo para a IA sem deixar o ciclo com números errados.
+    """
+    modo = config.modo()
+    ids = {i for ids_da_chave in itens_por_chave.values() for i in ids_da_chave}
+    linhas = {
+        linha[0]: linha
+        for linha in _pendentes(
+            db, cliente_caso_id, ids, ItemNota.descricao_original, ItemNota.marca,
+            ItemNota.ncm, ItemNota.unidade, Nota.emitente_nome,
+        )
+    }
+    decisoes = desempenho.avaliar(
+        [ItemTriagem(*linha[:4]) for linha in linhas.values()],
+        triagem.carregar_contexto(db, cliente_caso_id),
+        carregar_vocabulario_ativo(db, cliente_caso_id),
+    )
+    resolvidos = {i: d for i, d in decisoes.items() if d.resolvido_por is not None}
+
+    gravar: dict = {}
+    fora_do_envio: dict = {}
+    if modo == "ativo" and resolvidos:
+        # Nada foi escrito até aqui: o rollback renova o snapshot do MySQL para
+        # ver o que uma pessoa vinculou ou transferiu durante a triagem.
+        db.rollback()
+        pendentes = {linha[0] for linha in _pendentes(db, cliente_caso_id, set(resolvidos))}
+        canonicos = {
+            i for (i,) in db.query(ProdutoCanonico.id).filter(
+                ProdutoCanonico.cliente_caso_id == cliente_caso_id
+            )
+        }
+        gravar = {i: d for i, d in resolvidos.items() if i in pendentes and d.canonico_id in canonicos}
+        # O que deixou de estar pendente também não vai à IA.
+        fora_do_envio = {i: d for i, d in resolvidos.items() if i in gravar or i not in pendentes}
+
+    para_ia = gerador.selecionar_para_ia(itens_por_chave, fora_do_envio, modo)
+    campos_por_item = {}
+    for chave, ids_da_chave in para_ia.items():
+        # A IA recebe os dados de um item da chave: tem de ser um que vai a ela,
+        # não o que a regra resolveu (o NCM pode ser outro). O worker usa este
+        # mesmo dicionário nos lotes.
+        primeiro = ids_da_chave[0]
+        if primeiro != itens_por_chave[chave][0] and primeiro in linhas and chave in dados_por_chave:
+            _, descricao, marca, ncm, unidade, emitente = linhas[primeiro]
+            dados_por_chave[chave] = {
+                "descricao": descricao, "marca": marca, "ncm": ncm,
+                "unidade": unidade, "emitente": emitente,
+            }
+        for item_id in ids_da_chave:
+            decisao = decisoes.get(item_id)
+            campos = {} if ciclo_id is None else {"ciclo_id": ciclo_id}
+            if decisao is not None:
+                campos.update(classe_triagem=decisao.classe, motivo_triagem=decisao.motivo)
+                if modo == "sombra" and decisao.resolvido_por is not None:
+                    campos["canonico_previsto_id"] = decisao.canonico_id
+                    if decisao.regras_aplicadas:
+                        campos["regras_aplicadas"] = list(decisao.regras_aplicadas)
+            campos_por_item[item_id] = campos
+
+    # Chave resolvida = nenhum item dela precisa da IA; se algum precisou do
+    # vocabulário, conta como vocabulário. Em `sombra` é o que a regra teria feito.
+    cobertos = fora_do_envio if modo == "ativo" else resolvidos
+    contadores = {"resolvidas_sim_exato": 0, "resolvidas_vocabulario": 0, "sugestoes_regra": len(gravar)}
+    for ids_da_chave in itens_por_chave.values():
+        if not all(i in cobertos for i in ids_da_chave):
+            continue
+        if modo == "ativo" and not any(i in gravar for i in ids_da_chave):
+            continue
+        usou_vocabulario = any(cobertos[i].resolvido_por == "vocabulario" for i in ids_da_chave)
+        contadores["resolvidas_vocabulario" if usou_vocabulario else "resolvidas_sim_exato"] += 1
+
+    if gravar:
+        _gravar_sugestoes(db, ciclo_id, gravar)
+        verificar_trava()
+        db.commit()
+    return ResultadoGanchoTriagem(para_ia, campos_por_item, contadores)
+
+
+def _gravar_sugestoes(db, ciclo_id: int | None, decisoes: dict) -> None:
+    grupos: dict[tuple, list[int]] = {}
+    for item_id, d in sorted(decisoes.items()):
+        chave = (d.canonico_id, d.confianca, d.classe, d.motivo, d.regras_aplicadas)
+        grupos.setdefault(chave, []).append(item_id)
+    atuadores_agente.executar(db, [
+        SugerirPorRegra(tuple(item_ids), *chave, ciclo_id=ciclo_id)
+        for chave, item_ids in grupos.items()
+    ])
 
 
 @_gancho(_sem_campos)
