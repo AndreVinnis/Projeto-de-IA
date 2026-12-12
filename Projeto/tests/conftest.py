@@ -298,6 +298,7 @@ def db_session_factory(monkeypatch):
     monkeypatch.setattr("app.scripts.pacote_conferencia.SessionLocal", TestSessionLocal)
     monkeypatch.setattr("app.agente.ganchos.SessionLocal", TestSessionLocal)
     monkeypatch.setattr("app.api.routes_agente_metricas.SessionLocal", TestSessionLocal)
+    monkeypatch.setattr("app.api.routes_agente.SessionLocal", TestSessionLocal)
     monkeypatch.setattr("app.scripts.medir_normalizacao.SessionLocal", TestSessionLocal)
 
     yield TestSessionLocal

@@ -36,10 +36,12 @@ wins.
 
 ### Agent architecture (summary)
 
-Source of truth: `Projeto/docs/agente-normalizacao/escopo.md`. **Only R0 is
-implemented** (contracts, migration `b7f2a9c4d1e8`, hooks and cycle recording);
-every other function of `app/agente/` raises `NotImplementedError` and every
-other hook does nothing until its front lands.
+Source of truth: `Projeto/docs/agente-normalizacao/escopo.md`. R0, the window
+and critic from Front 1, the performance element from Front 2, and R1/R2 of
+Front 3 are implemented. Front 3 records IA mappings, proposes candidate
+vocabulary rules after confirmation, calculates previews, and exposes
+administrator routes under `/api/agente/vocabulario`. Activating a rule
+recalculates its preview and refuses conflicts with already linked items.
 
 - Package `app/agente/`: perception, action and state types; `agente.passo()`
   decides without I/O, `atuadores.py` is the only place that writes, and the
@@ -52,6 +54,10 @@ other hook does nothing until its front lands.
 - `AGENTE_JANELA_SEGUNDOS`: quiet window after the last upload, default 60.
 - The agent only creates PENDING suggestions and PROPOSED vocabulary rules. A
   human writes the item link, and an admin activates a rule.
+- Suggestions from the IA carry at most five validated mappings. Only a
+  confirmed IA suggestion can propose a rule; rejected or corrected mappings
+  are ignored. Rules remain case-scoped and are activated, rejected, or
+  deactivated by an administrator.
 
 ### Division of work
 

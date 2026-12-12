@@ -8,7 +8,9 @@ de matching (sem embeddings/busca vetorial -- ver Instruções do Projeto).
 A IA nunca escreve direto no banco: só sugere, revisão humana decide.
 """
 
+from copy import deepcopy
 from dataclasses import dataclass
+from typing import Any
 from typing import Optional
 
 import anthropic
@@ -26,6 +28,7 @@ _client: Optional[anthropic.Anthropic] = None
 # ficam bem abaixo disso; o valor dá margem de segurança sem chegar perto do
 # teto de saída do modelo. Revisar junto se TAMANHO_LOTE_IA mudar.
 _MAX_TOKENS = 8000
+_MAX_TOKENS_COM_MAPEAMENTOS = 12000
 
 # Teto de uma chamada. O default do SDK para max_tokens=8000 é 600s; com
 # até 3 tentativas por lote (app/workers/tasks.py), isso deixaria um lote
@@ -75,6 +78,20 @@ _TOOL_SUGESTOES = {
     },
 }
 
+# Mantém constantes separadas por modo para preservar a chamada legada quando
+# o agente está desligado e manter estável o prefixo usado pelo cache.
+_TOOL_SUGESTOES_COM_MAPEAMENTOS = deepcopy(_TOOL_SUGESTOES)
+_TOOL_SUGESTOES_COM_MAPEAMENTOS["input_schema"]["properties"]["sugestoes"]["items"]["properties"][
+    "mapeamentos"
+] = {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {"de": {"type": "string"}, "para": {"type": "string"}},
+        "required": ["de", "para"],
+    },
+}
+
 
 def _get_client() -> anthropic.Anthropic:
     global _client
@@ -116,6 +133,8 @@ class SugestaoIA(BaseModel):
     confianca: float = Field(ge=0, le=1)
     produto_canonico_id: Optional[int] = None
     novo_produto_canonico: Optional[NovoProdutoCanonicoIA] = None
+    # Conteúdo malformado deve ser tolerado sem reprovar o lote já pago.
+    mapeamentos: Any = None
 
 
 class _RespostaNormalizacao(BaseModel):
@@ -171,6 +190,13 @@ granel ou embalado descrevem a mesma mercadoria, não produtos distintos). O \
 mesmo vale para pequenas variações de grafia, acentuação, abreviação ou \
 espaçamento, e para caracteres perdidos na nota ("LINGUI A" é "LINGUIÇA"), \
 que devem ser toleradas e nunca justificam um canônico novo."""
+
+_SYSTEM_PROMPT_COM_MAPEAMENTOS = (
+    _SYSTEM_PROMPT
+    + "\n\nMAPEAMENTOS: em cada sugestão, liste somente abreviações ou grafias da descrição que você expandiu "
+    "para escolher ou montar o nome canônico, no formato {de, para}. Não inclua unidade, peso, volume, "
+    "quantidade ou marca. Se não expandiu nenhum termo, omita o campo mapeamentos."
+)
 
 
 @dataclass(frozen=True)
@@ -273,14 +299,18 @@ def sugerir_normalizacao(
     if consumo is not None:
         consumo.tentativas_claude += 1
         consumo.descricoes_enviadas_ia += len(itens)
+    modo_agente = settings.agente_modo
+    max_tokens = _MAX_TOKENS if modo_agente == "desligado" else _MAX_TOKENS_COM_MAPEAMENTOS
+    system_prompt = _SYSTEM_PROMPT if modo_agente == "desligado" else _SYSTEM_PROMPT_COM_MAPEAMENTOS
+    tool_sugestoes = _TOOL_SUGESTOES if modo_agente == "desligado" else _TOOL_SUGESTOES_COM_MAPEAMENTOS
     response = _gerar_conteudo(
         client,
         model=settings.anthropic_model,
-        max_tokens=_MAX_TOKENS,
+        max_tokens=max_tokens,
         # O breakpoint no system cobre também a tool (vem antes no prefixo).
-        system=[{"type": "text", "text": _SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}],
+        system=[{"type": "text", "text": system_prompt, "cache_control": {"type": "ephemeral"}}],
         thinking={"type": "disabled"},
-        tools=[_TOOL_SUGESTOES],
+        tools=[tool_sugestoes],
         tool_choice={"type": "tool", "name": _NOME_TOOL_SUGESTOES},
         messages=[
             {

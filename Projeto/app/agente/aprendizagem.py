@@ -1,9 +1,11 @@
 """Elemento de aprendizagem: mapeamentos da IA -> regras candidatas. Puro."""
 
 from collections.abc import Collection, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+import re
 
 from app.agente.estado import RegraVocab
+from app.contagem import triagem_nucleo as nucleo
 from app.contagem.triagem_nucleo import ContextoTriagem, ItemTriagem
 
 
@@ -33,6 +35,54 @@ class ResultadoPrevia:
     itens_em_conflito: tuple[int, ...]
 
 
+def ler_mapeamentos(bruto: object) -> list[Mapeamento]:
+    """Lê mapeamentos sem deixar uma resposta opcional inválida reprovar o lote."""
+    if not isinstance(bruto, list):
+        return []
+    resultado: list[Mapeamento] = []
+    vistos: set[tuple[str, str]] = set()
+    for item in bruto:
+        if not isinstance(item, dict):
+            continue
+        origem, destino = item.get("de"), item.get("para")
+        if not isinstance(origem, str) or not isinstance(destino, str):
+            continue
+        origem, destino = nucleo.normalizar(origem), nucleo.normalizar(destino)
+        if not origem or not destino or len(origem) > 120 or len(destino) > 120:
+            continue
+        par = (origem, destino)
+        if par in vistos:
+            continue
+        vistos.add(par)
+        resultado.append(Mapeamento(*par))
+        if len(resultado) == 5:
+            break
+    return resultado
+
+
+def motivo_de_recusa(de: str, para: str, termos_de_marca: Collection[str]) -> str | None:
+    origem, destino = nucleo.normalizar(de), nucleo.normalizar(para)
+    if not origem or not destino:
+        return "termo vazio"
+    if len(origem) > 120 or len(destino) > 120:
+        return "termo excede 120 caracteres"
+    if origem == destino:
+        return "termos iguais"
+    tokens_origem = origem.split()
+    numero_ou_unidade = re.compile(rf"(?:{nucleo._NUM})?{nucleo._UNIDADES}")
+    contem_unidade = any(re.fullmatch(nucleo._UNIDADES, token) or numero_ou_unidade.fullmatch(token) for token in tokens_origem)
+    if tokens_origem and contem_unidade and all(
+        re.fullmatch(nucleo._NUM, token) or numero_ou_unidade.fullmatch(token)
+        for token in tokens_origem
+    ):
+        return "termo de origem contém apenas número e unidade"
+    for termo_marca in termos_de_marca:
+        marca = nucleo.normalizar(termo_marca)
+        if marca and (nucleo.contem_sequencia(origem, marca) or nucleo.contem_sequencia(destino, marca)):
+            return "termo contém marca"
+    return None
+
+
 def filtrar_candidatas(
     mapeamentos: Sequence[Mapeamento],
     descricao_original: str,
@@ -40,7 +90,23 @@ def filtrar_candidatas(
     pares_conhecidos: Collection[tuple[str, str]],
     termos_de_marca: Collection[str],
 ) -> list[RegraCandidata]:
-    raise NotImplementedError("Frente 3")
+    descricao = nucleo.normalizar(descricao_original)
+    canonico = nucleo.normalizar(nome_canonico)
+    conhecidas = {(nucleo.normalizar(de), nucleo.normalizar(para)) for de, para in pares_conhecidos}
+    resultado: list[RegraCandidata] = []
+    vistos: set[tuple[str, str]] = set()
+    for mapeamento in mapeamentos:
+        de, para = nucleo.normalizar(mapeamento.de), nucleo.normalizar(mapeamento.para)
+        if motivo_de_recusa(de, para, termos_de_marca) is not None:
+            continue
+        if not nucleo.contem_sequencia(descricao, de) or not nucleo.contem_sequencia(canonico, para):
+            continue
+        par = (de, para)
+        if par in conhecidas or par in vistos:
+            continue
+        vistos.add(par)
+        resultado.append(RegraCandidata(*par))
+    return resultado
 
 
 def calcular_previa(
@@ -49,4 +115,51 @@ def calcular_previa(
     itens: Sequence[ItemPrevia],
     contexto: ContextoTriagem,
 ) -> ResultadoPrevia:
-    raise NotImplementedError("Frente 3")
+    ativas = tuple(
+        regra for regra in regras_ativas
+        if nucleo.normalizar(regra.termo_origem) != nucleo.normalizar(candidata.termo_origem)
+    )
+    com_candidata = (*ativas, RegraVocab(-1, candidata.termo_origem, candidata.termo_destino))
+    cache_tocados: dict[tuple[str, str, str], tuple[str, tuple[int, ...]]] = {}
+    cache_conflito: dict[tuple[str, str, str], tuple[str, int | None]] = {}
+    cache_resolucao: dict[tuple[str, str, str], tuple[bool, bool]] = {}
+    tocados = conflitos = pendentes_resolvidos = 0
+    ids_conflito: list[int] = []
+
+    for item_previa in itens:
+        item = item_previa.item
+        chave = (item.descricao or "", item.marca or "", item.ncm or "")
+        if chave not in cache_tocados:
+            from app.agente.vocabulario import aplicar_vocabulario
+
+            cache_tocados[chave] = aplicar_vocabulario(item.descricao or "", com_candidata)
+        reescrita, usadas = cache_tocados[chave]
+        if -1 not in usadas:
+            continue
+        tocados += 1
+
+        if item_previa.canonico_vinculado_id is not None:
+            if chave not in cache_conflito:
+                triagem = nucleo.triar(replace(item, descricao=reescrita), contexto)
+                cache_conflito[chave] = (triagem.classe, triagem.canonico_id)
+            classe, canonico_id = cache_conflito[chave]
+            if classe in ("SIM", "TALVEZ_SIM") and canonico_id != item_previa.canonico_vinculado_id:
+                conflitos += 1
+                if len(ids_conflito) < 200:
+                    ids_conflito.append(item.id)
+            continue
+
+        if chave not in cache_resolucao:
+            from app.agente.desempenho import avaliar
+
+            decisao_candidata = avaliar([item], contexto, com_candidata)[item.id]
+            decisao_ativa = avaliar([item], contexto, ativas)[item.id]
+            cache_resolucao[chave] = (
+                decisao_candidata.resolvido_por is not None,
+                decisao_ativa.resolvido_por is not None,
+            )
+        resolvida_com_candidata, resolvida_com_ativas = cache_resolucao[chave]
+        if resolvida_com_candidata and not resolvida_com_ativas:
+            pendentes_resolvidos += 1
+
+    return ResultadoPrevia(tocados, conflitos, pendentes_resolvidos, tuple(ids_conflito))
