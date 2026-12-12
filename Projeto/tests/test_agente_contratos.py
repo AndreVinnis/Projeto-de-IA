@@ -62,10 +62,6 @@ ASSINATURAS = {
     "ganchos.ao_revisar": "(sugestao_ids, usuario_id)",
 }
 
-NAO_IMPLEMENTADAS = (
-    "aprendizagem.calcular_previa",
-)
-
 TIPOS = {
     "percepcoes": {
         "UploadConcluido": "cliente_caso_id lote_id",
@@ -142,13 +138,6 @@ def test_tipos_sao_imutaveis_e_tem_os_campos(modulo, nome, campos):
     instancia = tipo(**{c: None for c in campos.split()})
     with pytest.raises(dataclasses.FrozenInstanceError):
         setattr(instancia, campos.split()[0], 1)
-
-
-@pytest.mark.parametrize("caminho", NAO_IMPLEMENTADAS)
-def test_funcao_sem_corpo_levanta_not_implemented(caminho):
-    funcao = _objeto(caminho)
-    with pytest.raises(NotImplementedError):
-        funcao(*[None] * len(inspect.signature(funcao).parameters))
 
 
 # -- configuração -----------------------------------------------------------

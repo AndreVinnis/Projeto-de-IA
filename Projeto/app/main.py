@@ -6,6 +6,7 @@ from sqlalchemy import text
 
 from app.api import (
     routes_auditoria,
+    routes_agente,
     routes_agente_metricas,
     routes_auth,
     routes_casos,
@@ -92,6 +93,7 @@ app.include_router(routes_usuarios.router, prefix="/api/usuarios", tags=["usuari
 app.include_router(routes_auditoria.router, prefix="/api/logs-auditoria", tags=["auditoria"])
 app.include_router(routes_reprocessamentos.router, prefix="/api/reprocessamentos", tags=["reprocessamentos"])
 app.include_router(routes_agente_metricas.router, prefix="/api/agente", tags=["agente"])
+app.include_router(routes_agente.router, prefix="/api/agente", tags=["agente"])
 
 
 @app.get("/health")

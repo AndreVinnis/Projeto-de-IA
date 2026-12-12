@@ -23,12 +23,14 @@ from app.agente.acoes import SugerirPorRegra
 from app.agente.agente import AgenteNormalizacao
 from app.agente.aprendizagem import ler_mapeamentos
 from app.agente.estado import carregar_estado, carregar_vocabulario_ativo
-from app.agente.percepcoes import JanelaExpirou, UploadConcluido
+from app.agente.percepcoes import DecisaoSugestao, JanelaExpirou, UploadConcluido
 from app.agente import janela
 from app.contagem import triagem
 from app.contagem.triagem_nucleo import ItemTriagem
 from app.core.database import SessionLocal
-from app.models.models import CicloAgente, ItemNota, Nota, ProdutoCanonico, SugestaoNormalizacao
+from app.models.models import (
+    CicloAgente, ItemNota, Nota, ProdutoCanonico, StatusRevisao, SugestaoNormalizacao,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -342,6 +344,79 @@ def ao_primeira_revisao(sugestao: SugestaoNormalizacao, canonico_id: int | None)
     congelar_primeira_revisao(sugestao, canonico_id, datetime.utcnow())
 
 
+def _processar_revisoes(db: Session, sugestao_ids: list[int], usuario_id: int) -> None:
+    if not sugestao_ids:
+        return
+    linhas = (
+        db.query(
+            Nota.cliente_caso_id,
+            SugestaoNormalizacao.id,
+            SugestaoNormalizacao.origem,
+            SugestaoNormalizacao.mapeamentos_ia,
+            ItemNota.id,
+            ItemNota.descricao_original,
+            ItemNota.produto_canonico_id,
+            SugestaoNormalizacao.produto_canonico_sugerido_id,
+            ProdutoCanonico.nome_canonico,
+        )
+        .join(ItemNota, ItemNota.nota_id == Nota.id)
+        .join(SugestaoNormalizacao, SugestaoNormalizacao.item_nota_id == ItemNota.id)
+        .join(ProdutoCanonico, ProdutoCanonico.id == SugestaoNormalizacao.produto_canonico_sugerido_id)
+        .filter(
+            SugestaoNormalizacao.id.in_(sugestao_ids),
+            SugestaoNormalizacao.origem == "ia",
+            SugestaoNormalizacao.status == StatusRevisao.CONFIRMADO,
+            SugestaoNormalizacao.mapeamentos_ia.isnot(None),
+            SugestaoNormalizacao.mapeamentos_ia != "",
+        )
+        .order_by(Nota.cliente_caso_id, SugestaoNormalizacao.id)
+        .all()
+    )
+    por_caso: dict[int, list] = {}
+    for linha in linhas:
+        try:
+            bruto = json.loads(linha.mapeamentos_ia)
+        except (TypeError, ValueError):
+            continue
+        mapeamentos = tuple(ler_mapeamentos(bruto))
+        if not mapeamentos:
+            continue
+        caso_id, sugestao_id, origem, _, item_id, descricao, canonico_atual, canonico_sugerido, nome = linha
+        decisao = "confirmada" if canonico_atual == canonico_sugerido else "corrigida"
+        percepcao = DecisaoSugestao(
+            cliente_caso_id=caso_id,
+            sugestao_id=sugestao_id,
+            origem=origem,
+            decisao=decisao,
+            canonico_sugerido_id=canonico_sugerido,
+            canonico_escolhido_id=canonico_atual,
+            descricao_original=descricao,
+            nome_canonico_sugerido=nome,
+            mapeamentos=mapeamentos,
+            usuario_id=usuario_id,
+        )
+        por_caso.setdefault(caso_id, []).append(percepcao)
+    if not por_caso:
+        return
+
+    for caso_id, percepcoes in por_caso.items():
+        estado = carregar_estado(db, caso_id)
+        acoes = []
+        conhecidos = set(estado.pares_conhecidos)
+        for percepcao in percepcoes:
+            agente = AgenteNormalizacao(replace(estado, pares_conhecidos=frozenset(conhecidos)))
+            novas = agente.passo(percepcao)
+            acoes.extend(novas)
+            conhecidos.update((a.termo_origem, a.termo_destino) for a in novas if hasattr(a, "termo_origem"))
+        if acoes:
+            # Descarta o snapshot lido no lote de revisão antes das travas MySQL.
+            db.rollback()
+            atuadores_agente.executar(db, acoes)
+            db.commit()
+
+
 @_gancho(_nada)
 def ao_revisar(sugestao_ids: list[int], usuario_id: int) -> None:
-    """Frente 3. Chamado depois do commit, só com as revisões que valeram."""
+    """Aprende só com confirmações de sugestões da IA, sem afetar a revisão."""
+    with SessionLocal() as db:
+        _processar_revisoes(db, sugestao_ids, usuario_id)

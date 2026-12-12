@@ -1,9 +1,8 @@
 """Elemento de aprendizagem: mapeamentos da IA -> regras candidatas. Puro."""
 
 from collections.abc import Collection, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import re
-from typing import Any
 
 from app.agente.estado import RegraVocab
 from app.contagem import triagem_nucleo as nucleo
@@ -116,4 +115,51 @@ def calcular_previa(
     itens: Sequence[ItemPrevia],
     contexto: ContextoTriagem,
 ) -> ResultadoPrevia:
-    raise NotImplementedError("Frente 3")
+    ativas = tuple(
+        regra for regra in regras_ativas
+        if nucleo.normalizar(regra.termo_origem) != nucleo.normalizar(candidata.termo_origem)
+    )
+    com_candidata = (*ativas, RegraVocab(-1, candidata.termo_origem, candidata.termo_destino))
+    cache_tocados: dict[tuple[str, str, str], tuple[str, tuple[int, ...]]] = {}
+    cache_conflito: dict[tuple[str, str, str], tuple[str, int | None]] = {}
+    cache_resolucao: dict[tuple[str, str, str], tuple[bool, bool]] = {}
+    tocados = conflitos = pendentes_resolvidos = 0
+    ids_conflito: list[int] = []
+
+    for item_previa in itens:
+        item = item_previa.item
+        chave = (item.descricao or "", item.marca or "", item.ncm or "")
+        if chave not in cache_tocados:
+            from app.agente.vocabulario import aplicar_vocabulario
+
+            cache_tocados[chave] = aplicar_vocabulario(item.descricao or "", com_candidata)
+        reescrita, usadas = cache_tocados[chave]
+        if -1 not in usadas:
+            continue
+        tocados += 1
+
+        if item_previa.canonico_vinculado_id is not None:
+            if chave not in cache_conflito:
+                triagem = nucleo.triar(replace(item, descricao=reescrita), contexto)
+                cache_conflito[chave] = (triagem.classe, triagem.canonico_id)
+            classe, canonico_id = cache_conflito[chave]
+            if classe in ("SIM", "TALVEZ_SIM") and canonico_id != item_previa.canonico_vinculado_id:
+                conflitos += 1
+                if len(ids_conflito) < 200:
+                    ids_conflito.append(item.id)
+            continue
+
+        if chave not in cache_resolucao:
+            from app.agente.desempenho import avaliar
+
+            decisao_candidata = avaliar([item], contexto, com_candidata)[item.id]
+            decisao_ativa = avaliar([item], contexto, ativas)[item.id]
+            cache_resolucao[chave] = (
+                decisao_candidata.resolvido_por is not None,
+                decisao_ativa.resolvido_por is not None,
+            )
+        resolvida_com_candidata, resolvida_com_ativas = cache_resolucao[chave]
+        if resolvida_com_candidata and not resolvida_com_ativas:
+            pendentes_resolvidos += 1
+
+    return ResultadoPrevia(tocados, conflitos, pendentes_resolvidos, tuple(ids_conflito))

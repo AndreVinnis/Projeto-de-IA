@@ -5,12 +5,23 @@ aprendizagem descrito no trabalho da disciplina de Inteligência Artificial (UEP
 item, entre regra determinística e IA para sugerir o produto canônico, e aprende vocabulário com as sugestões
 da IA aprovadas pelo advogado.
 
-**Onde estamos:** a [R0](rodadas/R0-contratos.md), a janela e o crítico da Frente 1
-([R1-F1](rodadas/R1-F1-janela.md)) e suas métricas
-([R2-F1](rodadas/R2-F1-metricas.md)) estão implementados. A rota de métricas é
+**Onde estamos:** R0, as rodadas da Frente 1, as duas rodadas da Frente 2 e
+R1/R2 da Frente 3 estão implementadas. O agente coleta mapeamentos da IA,
+propõe regras após confirmação humana e oferece prévia e revisão administrativa
+do vocabulário. A rota de métricas é
 `GET /api/agente/metricas?cliente_caso_id=...`, e o relatório por ciclo está no subcomando
-`python -m app.scripts.medir_normalizacao agente --cliente-caso-id N`. O fluxo automático ainda requer
-validação manual no Compose do clone. As demais frentes seguem pendentes.
+`python -m app.scripts.medir_normalizacao agente --cliente-caso-id N`.
+
+As rotas do vocabulário usam o prefixo `/api/agente`:
+
+- `GET /vocabulario`: lista regras por caso e status.
+- `POST /vocabulario`: cria uma proposta manual.
+- `POST /vocabulario/{id}/previa`: calcula e grava a prévia da proposta.
+- `POST /vocabulario/{id}/ativar`, `/rejeitar` e `/desativar`: revisa a regra; ativar
+  recalcula a prévia e retorna conflito quando a regra contradiz um vínculo existente.
+
+O fluxo automático e as travas de linha devem ser validados manualmente no Compose
+do clone com MySQL antes de uso operacional.
 
 ## Nesta pasta
 
