@@ -63,7 +63,6 @@ ASSINATURAS = {
 }
 
 NAO_IMPLEMENTADAS = (
-    "aprendizagem.filtrar_candidatas",
     "aprendizagem.calcular_previa",
 )
 

@@ -21,6 +21,7 @@ from app.agente import config, desempenho, gerador
 from app.agente import atuadores as atuadores_agente
 from app.agente.acoes import SugerirPorRegra
 from app.agente.agente import AgenteNormalizacao
+from app.agente.aprendizagem import ler_mapeamentos
 from app.agente.estado import carregar_estado, carregar_vocabulario_ativo
 from app.agente.percepcoes import JanelaExpirou, UploadConcluido
 from app.agente import janela
@@ -323,8 +324,11 @@ def _gravar_sugestoes(db, ciclo_id: int | None, decisoes: dict) -> None:
 
 @_gancho(_sem_campos)
 def campos_da_resposta(sugestao_ia: object) -> dict:
-    """Frente 3: colunas extras da SugestaoNormalizacao vindas da resposta."""
-    return {}
+    """Campos extras de aprendizagem presentes na resposta da IA."""
+    mapeamentos = ler_mapeamentos(getattr(sugestao_ia, "mapeamentos", None))
+    if not mapeamentos:
+        return {}
+    return {"mapeamentos_ia": [{"de": m.de, "para": m.para} for m in mapeamentos]}
 
 
 def ao_primeira_revisao(sugestao: SugestaoNormalizacao, canonico_id: int | None) -> None:
