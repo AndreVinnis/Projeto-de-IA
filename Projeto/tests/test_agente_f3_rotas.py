@@ -373,6 +373,59 @@ def test_segunda_regra_na_mesma_origem_exige_substituicao(client, db_session_fac
         assert db.get(RegraVocabulario, sucessora_id).status == "ativa"
 
 
+def test_substituicao_so_aceita_regra_ativa_do_caso_e_da_mesma_origem(
+    client, db_session_factory, logar_usuario,
+):
+    db = db_session_factory()
+    admin = _admin(db)
+    caso_id = _criar_caso(db, "Caso A").id
+    outro_caso_id = _criar_caso(db, "Caso B").id
+    db.close()
+    logar_usuario(admin)
+
+    def criar(caso, origem, destino, substitui=None):
+        return client.post("/api/agente/vocabulario", json={
+            "cliente_caso_id": caso, "termo_origem": origem, "termo_destino": destino,
+            "substitui_regra_id": substitui,
+        })
+
+    de_outro_caso = criar(outro_caso_id, "T1", "TIPO 1").json()["id"]
+    outra_origem = criar(caso_id, "T2", "TIPO 2").json()["id"]
+    for regra_id in (de_outro_caso, outra_origem):
+        assert client.post(f"/api/agente/vocabulario/{regra_id}/ativar").status_code == 200
+    proposta = criar(caso_id, "T3", "TIPO 3").json()["id"]
+
+    for substitui in (de_outro_caso, outra_origem, 999999):
+        assert criar(caso_id, "T1", "TIPO UM", substitui).status_code == 422
+    assert criar(caso_id, "T3", "TIPO TRES", proposta).status_code == 422
+
+
+def test_respostas_das_decisoes_trazem_a_origem_e_recusa_em_texto(
+    client, db_session_factory, logar_usuario,
+):
+    db = db_session_factory()
+    admin = _admin(db)
+    caso = _criar_caso(db, "Caso origem")
+    sugestao, _, _, _ = _criar_sugestao(db, caso.id, "e" * 44, "ARROZ T1", "Arroz Tipo 1")
+    regra = RegraVocabulario(
+        cliente_caso_id=caso.id, termo_origem="T1", termo_destino="TIPO 1", status="proposta",
+        sugestao_origem_id=sugestao.id,
+    )
+    db.add(regra)
+    db.commit()
+    regra_id = regra.id
+    db.close()
+    logar_usuario(admin)
+
+    ativada = client.post(f"/api/agente/vocabulario/{regra_id}/ativar")
+    assert ativada.status_code == 200
+    assert ativada.json()["descricao_origem"] == "ARROZ T1"
+    assert ativada.json()["nome_canonico_origem"] == "Arroz Tipo 1"
+    de_novo = client.post(f"/api/agente/vocabulario/{regra_id}/ativar")
+    assert de_novo.status_code == 409
+    assert de_novo.json()["detail"] == "Somente uma regra proposta pode ser ativada."
+
+
 def test_ativar_regra_com_conflito_retorna_409_com_previa(
     client, db_session_factory, logar_usuario,
 ):

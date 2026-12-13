@@ -12,10 +12,9 @@ from app.agente.acoes import (
     Acao, AtivarRegra, DesativarRegra, Esperar, FecharLote, ProporRegra,
     RejeitarRegra, SugerirPorRegra,
 )
-from app.agente.aprendizagem import RegraCandidata, motivo_de_recusa
+from app.agente.aprendizagem import TERMOS_DE_MARCA, RegraCandidata, motivo_de_recusa
 from app.agente.previa import calcular_previa_regra, serializar
 from app.core import trava_normalizacao
-from app.contagem.marca import MARCAS_CONHECIDAS
 from app.models.models import (
     ClienteCaso, LogAuditoria, RegraVocabulario, StatusRevisao, SugestaoNormalizacao,
 )
@@ -31,24 +30,20 @@ class RegraRecusada(Exception):
         self.status_code = status_code
 
 
-def _termos_de_marca() -> tuple[str, ...]:
-    return tuple(termo for nome, aliases in MARCAS_CONHECIDAS.items() for termo in (nome, *aliases))
-
-
-def _travar_caso(db: Session, cliente_caso_id: int) -> ClienteCaso:
+def travar_caso(db: Session, cliente_caso_id: int) -> ClienteCaso:
     caso = db.query(ClienteCaso).filter(ClienteCaso.id == cliente_caso_id).with_for_update().one_or_none()
     if caso is None:
         raise RegraRecusada("Caso não encontrado.", status_code=404)
     return caso
 
 
-def _regra_travada(db: Session, regra_id: int) -> RegraVocabulario:
+def regra_travada(db: Session, regra_id: int) -> RegraVocabulario:
     referencia = db.query(RegraVocabulario.id, RegraVocabulario.cliente_caso_id).filter(
         RegraVocabulario.id == regra_id
     ).one_or_none()
     if referencia is None:
         raise RegraRecusada("Regra de vocabulário não encontrada.", status_code=404)
-    _travar_caso(db, referencia.cliente_caso_id)
+    travar_caso(db, referencia.cliente_caso_id)
     regra = db.query(RegraVocabulario).filter(
         RegraVocabulario.id == regra_id,
         RegraVocabulario.cliente_caso_id == referencia.cliente_caso_id,
@@ -71,9 +66,9 @@ def _logar(db: Session, regra: RegraVocabulario, usuario_id: int, acao: str, dad
 
 
 def _propor_regra(db: Session, acao: ProporRegra) -> None:
-    _travar_caso(db, acao.cliente_caso_id)
+    travar_caso(db, acao.cliente_caso_id)
     de, para = acao.termo_origem, acao.termo_destino
-    if motivo := motivo_de_recusa(de, para, _termos_de_marca()):
+    if motivo := motivo_de_recusa(de, para, TERMOS_DE_MARCA):
         raise RegraRecusada(motivo)
     existe = db.query(RegraVocabulario.id).filter(
         RegraVocabulario.cliente_caso_id == acao.cliente_caso_id,
@@ -102,10 +97,10 @@ def criar_regra_manual(
     usuario_id: int,
     substitui_regra_id: int | None = None,
 ) -> RegraVocabulario:
-    _travar_caso(db, cliente_caso_id)
+    travar_caso(db, cliente_caso_id)
     de, para = termo_origem, termo_destino
-    if motivo := motivo_de_recusa(de, para, _termos_de_marca()):
-        raise RegraRecusada(motivo, {"motivo": motivo}, status_code=422)
+    if motivo := motivo_de_recusa(de, para, TERMOS_DE_MARCA):
+        raise RegraRecusada(motivo, status_code=422)
     if db.query(RegraVocabulario.id).filter(
         RegraVocabulario.cliente_caso_id == cliente_caso_id,
         RegraVocabulario.termo_origem == de,
@@ -113,6 +108,18 @@ def criar_regra_manual(
         RegraVocabulario.status.in_(("proposta", "ativa")),
     ).with_for_update().first():
         raise RegraRecusada("Este par já está proposto ou ativo.")
+    # A ativação só troca regra ativa do mesmo caso e da mesma origem: fora
+    # disso a proposta nunca poderia ser ativada.
+    if substitui_regra_id is not None and db.query(RegraVocabulario.id).filter(
+        RegraVocabulario.id == substitui_regra_id,
+        RegraVocabulario.cliente_caso_id == cliente_caso_id,
+        RegraVocabulario.termo_origem == de,
+        RegraVocabulario.status == "ativa",
+    ).with_for_update().first() is None:
+        raise RegraRecusada(
+            "A regra a substituir precisa estar ativa neste caso, com o mesmo termo de origem.",
+            status_code=422,
+        )
     regra = RegraVocabulario(
         cliente_caso_id=cliente_caso_id,
         termo_origem=de,
@@ -138,7 +145,7 @@ def gravar_previa(db: Session, regra: RegraVocabulario) -> dict:
 
 
 def _ativar_regra(db: Session, acao: AtivarRegra) -> None:
-    regra = _regra_travada(db, acao.regra_id)
+    regra = regra_travada(db, acao.regra_id)
     if regra.status != "proposta":
         raise RegraRecusada("Somente uma regra proposta pode ser ativada.")
     previa = serializar(calcular_previa_regra(
@@ -173,7 +180,7 @@ def _ativar_regra(db: Session, acao: AtivarRegra) -> None:
 
 
 def _rejeitar_regra(db: Session, acao: RejeitarRegra) -> None:
-    regra = _regra_travada(db, acao.regra_id)
+    regra = regra_travada(db, acao.regra_id)
     if regra.status != "proposta":
         raise RegraRecusada("Somente uma regra proposta pode ser rejeitada.")
     motivo = (acao.motivo or "").strip()
@@ -188,7 +195,7 @@ def _rejeitar_regra(db: Session, acao: RejeitarRegra) -> None:
 
 
 def _desativar_regra(db: Session, acao: DesativarRegra) -> None:
-    regra = _regra_travada(db, acao.regra_id)
+    regra = regra_travada(db, acao.regra_id)
     if regra.status != "ativa":
         raise RegraRecusada("Somente uma regra ativa pode ser desativada.")
     regra.status = "desativada"

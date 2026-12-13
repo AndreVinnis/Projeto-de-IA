@@ -4,9 +4,18 @@ from collections.abc import Collection, Sequence
 from dataclasses import dataclass, replace
 import re
 
+from app.agente.desempenho import avaliar
 from app.agente.estado import RegraVocab
+from app.agente.vocabulario import aplicar_vocabulario
 from app.contagem import triagem_nucleo as nucleo
+from app.contagem.marca import MARCAS_CONHECIDAS
 from app.contagem.triagem_nucleo import ContextoTriagem, ItemTriagem
+
+TERMOS_DE_MARCA = tuple(
+    termo for nome, aliases in MARCAS_CONHECIDAS.items() for termo in (nome, *aliases)
+)
+# Palavra que é só quantidade: "10", "KG", "5KG", "12X500G" (ou o "X" de "12 X 500 G").
+_TOKEN_DE_QUANTIDADE = re.compile(rf"(?:{nucleo._NUM}X)?{nucleo._NUM}{nucleo._UNIDADES}?|{nucleo._UNIDADES}|X")
 
 
 @dataclass(frozen=True)
@@ -69,11 +78,9 @@ def motivo_de_recusa(de: str, para: str, termos_de_marca: Collection[str]) -> st
     if origem == destino:
         return "termos iguais"
     tokens_origem = origem.split()
-    numero_ou_unidade = re.compile(rf"(?:{nucleo._NUM})?{nucleo._UNIDADES}")
-    contem_unidade = any(re.fullmatch(nucleo._UNIDADES, token) or numero_ou_unidade.fullmatch(token) for token in tokens_origem)
-    if tokens_origem and contem_unidade and all(
-        re.fullmatch(nucleo._NUM, token) or numero_ou_unidade.fullmatch(token)
-        for token in tokens_origem
+    # "X" sozinho é palavra, não quantidade.
+    if tokens_origem != ["X"] * len(tokens_origem) and all(
+        _TOKEN_DE_QUANTIDADE.fullmatch(token) for token in tokens_origem
     ):
         return "termo de origem contém apenas número e unidade"
     for termo_marca in termos_de_marca:
@@ -122,16 +129,15 @@ def calcular_previa(
     com_candidata = (*ativas, RegraVocab(-1, candidata.termo_origem, candidata.termo_destino))
     cache_tocados: dict[tuple[str, str, str], tuple[str, tuple[int, ...]]] = {}
     cache_conflito: dict[tuple[str, str, str], tuple[str, int | None]] = {}
-    cache_resolucao: dict[tuple[str, str, str], tuple[bool, bool]] = {}
-    tocados = conflitos = pendentes_resolvidos = 0
+    # Um item sem vínculo por chave e quantos repetem a chave.
+    pendentes: dict[tuple[str, str, str], tuple[ItemTriagem, int]] = {}
+    tocados = conflitos = 0
     ids_conflito: list[int] = []
 
     for item_previa in itens:
         item = item_previa.item
         chave = (item.descricao or "", item.marca or "", item.ncm or "")
         if chave not in cache_tocados:
-            from app.agente.vocabulario import aplicar_vocabulario
-
             cache_tocados[chave] = aplicar_vocabulario(item.descricao or "", com_candidata)
         reescrita, usadas = cache_tocados[chave]
         if -1 not in usadas:
@@ -149,17 +155,18 @@ def calcular_previa(
                     ids_conflito.append(item.id)
             continue
 
-        if chave not in cache_resolucao:
-            from app.agente.desempenho import avaliar
+        representante, repeticoes = pendentes.get(chave, (item, 0))
+        pendentes[chave] = (representante, repeticoes + 1)
 
-            decisao_candidata = avaliar([item], contexto, com_candidata)[item.id]
-            decisao_ativa = avaliar([item], contexto, ativas)[item.id]
-            cache_resolucao[chave] = (
-                decisao_candidata.resolvido_por is not None,
-                decisao_ativa.resolvido_por is not None,
-            )
-        resolvida_com_candidata, resolvida_com_ativas = cache_resolucao[chave]
-        if resolvida_com_candidata and not resolvida_com_ativas:
-            pendentes_resolvidos += 1
+    # Uma chamada só por vocabulário: `avaliar` indexa o histórico a cada chamada.
+    representantes = [item for item, _ in pendentes.values()]
+    com_a_candidata = avaliar(representantes, contexto, com_candidata)
+    so_com_ativas = avaliar(representantes, contexto, ativas)
+    pendentes_resolvidos = sum(
+        repeticoes
+        for item, repeticoes in pendentes.values()
+        if com_a_candidata[item.id].resolvido_por is not None
+        and so_com_ativas[item.id].resolvido_por is None
+    )
 
     return ResultadoPrevia(tocados, conflitos, pendentes_resolvidos, tuple(ids_conflito))

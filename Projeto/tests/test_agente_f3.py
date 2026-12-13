@@ -94,12 +94,21 @@ def test_ler_mapeamentos_normaliza_descarta_deduplica_e_limita():
         ("2000ML", "PESO", [], "termo de origem contém apenas número e unidade"),
         ("KG", "PESO", [], "termo de origem contém apenas número e unidade"),
         ("1 5KG", "PESO", [], "termo de origem contém apenas número e unidade"),
+        ("10", "DEZ", [], "termo de origem contém apenas número e unidade"),
+        ("1,5", "PESO", [], "termo de origem contém apenas número e unidade"),
+        ("12X500G", "PESO", [], "termo de origem contém apenas número e unidade"),
+        ("12 X 500 G", "PESO", [], "termo de origem contém apenas número e unidade"),
         ("ARROZ", "ARROZ SADIA", ["Sadia"], "termo contém marca"),
         ("NUTRIBRAS", "ARROZ", ["NUTRIBRAS"], "termo contém marca"),
     ],
 )
 def test_motivo_de_recusa(de, para, marcas, motivo):
     assert aprendizagem.motivo_de_recusa(de, para, marcas) == motivo
+
+
+@pytest.mark.parametrize("de", ["T1", "X", "TIPO 1", "3 CORACOES"])
+def test_motivo_de_recusa_aceita_termo_com_palavra(de):
+    assert aprendizagem.motivo_de_recusa(de, "OUTRO", []) is None
 
 
 def test_filtrar_candidatas_aceita_arroz_t1_e_aplica_regras():

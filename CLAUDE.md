@@ -818,8 +818,8 @@ single-use links (`app/api/routes_auth.py`) and an admin UI
 `POST /api/usuarios/{id}/aprovar|reprovar` and the batch
 `/aprovar-lote|/reprovar-lote` variants in `app/api/routes_usuarios.py`).
 **In progress in this clone:** the normalization agent (`app/agente/`, see
-"This is a university clone" at the top). R0 is in place; no front is
-implemented yet and there is no agent screen.
+"This is a university clone" at the top). R0 and Fronts 1-3 are in place;
+there is no agent screen yet (Front 4).
 
 **`cliente_caso_id` access control is intentionally not implemented**: any
 authenticated, approved user can pass any `cliente_caso_id` to
