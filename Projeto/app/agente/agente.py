@@ -4,14 +4,9 @@ from app.agente.acoes import (
     Acao, AtivarRegra, DesativarRegra, Esperar, FecharLote, ProporRegra,
     RejeitarRegra,
 )
-from app.agente.aprendizagem import filtrar_candidatas
+from app.agente.aprendizagem import TERMOS_DE_MARCA, filtrar_candidatas
 from app.agente.estado import EstadoAgente
 from app.agente.percepcoes import DecisaoRegra, DecisaoSugestao, JanelaExpirou, Percepcao, UploadConcluido
-from app.contagem.marca import MARCAS_CONHECIDAS
-
-_TERMOS_DE_MARCA = tuple(
-    termo for nome, aliases in MARCAS_CONHECIDAS.items() for termo in (nome, *aliases)
-)
 
 
 class AgenteNormalizacao:
@@ -60,7 +55,7 @@ class AgenteNormalizacao:
                 percepcao.descricao_original,
                 percepcao.nome_canonico_sugerido,
                 self.estado.pares_conhecidos,
-                _TERMOS_DE_MARCA,
+                TERMOS_DE_MARCA,
             )
             return [
                 ProporRegra(

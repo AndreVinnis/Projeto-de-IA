@@ -6,12 +6,11 @@ from sqlalchemy.orm import Session
 
 from app.agente import atuadores
 from app.agente.agente import AgenteNormalizacao
-from app.agente.aprendizagem import motivo_de_recusa
+from app.agente.aprendizagem import TERMOS_DE_MARCA, motivo_de_recusa
 from app.agente.estado import carregar_estado
 from app.agente.percepcoes import DecisaoRegra
 from app.agente.previa import desserializar
 from app.contagem import triagem_nucleo as nucleo
-from app.contagem.marca import MARCAS_CONHECIDAS
 from app.core.auth import requer_administrador, usuario_atual_ativo
 from app.core.database import SessionLocal
 from app.models.models import (
@@ -20,9 +19,6 @@ from app.models.models import (
 
 router = APIRouter()
 _STATUS_VALIDOS = {"proposta", "ativa", "rejeitada", "desativada"}
-_TERMOS_DE_MARCA = tuple(
-    termo for nome, aliases in MARCAS_CONHECIDAS.items() for termo in (nome, *aliases)
-)
 
 
 class CriarRegra(BaseModel):
@@ -61,6 +57,32 @@ def _buscar_regra(db: Session, regra_id: int) -> RegraVocabulario:
     return regra
 
 
+def _consulta_com_origem(db: Session):
+    """Regra com a descrição e o canônico da sugestão que a originou."""
+    return (
+        db.query(RegraVocabulario, ItemNota.descricao_original, ProdutoCanonico.nome_canonico)
+        .outerjoin(
+            SugestaoNormalizacao,
+            RegraVocabulario.sugestao_origem_id == SugestaoNormalizacao.id,
+        )
+        .outerjoin(ItemNota, ItemNota.id == SugestaoNormalizacao.item_nota_id)
+        .outerjoin(
+            ProdutoCanonico,
+            ProdutoCanonico.id == SugestaoNormalizacao.produto_canonico_sugerido_id,
+        )
+    )
+
+
+def _resposta(db: Session, regra_id: int) -> dict:
+    return _serializar(*_consulta_com_origem(db).filter(RegraVocabulario.id == regra_id).one())
+
+
+def _recusa(exc: atuadores.RegraRecusada) -> HTTPException:
+    # Texto puro, como no resto da API; objeto só quando há a prévia junto.
+    detalhe = {"mensagem": exc.mensagem, **exc.dados} if exc.dados else exc.mensagem
+    return HTTPException(status_code=exc.status_code, detail=detalhe)
+
+
 def _aplicar_decisao(
     db: Session,
     regra: RegraVocabulario,
@@ -78,14 +100,14 @@ def _aplicar_decisao(
         DecisaoRegra(caso_id, regra_id, decisao, usuario_id, motivo)
     )
     try:
+        # A trava do caso é a primeira leitura da transação: assim a prévia da
+        # ativação vê o que outra ativação acabou de gravar.
+        atuadores.travar_caso(db, caso_id)
         atuadores.executar(db, acoes)
         db.commit()
     except atuadores.RegraRecusada as exc:
         db.rollback()
-        raise HTTPException(
-            status_code=exc.status_code,
-            detail={"mensagem": exc.mensagem, **exc.dados},
-        ) from exc
+        raise _recusa(exc) from exc
 
 
 @router.get("/vocabulario")
@@ -100,19 +122,7 @@ def listar_vocabulario(
         raise HTTPException(status_code=400, detail="Status de regra inválido.")
     db: Session = SessionLocal()
     try:
-        consulta = (
-            db.query(RegraVocabulario, ItemNota.descricao_original, ProdutoCanonico.nome_canonico)
-            .outerjoin(
-                SugestaoNormalizacao,
-                RegraVocabulario.sugestao_origem_id == SugestaoNormalizacao.id,
-            )
-            .outerjoin(ItemNota, ItemNota.id == SugestaoNormalizacao.item_nota_id)
-            .outerjoin(
-                ProdutoCanonico,
-                ProdutoCanonico.id == SugestaoNormalizacao.produto_canonico_sugerido_id,
-            )
-            .filter(RegraVocabulario.cliente_caso_id == cliente_caso_id)
-        )
+        consulta = _consulta_com_origem(db).filter(RegraVocabulario.cliente_caso_id == cliente_caso_id)
         if status is not None:
             consulta = consulta.filter(RegraVocabulario.status == status)
         total = consulta.count()
@@ -136,7 +146,7 @@ def criar_vocabulario(
     admin: Usuario = Depends(requer_administrador),
 ):
     de, para = nucleo.normalizar(entrada.termo_origem), nucleo.normalizar(entrada.termo_destino)
-    motivo = motivo_de_recusa(de, para, _TERMOS_DE_MARCA)
+    motivo = motivo_de_recusa(de, para, TERMOS_DE_MARCA)
     if motivo is not None:
         raise HTTPException(status_code=422, detail=motivo)
     db: Session = SessionLocal()
@@ -145,14 +155,10 @@ def criar_vocabulario(
             db, entrada.cliente_caso_id, de, para, admin.id, entrada.substitui_regra_id
         )
         db.commit()
-        db.refresh(regra)
-        return _serializar(regra, None, None)
+        return _resposta(db, regra.id)
     except atuadores.RegraRecusada as exc:
         db.rollback()
-        raise HTTPException(
-            status_code=exc.status_code,
-            detail={"mensagem": exc.mensagem, **exc.dados},
-        ) from exc
+        raise _recusa(exc) from exc
     finally:
         db.close()
 
@@ -164,16 +170,17 @@ def obter_previa(
 ):
     db: Session = SessionLocal()
     try:
-        referencia = _buscar_regra(db, regra_id)
+        caso_id = _buscar_regra(db, regra_id).cliente_caso_id
         db.rollback()
         try:
-            regra = atuadores._regra_travada(db, regra_id)
+            atuadores.travar_caso(db, caso_id)
+            regra = atuadores.regra_travada(db, regra_id)
             previa = atuadores.gravar_previa(db, regra)
             db.commit()
             return previa
         except atuadores.RegraRecusada as exc:
             db.rollback()
-            raise HTTPException(status_code=exc.status_code, detail=exc.mensagem) from exc
+            raise _recusa(exc) from exc
     finally:
         db.close()
 
@@ -184,7 +191,7 @@ def ativar_vocabulario(regra_id: int, admin: Usuario = Depends(requer_administra
     try:
         regra = _buscar_regra(db, regra_id)
         _aplicar_decisao(db, regra, "ativar", admin.id)
-        return _serializar(_buscar_regra(db, regra_id), None, None)
+        return _resposta(db, regra_id)
     finally:
         db.close()
 
@@ -199,7 +206,7 @@ def rejeitar_vocabulario(
     try:
         regra = _buscar_regra(db, regra_id)
         _aplicar_decisao(db, regra, "rejeitar", admin.id, entrada.motivo)
-        return _serializar(_buscar_regra(db, regra_id), None, None)
+        return _resposta(db, regra_id)
     finally:
         db.close()
 
@@ -210,6 +217,6 @@ def desativar_vocabulario(regra_id: int, admin: Usuario = Depends(requer_adminis
     try:
         regra = _buscar_regra(db, regra_id)
         _aplicar_decisao(db, regra, "desativar", admin.id)
-        return _serializar(_buscar_regra(db, regra_id), None, None)
+        return _resposta(db, regra_id)
     finally:
         db.close()
