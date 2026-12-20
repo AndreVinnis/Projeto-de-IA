@@ -28,6 +28,12 @@ const VALOR_HEADER_ANTI_CSRF = "XMLHttpRequest";
  */
 export function formatarDetalheErro(detalhe: unknown): string {
   if (typeof detalhe === "string") return detalhe;
+  // Recusas com dados junto (ativar regra com conflito: {mensagem, previa}):
+  // o texto é a mensagem, e o resto fica em ErroApi.detalhe.
+  if (detalhe && typeof detalhe === "object" && !Array.isArray(detalhe)) {
+    const { mensagem } = detalhe as { mensagem?: unknown };
+    if (typeof mensagem === "string") return mensagem;
+  }
   if (Array.isArray(detalhe)) {
     const linhas = detalhe.map((item) => {
       if (item && typeof item === "object" && "msg" in item) {
@@ -46,10 +52,13 @@ export function formatarDetalheErro(detalhe: unknown): string {
 
 export class ErroApi extends Error {
   status: number;
+  /** `detail` cru da resposta, para quem precisa dos dados além do texto (ex.: a prévia de um 409). */
+  detalhe?: unknown;
 
-  constructor(status: number, mensagem: string) {
+  constructor(status: number, mensagem: string, detalhe?: unknown) {
     super(mensagem);
     this.status = status;
+    this.detalhe = detalhe;
   }
 }
 
@@ -96,13 +105,15 @@ async function requisitar<T>(caminho: string, opcoes: OpcoesRequisicao = {}): Pr
 
   if (!resposta.ok) {
     let detalhe = `Erro ${resposta.status}`;
+    let detalheCru: unknown;
     try {
       const corpo = await resposta.json();
-      detalhe = formatarDetalheErro(corpo.detail ?? corpo);
+      detalheCru = corpo.detail ?? corpo;
+      detalhe = formatarDetalheErro(detalheCru);
     } catch {
       /* corpo de erro não é JSON -- mantém a mensagem genérica acima */
     }
-    throw new ErroApi(resposta.status, detalhe);
+    throw new ErroApi(resposta.status, detalhe, detalheCru);
   }
 
   if (resposta.status === 204) {
@@ -145,13 +156,15 @@ async function entregarDownload(resposta: Response, nomePadrao: string): Promise
 
   if (!resposta.ok) {
     let detalhe = `Erro ${resposta.status}`;
+    let detalheCru: unknown;
     try {
       const erro = await resposta.json();
-      detalhe = formatarDetalheErro(erro.detail ?? erro);
+      detalheCru = erro.detail ?? erro;
+      detalhe = formatarDetalheErro(detalheCru);
     } catch {
       /* corpo de erro não é JSON -- mantém a mensagem genérica acima */
     }
-    throw new ErroApi(resposta.status, detalhe);
+    throw new ErroApi(resposta.status, detalhe, detalheCru);
   }
 
   const nome = /filename="([^"]+)"/.exec(resposta.headers.get("Content-Disposition") ?? "")?.[1] ?? nomePadrao;
