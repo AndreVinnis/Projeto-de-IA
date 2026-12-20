@@ -1,0 +1,135 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  flex-wrap: wrap;
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--tamanho-texto-subtitulo);
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.selos {
+  display: flex;
+  gap: var(--espaco-2);
+  flex-wrap: wrap;
+}
+
+.metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--espaco-3);
+}
+
+.metrica {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+}
+
+.rotulo {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cor-texto-secundario);
+}
+
+.valor {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--cor-link);
+}
+
+.valorMedio {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.detalhe {
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.linhaAcerto {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  font-size: 13px;
+  color: var(--cor-texto);
+}
+
+.aviso {
+  margin: 0;
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio-borda);
+  background: var(--cor-accent-fundo);
+  color: var(--cor-texto);
+  font-size: 13px;
+}
+
+.graficos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--espaco-3);
+}
+
+.grafico {
+  margin: 0;
+}
+
+.tituloGrafico {
+  margin-bottom: var(--espaco-1);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+}
+
+.grafico svg {
+  width: 100%;
+  height: auto;
+  max-height: 150px;
+}
+
+.eixo {
+  stroke: var(--cor-borda);
+  stroke-width: 1;
+}
+
+.textoEixo {
+  fill: var(--cor-texto-secundario);
+  font-size: 9px;
+}
+
+.barra {
+  fill: var(--cor-primaria);
+}
+
+.barraSombra {
+  fill: var(--cor-superficie);
+  stroke: var(--cor-primaria);
+  stroke-width: 1.5;
+}
+
+:global(:root[data-tema="escuro"]) .barra {
+  fill: #c06c84;
+}
+
+:global(:root[data-tema="escuro"]) .barraSombra {
+  stroke: #c06c84;
+}
+
+.legenda {
+  margin: 0;
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}

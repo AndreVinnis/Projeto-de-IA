@@ -33,6 +33,7 @@ import { SeletorCategoria } from "../../componentes/SeletorCategoria";
 import { Tabela, type ColunaTabela } from "../../componentes/Tabela";
 import { useToast } from "../../componentes/Toast";
 import { AbaVocabulario } from "./AbaVocabulario";
+import { CardAgente } from "./CardAgente";
 import { ModalNormalizar } from "./ModalNormalizar";
 import estilos from "./Produtos.module.css";
 
@@ -219,6 +220,8 @@ export function Produtos() {
     // Invalida também nas falhas: os lotes anteriores já foram salvos.
     queryClient.invalidateQueries({ queryKey: ["sugestoes", casoIdNumero] });
     queryClient.invalidateQueries({ queryKey: ["itens-sem-sugestao", casoIdNumero] });
+    queryClient.invalidateQueries({ queryKey: ["agente-metricas", casoIdNumero] });
+    queryClient.invalidateQueries({ queryKey: ["vocabulario", casoIdNumero] });
     queryClient.invalidateQueries({ queryKey: ["canonicos-categorias", casoIdNumero] });
     queryClient.invalidateQueries({ queryKey: ["canonicos-busca", casoIdNumero] });
     queryClient.invalidateQueries({ queryKey: ["canonicos-tabela", casoIdNumero] });
@@ -273,6 +276,8 @@ export function Produtos() {
           onNormalizar={(nomes) => normalizar.mutate({ repetirSemSugestao: false, nomes: nomes ?? undefined })}
         />
       )}
+
+      <CardAgente />
 
       <div className={estilos.tabs}>
         <button
@@ -405,6 +410,9 @@ function AbaSugestoes() {
   async function invalidarSugestoes() {
     await queryClient.invalidateQueries({ queryKey: ["sugestoes", casoIdNumero] });
     await queryClient.invalidateQueries({ queryKey: ["itens-sem-sugestao", casoIdNumero] });
+    // Revisar muda o acerto do card e pode gerar regras propostas (gancho do agente, depois do commit).
+    await queryClient.invalidateQueries({ queryKey: ["agente-metricas", casoIdNumero] });
+    await queryClient.invalidateQueries({ queryKey: ["vocabulario", casoIdNumero] });
     await queryClient.invalidateQueries({ queryKey: ["canonicos-categorias", casoIdNumero] });
     await queryClient.invalidateQueries({ queryKey: ["canonicos-busca", casoIdNumero] });
     await queryClient.invalidateQueries({ queryKey: ["canonicos-tabela", casoIdNumero] });
