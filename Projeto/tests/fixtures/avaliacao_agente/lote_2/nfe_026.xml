@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260933444555000143550010000000651000000650" versao="4.00">
+      <ide>
+        <nNF>65</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-14T13:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>33444555000143</CNPJ>
+        <xNome>FRIGORIFICO GAMA COMERCIAL LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P03A</cProd>
+          <xProd>LING TOSC AURORA 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>17.0000</qCom>
+          <vUnCom>22.1789</vUnCom>
+          <vProd>377.04</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P04A</cProd>
+          <xProd>LING CALAB DEFUM SEARA 2KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>6.0000</qCom>
+          <vUnCom>25.8945</vUnCom>
+          <vProd>155.37</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P12A</cProd>
+          <xProd>REQ CREM BATAVO 1KG</xProd>
+          <NCM>04061010</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>25.0000</qCom>
+          <vUnCom>18.2489</vUnCom>
+          <vProd>456.22</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P13A</cProd>
+          <xProd>MANT COM SAL BATAVO 500G</xProd>
+          <NCM>04051000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>17.0000</qCom>
+          <vUnCom>29.7574</vUnCom>
+          <vProd>505.88</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1494.51</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

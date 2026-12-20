@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261044555666000124550010000001271000001270" versao="4.00">
+      <ide>
+        <nNF>127</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-27T11:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>44555666000124</CNPJ>
+        <xNome>COMERCIAL DELTA EIRELI</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P07I</cProd>
+          <xProd>QUEIJO MUSS FRIMESA 4KG</xProd>
+          <NCM>04061010</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>36.0000</qCom>
+          <vUnCom>36.9465</vUnCom>
+          <vProd>1330.07</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P25P</cProd>
+          <xProd>CARNE MOIDA BOV FRIBOI 1KG</xProd>
+          <NCM>02023000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>32.0000</qCom>
+          <vUnCom>29.9155</vUnCom>
+          <vProd>957.30</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P31P</cProd>
+          <xProd>LING TOSCANA SEARA 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>31.0000</qCom>
+          <vUnCom>20.2832</vUnCom>
+          <vProd>628.78</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>2916.15</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

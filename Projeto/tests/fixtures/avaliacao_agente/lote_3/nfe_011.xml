@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261022333444000162550010000000931000000930" versao="4.00">
+      <ide>
+        <nNF>93</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-20T09:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>22333444000162</CNPJ>
+        <xNome>ATACADO BETA COMERCIO LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P33A</cProd>
+          <xProd>REQ CREM FRIMESA 1KG</xProd>
+          <NCM>04061010</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>30.0000</qCom>
+          <vUnCom>17.0683</vUnCom>
+          <vProd>512.05</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P34A</cProd>
+          <xProd>HAMB BOV AURORA 672G</xProd>
+          <NCM>16025000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>38.0000</qCom>
+          <vUnCom>24.8769</vUnCom>
+          <vProd>945.32</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1457.37</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

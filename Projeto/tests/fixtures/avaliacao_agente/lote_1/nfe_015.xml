@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260811222333000181550010000000151000000150" versao="4.00">
+      <ide>
+        <nNF>15</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-08-04T03:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P20C</cProd>
+          <xProd>COXINHA DA ASA DE FRANGO AURORA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>18.0000</qCom>
+          <vUnCom>13.5631</vUnCom>
+          <vProd>244.14</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P03C</cProd>
+          <xProd>LINGUICA TOSCANA AURORA 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>21.0000</qCom>
+          <vUnCom>20.7652</vUnCom>
+          <vProd>436.07</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>680.21</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

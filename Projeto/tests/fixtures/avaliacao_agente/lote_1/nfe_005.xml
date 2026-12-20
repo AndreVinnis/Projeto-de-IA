@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260811222333000181550010000000051000000050" versao="4.00">
+      <ide>
+        <nNF>5</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-08-02T01:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P05C</cProd>
+          <xProd>PRESUNTO COZIDO PERDIGAO 3KG</xProd>
+          <NCM>16024900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>24.0000</qCom>
+          <vUnCom>28.8392</vUnCom>
+          <vProd>692.14</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P20C</cProd>
+          <xProd>COXINHA DA ASA DE FRANGO AURORA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>24.0000</qCom>
+          <vUnCom>14.2032</vUnCom>
+          <vProd>340.88</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P21C</cProd>
+          <xProd>PERNIL SUINO AURORA 1KG</xProd>
+          <NCM>02032200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>20.0000</qCom>
+          <vUnCom>20.6287</vUnCom>
+          <vProd>412.57</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P13C</cProd>
+          <xProd>MANTEIGA COM SAL BATAVO 500G</xProd>
+          <NCM>04051000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>23.0000</qCom>
+          <vUnCom>32.2688</vUnCom>
+          <vProd>742.18</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>2187.77</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

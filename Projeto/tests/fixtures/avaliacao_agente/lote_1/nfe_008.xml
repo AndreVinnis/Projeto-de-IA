@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260811222333000181550010000000081000000080" versao="4.00">
+      <ide>
+        <nNF>8</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-08-02T16:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P07C</cProd>
+          <xProd>QUEIJO MUSSARELA FRIMESA 4KG</xProd>
+          <NCM>04061010</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>12.0000</qCom>
+          <vUnCom>39.5234</vUnCom>
+          <vProd>474.28</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P06C</cProd>
+          <xProd>MORTADELA DEFUMADO FRIMESA 1KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>34.0000</qCom>
+          <vUnCom>16.0985</vUnCom>
+          <vProd>547.35</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1021.63</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

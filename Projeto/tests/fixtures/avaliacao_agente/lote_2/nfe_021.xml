@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260933444555000143550010000000601000000600" versao="4.00">
+      <ide>
+        <nNF>60</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-13T12:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>33444555000143</CNPJ>
+        <xNome>FRIGORIFICO GAMA COMERCIAL LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P10A</cProd>
+          <xProd>BACON DEFUM SADIA 1KG</xProd>
+          <NCM>02101900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>27.0000</qCom>
+          <vUnCom>37.9594</vUnCom>
+          <vProd>1024.90</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P14A</cProd>
+          <xProd>PATINHO BOV FRIBOI 1KG</xProd>
+          <NCM>02023000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>40.0000</qCom>
+          <vUnCom>41.8995</vUnCom>
+          <vProd>1675.98</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P23A</cProd>
+          <xProd>LING FRESCAL REZENDE 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>38.0000</qCom>
+          <vUnCom>21.0577</vUnCom>
+          <vProd>800.19</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P16A</cProd>
+          <xProd>LOMBO SUIN SEARA 1KG</xProd>
+          <NCM>02031200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>32.0000</qCom>
+          <vUnCom>21.7975</vUnCom>
+          <vProd>697.52</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>4198.59</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

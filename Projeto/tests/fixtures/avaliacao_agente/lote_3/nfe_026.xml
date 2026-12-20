@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261044555666000124550010000001081000001080" versao="4.00">
+      <ide>
+        <nNF>108</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-23T12:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>44555666000124</CNPJ>
+        <xNome>COMERCIAL DELTA EIRELI</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P01P</cProd>
+          <xProd>PEIT DE FRGO SADIA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>11.0000</qCom>
+          <vUnCom>18.9629</vUnCom>
+          <vProd>208.59</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P11P</cProd>
+          <xProd>SALS HOT DOG PERDIGAO 3KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>6.0000</qCom>
+          <vUnCom>14.4989</vUnCom>
+          <vProd>86.99</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>295.58</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

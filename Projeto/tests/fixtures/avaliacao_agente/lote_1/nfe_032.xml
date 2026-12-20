@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260822333444000162550010000000321000000320" versao="4.00">
+      <ide>
+        <nNF>32</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-08-07T16:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>22333444000162</CNPJ>
+        <xNome>ATACADO BETA COMERCIO LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P07A</cProd>
+          <xProd>QUEIJO MUSS FRIMESA 4KG</xProd>
+          <NCM>04061010</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>6.0000</qCom>
+          <vUnCom>36.4386</vUnCom>
+          <vProd>218.63</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P01A</cProd>
+          <xProd>PEIT DE FRGO SADIA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>36.0000</qCom>
+          <vUnCom>19.7775</vUnCom>
+          <vProd>711.99</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>930.62</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

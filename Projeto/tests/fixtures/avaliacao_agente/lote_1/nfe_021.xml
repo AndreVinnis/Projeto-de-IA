@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260811222333000181550010000000211000000210" versao="4.00">
+      <ide>
+        <nNF>21</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-08-05T09:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P16C</cProd>
+          <xProd>LOMBO SUINO SEARA 1KG</xProd>
+          <NCM>02031200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>36.0000</qCom>
+          <vUnCom>22.9457</vUnCom>
+          <vProd>826.05</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P22C</cProd>
+          <xProd>FILE DE PEITO DE FRANGO SADIA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>25.0000</qCom>
+          <vUnCom>23.3231</vUnCom>
+          <vProd>583.08</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P12C</cProd>
+          <xProd>REQUEIJAO CREMOSO BATAVO 1KG</xProd>
+          <NCM>04061010</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>23.0000</qCom>
+          <vUnCom>17.4883</vUnCom>
+          <vProd>402.23</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P04C</cProd>
+          <xProd>LINGUICA CALABRESA DEFUMADO SEARA 2KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>10.0000</qCom>
+          <vUnCom>25.2373</vUnCom>
+          <vProd>252.37</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>2063.73</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

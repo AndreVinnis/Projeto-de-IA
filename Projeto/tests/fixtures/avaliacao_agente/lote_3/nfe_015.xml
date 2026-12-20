@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261033444555000143550010000000971000000970" versao="4.00">
+      <ide>
+        <nNF>97</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-21T05:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>33444555000143</CNPJ>
+        <xNome>FRIGORIFICO GAMA COMERCIAL LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P03A</cProd>
+          <xProd>LING TOSC AURORA 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>8.0000</qCom>
+          <vUnCom>21.9152</vUnCom>
+          <vProd>175.32</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P05A</cProd>
+          <xProd>PRES COZ PERDIGAO 3KG</xProd>
+          <NCM>16024900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>6.0000</qCom>
+          <vUnCom>30.6152</vUnCom>
+          <vProd>183.69</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P06A</cProd>
+          <xProd>MORT DEFUM FRIMESA 1KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>14.0000</qCom>
+          <vUnCom>14.7829</vUnCom>
+          <vProd>206.96</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>565.97</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261011222333000181550010000000891000000890" versao="4.00">
+      <ide>
+        <nNF>89</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-19T13:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P37C</cProd>
+          <xProd>MORTADELA COZIDO NOBRE 1KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>12.0000</qCom>
+          <vUnCom>14.2940</vUnCom>
+          <vProd>171.53</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P36C</cProd>
+          <xProd>SOBRECOXA DE FRANGO SADIA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>24.0000</qCom>
+          <vUnCom>11.9937</vUnCom>
+          <vProd>287.85</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P39C</cProd>
+          <xProd>PEITO DE PERU COZIDO PERDIGAO 2KG</xProd>
+          <NCM>16022000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>37.0000</qCom>
+          <vUnCom>41.9550</vUnCom>
+          <vProd>1552.34</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P35C</cProd>
+          <xProd>LOMBO SUINO DEFUMADO REZENDE 1KG</xProd>
+          <NCM>02101900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>5.0000</qCom>
+          <vUnCom>25.2473</vUnCom>
+          <vProd>126.24</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>2137.96</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

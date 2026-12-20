@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261044555666000124550010000001411000001410" versao="4.00">
+      <ide>
+        <nNF>141</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-01T05:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>44555666000124</CNPJ>
+        <xNome>COMERCIAL DELTA EIRELI</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P23P</cProd>
+          <xProd>LING FRESCAL REZENDE 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>22.0000</qCom>
+          <vUnCom>19.9998</vUnCom>
+          <vProd>440.00</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P31I</cProd>
+          <xProd>LINGUICA TOSC SEARA 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>38.0000</qCom>
+          <vUnCom>21.2388</vUnCom>
+          <vProd>807.07</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1247.07</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

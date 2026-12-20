@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261044555666000124550010000001291000001290" versao="4.00">
+      <ide>
+        <nNF>129</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-27T21:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>44555666000124</CNPJ>
+        <xNome>COMERCIAL DELTA EIRELI</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P15P</cProd>
+          <xProd>ACEM BOVINO FRIBOI 1KG</xProd>
+          <NCM>02023000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>35.0000</qCom>
+          <vUnCom>35.3821</vUnCom>
+          <vProd>1238.37</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P17I</cProd>
+          <xProd>PEITO DE PERU DEFUM SADIA 2KG</xProd>
+          <NCM>16022000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>36.0000</qCom>
+          <vUnCom>44.8244</vUnCom>
+          <vProd>1613.68</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P14P</cProd>
+          <xProd>PATINHO BOVINO FRIBOI 1KG</xProd>
+          <NCM>02023000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>18.0000</qCom>
+          <vUnCom>42.3970</vUnCom>
+          <vProd>763.15</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P03P</cProd>
+          <xProd>LING TOSCANA AURORA 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>22.0000</qCom>
+          <vUnCom>22.5029</vUnCom>
+          <vProd>495.06</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>4110.26</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261044555666000124550010000001381000001380" versao="4.00">
+      <ide>
+        <nNF>138</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-29T18:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>44555666000124</CNPJ>
+        <xNome>COMERCIAL DELTA EIRELI</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P30P</cProd>
+          <xProd>PRES COZIDO FATIADO FRIMESA 1KG</xProd>
+          <NCM>16024900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>23.0000</qCom>
+          <vUnCom>26.9465</vUnCom>
+          <vProd>619.77</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P10P</cProd>
+          <xProd>BACON DEFUMADO SADIA 1KG</xProd>
+          <NCM>02101900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>28.0000</qCom>
+          <vUnCom>35.9714</vUnCom>
+          <vProd>1007.20</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P29I</cProd>
+          <xProd>MANTEIGA SEM SAL BATAVO 500G</xProd>
+          <NCM>04051000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>21.0000</qCom>
+          <vUnCom>30.9384</vUnCom>
+          <vProd>649.71</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P31P</cProd>
+          <xProd>LING TOSCANA SEARA 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>34.0000</qCom>
+          <vUnCom>20.2957</vUnCom>
+          <vProd>690.05</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>2966.73</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

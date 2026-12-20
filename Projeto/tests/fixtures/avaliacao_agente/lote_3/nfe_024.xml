@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261044555666000124550010000001061000001060" versao="4.00">
+      <ide>
+        <nNF>106</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-23T02:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>44555666000124</CNPJ>
+        <xNome>COMERCIAL DELTA EIRELI</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P14P</cProd>
+          <xProd>PATINHO BOVINO FRIBOI 1KG</xProd>
+          <NCM>02023000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>37.0000</qCom>
+          <vUnCom>40.1043</vUnCom>
+          <vProd>1483.86</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P21I</cProd>
+          <xProd>PERNIL SUIN AURORA 1KG</xProd>
+          <NCM>02032200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>33.0000</qCom>
+          <vUnCom>22.1204</vUnCom>
+          <vProd>729.97</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P08P</cProd>
+          <xProd>HAMB BOVINO SEARA 672G</xProd>
+          <NCM>16025000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>6.0000</qCom>
+          <vUnCom>27.5666</vUnCom>
+          <vProd>165.40</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P32P</cProd>
+          <xProd>COSTL BOVINO FRIBOI 1KG</xProd>
+          <NCM>02012020</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>9.0000</qCom>
+          <vUnCom>25.6408</vUnCom>
+          <vProd>230.77</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>2610.00</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

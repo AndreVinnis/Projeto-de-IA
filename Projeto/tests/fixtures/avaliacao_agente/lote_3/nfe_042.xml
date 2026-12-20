@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261044555666000124550010000001241000001240" versao="4.00">
+      <ide>
+        <nNF>124</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-26T20:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>44555666000124</CNPJ>
+        <xNome>COMERCIAL DELTA EIRELI</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P04P</cProd>
+          <xProd>LING CALABRESA DEFUM SEARA 2KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>18.0000</qCom>
+          <vUnCom>26.1357</vUnCom>
+          <vProd>470.44</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P08P</cProd>
+          <xProd>HAMB BOVINO SEARA 672G</xProd>
+          <NCM>16025000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>6.0000</qCom>
+          <vUnCom>29.3010</vUnCom>
+          <vProd>175.81</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P32P</cProd>
+          <xProd>COSTL BOVINO FRIBOI 1KG</xProd>
+          <NCM>02012020</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>30.0000</qCom>
+          <vUnCom>27.2716</vUnCom>
+          <vProd>818.15</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P27P</cProd>
+          <xProd>SALS VIENA SEARA 3KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>21.0000</qCom>
+          <vUnCom>15.0107</vUnCom>
+          <vProd>315.22</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1779.62</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260911222333000181550010000000421000000420" versao="4.00">
+      <ide>
+        <nNF>42</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-09T18:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P01C</cProd>
+          <xProd>PEITO DE FRANGO SADIA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>8.0000</qCom>
+          <vUnCom>19.3063</vUnCom>
+          <vProd>154.45</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P02C</cProd>
+          <xProd>COXA E SOBRECOXA DE FRANGO SEARA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>12.0000</qCom>
+          <vUnCom>13.1330</vUnCom>
+          <vProd>157.60</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P03C</cProd>
+          <xProd>LINGUICA TOSCANA AURORA 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>22.0000</qCom>
+          <vUnCom>20.8172</vUnCom>
+          <vProd>457.98</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>770.03</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

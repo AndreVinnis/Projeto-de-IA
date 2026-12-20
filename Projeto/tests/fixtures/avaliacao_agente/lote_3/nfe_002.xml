@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261011222333000181550010000000841000000840" versao="4.00">
+      <ide>
+        <nNF>84</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-18T12:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P34C</cProd>
+          <xProd>HAMBURGUER BOVINO AURORA 672G</xProd>
+          <NCM>16025000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>6.0000</qCom>
+          <vUnCom>27.1339</vUnCom>
+          <vProd>162.80</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P39C</cProd>
+          <xProd>PEITO DE PERU COZIDO PERDIGAO 2KG</xProd>
+          <NCM>16022000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>8.0000</qCom>
+          <vUnCom>45.6774</vUnCom>
+          <vProd>365.42</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>528.22</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261044555666000124550010000001211000001210" versao="4.00">
+      <ide>
+        <nNF>121</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-26T05:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>44555666000124</CNPJ>
+        <xNome>COMERCIAL DELTA EIRELI</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P27P</cProd>
+          <xProd>SALS VIENA SEARA 3KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>12.0000</qCom>
+          <vUnCom>14.2265</vUnCom>
+          <vProd>170.72</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P02P</cProd>
+          <xProd>COXA E SOBRECX DE FRGO SEARA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>24.0000</qCom>
+          <vUnCom>12.5098</vUnCom>
+          <vProd>300.24</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P29I</cProd>
+          <xProd>MANTEIGA SEM SAL BATAVO 500G</xProd>
+          <NCM>04051000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>31.0000</qCom>
+          <vUnCom>32.5774</vUnCom>
+          <vProd>1009.90</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P21P</cProd>
+          <xProd>PERNIL SUINO AURORA 1KG</xProd>
+          <NCM>02032200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>31.0000</qCom>
+          <vUnCom>20.1157</vUnCom>
+          <vProd>623.59</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>2104.45</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

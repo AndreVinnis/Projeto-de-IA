@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260911222333000181550010000000511000000510" versao="4.00">
+      <ide>
+        <nNF>51</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-11T15:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P29C</cProd>
+          <xProd>MANTEIGA SEM SAL BATAVO 500G</xProd>
+          <NCM>04051000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>36.0000</qCom>
+          <vUnCom>33.0647</vUnCom>
+          <vProd>1190.33</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P26C</cProd>
+          <xProd>BISTECA SUINO AURORA 1KG</xProd>
+          <NCM>02032900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>40.0000</qCom>
+          <vUnCom>21.3487</vUnCom>
+          <vProd>853.95</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P30C</cProd>
+          <xProd>PRESUNTO COZIDO FATIADO FRIMESA 1KG</xProd>
+          <NCM>16024900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>5.0000</qCom>
+          <vUnCom>25.9756</vUnCom>
+          <vProd>129.88</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>2174.16</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

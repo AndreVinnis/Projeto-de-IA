@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261044555666000124550010000001451000001450" versao="4.00">
+      <ide>
+        <nNF>145</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-02T01:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>44555666000124</CNPJ>
+        <xNome>COMERCIAL DELTA EIRELI</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P06P</cProd>
+          <xProd>MORT DEFUMADO FRIMESA 1KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>17.0000</qCom>
+          <vUnCom>15.5980</vUnCom>
+          <vProd>265.17</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P20P</cProd>
+          <xProd>COXINHA DA ASA DE FRGO AURORA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>13.0000</qCom>
+          <vUnCom>14.4219</vUnCom>
+          <vProd>187.48</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>452.65</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

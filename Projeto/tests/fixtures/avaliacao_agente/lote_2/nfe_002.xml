@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260911222333000181550010000000411000000410" versao="4.00">
+      <ide>
+        <nNF>41</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-09T13:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P04C</cProd>
+          <xProd>LINGUICA CALABRESA DEFUMADO SEARA 2KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>37.0000</qCom>
+          <vUnCom>25.3791</vUnCom>
+          <vProd>939.03</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P25C</cProd>
+          <xProd>CARNE MOIDA BOVINO FRIBOI 1KG</xProd>
+          <NCM>02023000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>10.0000</qCom>
+          <vUnCom>29.0195</vUnCom>
+          <vProd>290.19</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P01C</cProd>
+          <xProd>PEITO DE FRANGO SADIA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>30.0000</qCom>
+          <vUnCom>20.2305</vUnCom>
+          <vProd>606.91</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P28C</cProd>
+          <xProd>PEITO DE FRANGO DEFUMADO NOBRE 1KG</xProd>
+          <NCM>16023200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>11.0000</qCom>
+          <vUnCom>28.1572</vUnCom>
+          <vProd>309.73</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>2145.86</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

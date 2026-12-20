@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261011222333000181550010000000871000000870" versao="4.00">
+      <ide>
+        <nNF>87</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-19T03:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P39C</cProd>
+          <xProd>PEITO DE PERU COZIDO PERDIGAO 2KG</xProd>
+          <NCM>16022000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>23.0000</qCom>
+          <vUnCom>42.0195</vUnCom>
+          <vProd>966.45</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P34C</cProd>
+          <xProd>HAMBURGUER BOVINO AURORA 672G</xProd>
+          <NCM>16025000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>20.0000</qCom>
+          <vUnCom>27.2094</vUnCom>
+          <vProd>544.19</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P38C</cProd>
+          <xProd>BACON COZIDO SEARA 1KG</xProd>
+          <NCM>02101900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>19.0000</qCom>
+          <vUnCom>37.5544</vUnCom>
+          <vProd>713.53</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P33C</cProd>
+          <xProd>REQUEIJAO CREMOSO FRIMESA 1KG</xProd>
+          <NCM>04061010</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>29.0000</qCom>
+          <vUnCom>17.9792</vUnCom>
+          <vProd>521.40</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>2745.57</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>
