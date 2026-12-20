@@ -207,6 +207,28 @@
   font-weight: 500;
 }
 
+.seloOrigem {
+  display: inline-flex;
+  margin-left: var(--espaco-2);
+  padding: 3px 8px;
+  border-radius: var(--raio-pill);
+  border: 1px solid var(--cor-borda);
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.seloRegra {
+  background: var(--cor-sucesso-fundo);
+  border-color: var(--cor-sucesso);
+  color: var(--cor-sucesso);
+}
+
+.seloIa {
+  background: var(--cor-superficie-alt);
+  color: var(--cor-texto-secundario);
+}
+
 .pilulaCategoria {
   display: inline-flex;
   padding: 5px 10px;
