@@ -32,10 +32,11 @@ import { SeletorProdutoCanonico } from "../../componentes/SeletorProdutoCanonico
 import { SeletorCategoria } from "../../componentes/SeletorCategoria";
 import { Tabela, type ColunaTabela } from "../../componentes/Tabela";
 import { useToast } from "../../componentes/Toast";
+import { AbaVocabulario } from "./AbaVocabulario";
 import { ModalNormalizar } from "./ModalNormalizar";
 import estilos from "./Produtos.module.css";
 
-type Aba = "sugestoes" | "canonicos" | "descricoes";
+type Aba = "sugestoes" | "canonicos" | "descricoes" | "vocabulario";
 
 const ABAS_STATUS: { valor: StatusRevisao | "todos"; rotulo: string }[] = [
   { valor: "todos", rotulo: "Todos" },
@@ -295,9 +296,24 @@ export function Produtos() {
         >
           Itens por descrição
         </button>
+        <button
+          type="button"
+          className={`${estilos.tab} ${aba === "vocabulario" ? estilos.tabAtiva : ""}`}
+          onClick={() => setAba("vocabulario")}
+        >
+          Vocabulário
+        </button>
       </div>
 
-      {aba === "sugestoes" ? <AbaSugestoes /> : aba === "canonicos" ? <AbaCanonicos /> : <AbaDescricoes />}
+      {aba === "sugestoes" ? (
+        <AbaSugestoes />
+      ) : aba === "canonicos" ? (
+        <AbaCanonicos />
+      ) : aba === "vocabulario" ? (
+        <AbaVocabulario />
+      ) : (
+        <AbaDescricoes />
+      )}
 
       {normalizando && (
         <div className={estilos.avisoNormalizando} role="status">
