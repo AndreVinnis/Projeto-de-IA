@@ -275,7 +275,7 @@ export function AbaVocabulario() {
             {item.rotulo}
           </button>
         ))}
-        <span className={estilos.quantidadeFiltro} role="status">
+        <span className={estilosVocabulario.quantidadeRegras} role="status">
           {regras.data ? `${regras.data.total} ${regras.data.total === 1 ? "regra" : "regras"}` : "-"}
         </span>
         {ehAdmin && <Botao onClick={() => setAcao({ tipo: "criar" })}>Nova regra</Botao>}
