@@ -41,3 +41,24 @@
   font: inherit;
   resize: vertical;
 }
+
+/* Contagem de regras do filtro: fica na linha dos filtros (a .quantidadeFiltro
+   de Produtos.module.css é absoluta e só serve onde há um pai relativo). */
+.quantidadeRegras {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid var(--cor-primaria);
+  border-radius: var(--raio-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-primaria);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+:global(:root[data-tema="escuro"]) .quantidadeRegras {
+  border-color: var(--cor-accent);
+  color: var(--cor-accent);
+}
