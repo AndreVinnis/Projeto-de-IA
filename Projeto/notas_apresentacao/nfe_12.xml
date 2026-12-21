@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261211222333000181550010009100121009100120" versao="4.00">
+      <ide>
+        <nNF>9112</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-12-07T12:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P141</cProd>
+          <xProd>PATINHO BOVINO FRIBOI 1KG</xProd>
+          <NCM>02023000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>19.0000</qCom>
+          <vUnCom>41.1865</vUnCom>
+          <vProd>782.54</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P032</cProd>
+          <xProd>LINGUICA TOSCANA AURORA 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>17.0000</qCom>
+          <vUnCom>22.5393</vUnCom>
+          <vProd>383.17</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1165.71</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

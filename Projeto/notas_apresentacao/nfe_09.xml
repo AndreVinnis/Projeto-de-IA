@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261211222333000181550010009100091009100090" versao="4.00">
+      <ide>
+        <nNF>9109</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-12-05T21:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P021</cProd>
+          <xProd>COXA E SOBRECOXA DE FRANGO SEARA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>6.0000</qCom>
+          <vUnCom>12.7944</vUnCom>
+          <vProd>76.77</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P072</cProd>
+          <xProd>QUEIJO MUSSARELA FRIMESA 4KG</xProd>
+          <NCM>04061010</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>5.0000</qCom>
+          <vUnCom>36.2758</vUnCom>
+          <vProd>181.38</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>258.15</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

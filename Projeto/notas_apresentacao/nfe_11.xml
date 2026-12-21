@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261211222333000181550010009100111009100110" versao="4.00">
+      <ide>
+        <nNF>9111</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-12-06T23:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P101</cProd>
+          <xProd>BACON DEFUMADO SADIA 1KG</xProd>
+          <NCM>02101900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>40.0000</qCom>
+          <vUnCom>39.6577</vUnCom>
+          <vProd>1586.31</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P152</cProd>
+          <xProd>ACEM BOVINO FRIBOI 1KG</xProd>
+          <NCM>02023000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>35.0000</qCom>
+          <vUnCom>33.6771</vUnCom>
+          <vProd>1178.70</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>2765.01</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

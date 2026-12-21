@@ -38,3 +38,19 @@ dois ambientes. Depois de cada rodada, `medir_normalizacao agente --cliente-caso
 - [x] Gerador determinístico, 146 notas lidas sem erro pelo parser, chaves únicas, marcas reconhecidas.
 - [ ] Execução real nos dois ambientes (R6-F4 e R7-F4). Depende do Docker, das chaves de API e de um administrador.
 - [ ] Um commit: `Tooling: gerador e lotes sintéticos para a avaliação do agente (R5-F4)` e outro para o roteiro.
+
+## Dados da apresentação (20/12/2026)
+
+Além do conjunto da avaliação, a demonstração nasce com histórico pronto, para a apresentação abrir com o
+agente "já treinado":
+
+- A migration `c8a3e5f1d7b4` e o `garantir_demonstracao` (a cada início da `api`) chamam
+  `app/scripts/semear_demonstracao.py`: 16 canônicos, 100 notas com itens já vinculados (dados de
+  `app/scripts/dados_demonstracao.py`, chaves `352611...`) e as regras de vocabulário ativas (todas as abreviações
+  do histórico, menos `ITAL`). Idempotente; usa SQL direto para não depender do modelo de amanhã.
+- `Projeto/notas_apresentacao/` traz 20 XMLs para enviar ao vivo (`tests/gerar_notas_apresentacao.py`): 24 itens
+  resolvidos por regra (8 por SIM exato, 16 pelo vocabulário) e 16 que vão à IA. `esperado.json` e `LEIAME.md` na pasta.
+  `python tests/gerar_notas_apresentacao.py --verificar` confere o desfecho de cada item contra o elemento de desempenho.
+- Quem já aplicou a revisão `c8a3e5f1d7b4` antes desta mudança não a reexecuta, mas o `garantir_demonstracao`
+  completa o histórico no próximo início da `api`.
+- O histórico muda a linha de base da avaliação do agente (mesmo caso): rodar a avaliação formal em banco limpo.

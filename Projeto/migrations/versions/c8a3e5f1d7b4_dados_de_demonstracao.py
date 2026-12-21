@@ -7,14 +7,18 @@ Create Date: 2026-12-20 00:00:00.000000
 Só para a apresentação do clone universitário: cria um administrador
 (usuarioadmin@email.com / 12345678) e o caso "CLIENTE EXEMPLO LTDA" com o
 CNPJ destinatário das notas sintéticas de tests/fixtures/avaliacao_agente.
-Não altera esquema e é idempotente: se o e-mail ou o caso já existirem, não
-mexe neles. NÃO deve ser levada a um ambiente com dados reais (senha pública).
+Também semeia o histórico da apresentação: 16 canônicos, 100 notas com itens já
+vinculados e as regras de vocabulário ativas (app/scripts/semear_demonstracao.py).
+Não altera esquema e é idempotente: se o e-mail, o caso, o canônico, a nota ou a
+regra já existirem, não mexe neles. NÃO deve ser levada a um ambiente com dados reais (senha pública).
 """
 from typing import Sequence, Union
 
 from alembic import op
 import sqlalchemy as sa
 from fastapi_users.password import PasswordHelper
+
+from app.scripts.semear_demonstracao import remover_historico, semear_historico
 
 
 # revision identifiers, used by Alembic.
@@ -61,9 +65,12 @@ def upgrade() -> None:
             {"nome": NOME_CASO, "ident": IDENTIFICACAO_CASO, "cnpj": CNPJ_CASO},
         )
 
+    semear_historico(conexao)
+
 
 def downgrade() -> None:
     conexao = op.get_bind()
+    remover_historico(conexao)
     # O caso só sai se ninguém importou nota nele; o usuário sai por e-mail (falha alto se outra linha o referenciar).
     conexao.execute(
         sa.text(

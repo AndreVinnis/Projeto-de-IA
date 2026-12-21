@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261211222333000181550010009100201009100200" versao="4.00">
+      <ide>
+        <nNF>9120</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-12-11T20:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P231</cProd>
+          <xProd>LINGUICA FRESCAL REZENDE 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>32.0000</qCom>
+          <vUnCom>19.0415</vUnCom>
+          <vProd>609.33</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P242</cProd>
+          <xProd>PRESUNTO DEFUMADO NOBRE 3KG</xProd>
+          <NCM>16024900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>16.0000</qCom>
+          <vUnCom>32.3733</vUnCom>
+          <vProd>517.97</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1127.30</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

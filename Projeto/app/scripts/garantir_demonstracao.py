@@ -1,7 +1,8 @@
 """
-Garante os dados de demonstração do clone universitário (administrador e caso
-das notas sintéticas). Idempotente: roda a cada início do container `api` e só
-cria o que não existir. Mesmos dados da migration `c8a3e5f1d7b4`.
+Garante os dados de demonstração do clone universitário (administrador, caso das
+notas sintéticas, e o histórico de 100 notas com canônicos e vocabulário ativo,
+ver `semear_demonstracao.py`). Idempotente: roda a cada início do container `api`
+e só cria o que não existir. Mesmos dados da migration `c8a3e5f1d7b4`.
 
     docker compose exec api python -m app.scripts.garantir_demonstracao
 """
@@ -10,6 +11,7 @@ from fastapi_users.password import PasswordHelper
 
 from app.core.database import SessionLocal
 from app.models.models import ClienteCaso, RoleUsuario, StatusCadastro, Usuario
+from app.scripts.semear_demonstracao import semear_historico
 
 EMAIL_ADMIN = "usuarioadmin@email.com"
 SENHA_ADMIN = "12345678"
@@ -39,6 +41,14 @@ def garantir() -> list[str]:
                 nome_cliente=NOME_CASO, identificacao_caso=IDENTIFICACAO_CASO, cnpj_cliente=CNPJ_CASO,
             ))
             criados.append(f"caso {NOME_CASO}")
+        db.flush()
+        semeado = semear_historico(db.connection())
+        if semeado["notas"]:
+            criados.append(f"{semeado['notas']} notas de histórico")
+        if semeado["canonicos"]:
+            criados.append(f"{semeado['canonicos']} canônicos")
+        if semeado["regras"]:
+            criados.append(f"{semeado['regras']} regras de vocabulário")
         db.commit()
     finally:
         db.close()
