@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260822333444000162550010000000351000000350" versao="4.00">
+      <ide>
+        <nNF>35</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-08-08T07:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>22333444000162</CNPJ>
+        <xNome>ATACADO BETA COMERCIO LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P19A</cProd>
+          <xProd>SALAME ITAL PERDIGAO 500G</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>22.0000</qCom>
+          <vUnCom>26.5630</vUnCom>
+          <vProd>584.39</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P16A</cProd>
+          <xProd>LOMBO SUIN SEARA 1KG</xProd>
+          <NCM>02031200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>21.0000</qCom>
+          <vUnCom>23.5181</vUnCom>
+          <vProd>493.88</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P09A</cProd>
+          <xProd>COSTL SUIN AURORA 1KG</xProd>
+          <NCM>02032900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>28.0000</qCom>
+          <vUnCom>20.5884</vUnCom>
+          <vProd>576.48</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P05A</cProd>
+          <xProd>PRES COZ PERDIGAO 3KG</xProd>
+          <NCM>16024900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>36.0000</qCom>
+          <vUnCom>28.5116</vUnCom>
+          <vProd>1026.42</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>2681.17</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

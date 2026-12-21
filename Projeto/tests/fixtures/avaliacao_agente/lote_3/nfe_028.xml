@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261044555666000124550010000001101000001100" versao="4.00">
+      <ide>
+        <nNF>110</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-23T22:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>44555666000124</CNPJ>
+        <xNome>COMERCIAL DELTA EIRELI</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P25I</cProd>
+          <xProd>CARNE MOIDA BOVINO FRIBOI 1KG</xProd>
+          <NCM>02023000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>36.0000</qCom>
+          <vUnCom>29.5136</vUnCom>
+          <vProd>1062.49</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P16P</cProd>
+          <xProd>LOMBO SUINO SEARA 1KG</xProd>
+          <NCM>02031200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>25.0000</qCom>
+          <vUnCom>23.1434</vUnCom>
+          <vProd>578.59</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1641.08</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

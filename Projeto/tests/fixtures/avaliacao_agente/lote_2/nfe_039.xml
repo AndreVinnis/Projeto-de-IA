@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260933444555000143550010000000781000000780" versao="4.00">
+      <ide>
+        <nNF>78</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-17T06:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>33444555000143</CNPJ>
+        <xNome>FRIGORIFICO GAMA COMERCIAL LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P18A</cProd>
+          <xProd>NUGGETS DE FRGO SEARA 300G</xProd>
+          <NCM>16023200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>24.0000</qCom>
+          <vUnCom>17.5289</vUnCom>
+          <vProd>420.69</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P21A</cProd>
+          <xProd>PERNIL SUIN AURORA 1KG</xProd>
+          <NCM>02032200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>7.0000</qCom>
+          <vUnCom>20.2127</vUnCom>
+          <vProd>141.49</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P08A</cProd>
+          <xProd>HAMB BOV SEARA 672G</xProd>
+          <NCM>16025000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>25.0000</qCom>
+          <vUnCom>28.4368</vUnCom>
+          <vProd>710.92</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P14A</cProd>
+          <xProd>PATINHO BOV FRIBOI 1KG</xProd>
+          <NCM>02023000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>17.0000</qCom>
+          <vUnCom>40.7213</vUnCom>
+          <vProd>692.26</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1965.36</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260933444555000143550010000000741000000740" versao="4.00">
+      <ide>
+        <nNF>74</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-16T10:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>33444555000143</CNPJ>
+        <xNome>FRIGORIFICO GAMA COMERCIAL LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P07A</cProd>
+          <xProd>QUEIJO MUSS FRIMESA 4KG</xProd>
+          <NCM>04061010</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>20.0000</qCom>
+          <vUnCom>39.0736</vUnCom>
+          <vProd>781.47</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P17A</cProd>
+          <xProd>PEIT DE PERU DEFUM SADIA 2KG</xProd>
+          <NCM>16022000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>9.0000</qCom>
+          <vUnCom>43.3709</vUnCom>
+          <vProd>390.34</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P11A</cProd>
+          <xProd>SALS HOT DOG PERDIGAO 3KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>31.0000</qCom>
+          <vUnCom>14.1864</vUnCom>
+          <vProd>439.78</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1611.59</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

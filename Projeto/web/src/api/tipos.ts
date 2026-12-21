@@ -217,6 +217,8 @@ export interface ResultadoNormalizacao {
   lotes_salvos?: number;
   produtos_canonicos_criados?: number;
   sugestoes_criadas?: number;
+  // Sugestões de origem "regra" (agente fora de "desligado"); sem chamada à IA.
+  sugestoes_regra?: number;
   itens_sem_resposta?: number;
   sugestoes_descartadas_marca?: number;
   itens_marcados_sem_sugestao?: number;

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260933444555000143550010000000821000000820" versao="4.00">
+      <ide>
+        <nNF>82</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-18T02:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>33444555000143</CNPJ>
+        <xNome>FRIGORIFICO GAMA COMERCIAL LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P10A</cProd>
+          <xProd>BACON DEFUM SADIA 1KG</xProd>
+          <NCM>02101900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>8.0000</qCom>
+          <vUnCom>37.6530</vUnCom>
+          <vProd>301.22</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P19A</cProd>
+          <xProd>SALAME ITAL PERDIGAO 500G</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>39.0000</qCom>
+          <vUnCom>25.6317</vUnCom>
+          <vProd>999.64</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1300.86</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

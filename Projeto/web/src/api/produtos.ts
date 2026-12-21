@@ -7,6 +7,7 @@ import type {
   ListaItensVinculados,
   ListaSugestoes,
   NormalizacaoEmAndamento,
+  OrigemSugestao,
   ProdutoCanonico,
   ResultadoRevisao,
   ResultadoRevisaoLote,
@@ -50,6 +51,7 @@ interface ParametrosListarSugestoes {
   categoria?: string;
   fornecedor?: string;
   busca?: string;
+  origem?: OrigemSugestao;
   limit?: number;
   offset?: number;
 }
@@ -60,6 +62,7 @@ export function listarSugestoes(params: ParametrosListarSugestoes): Promise<List
   if (params.categoria) query.set("categoria", params.categoria);
   if (params.fornecedor) query.set("fornecedor", params.fornecedor);
   if (params.busca) query.set("busca", params.busca);
+  if (params.origem) query.set("origem", params.origem);
   query.set("limit", String(params.limit ?? 20));
   query.set("offset", String(params.offset ?? 0));
   return get<ListaSugestoes>(`/api/produtos/sugestoes?${query.toString()}`);

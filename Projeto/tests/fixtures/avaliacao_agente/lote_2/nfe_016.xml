@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260922333444000162550010000000551000000550" versao="4.00">
+      <ide>
+        <nNF>55</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-12T11:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>22333444000162</CNPJ>
+        <xNome>ATACADO BETA COMERCIO LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P27A</cProd>
+          <xProd>SALS VIENA SEARA 3KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>34.0000</qCom>
+          <vUnCom>13.4261</vUnCom>
+          <vProd>456.49</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>456.49</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

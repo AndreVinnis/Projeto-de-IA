@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261044555666000124550010000001191000001190" versao="4.00">
+      <ide>
+        <nNF>119</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-25T19:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>44555666000124</CNPJ>
+        <xNome>COMERCIAL DELTA EIRELI</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P19I</cProd>
+          <xProd>SALAME ITAL PERDIGAO 500G</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>39.0000</qCom>
+          <vUnCom>27.3306</vUnCom>
+          <vProd>1065.89</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P04P</cProd>
+          <xProd>LING CALABRESA DEFUM SEARA 2KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>18.0000</qCom>
+          <vUnCom>26.0994</vUnCom>
+          <vProd>469.79</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P25I</cProd>
+          <xProd>CARNE MOIDA BOVINO FRIBOI 1KG</xProd>
+          <NCM>02023000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>25.0000</qCom>
+          <vUnCom>29.7941</vUnCom>
+          <vProd>744.85</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P02P</cProd>
+          <xProd>COXA E SOBRECX DE FRGO SEARA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>21.0000</qCom>
+          <vUnCom>12.9765</vUnCom>
+          <vProd>272.51</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>2553.04</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260811222333000181550010000000121000000120" versao="4.00">
+      <ide>
+        <nNF>12</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-08-03T12:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P14C</cProd>
+          <xProd>PATINHO BOVINO FRIBOI 1KG</xProd>
+          <NCM>02023000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>21.0000</qCom>
+          <vUnCom>40.6981</vUnCom>
+          <vProd>854.66</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P09C</cProd>
+          <xProd>COSTELA SUINO AURORA 1KG</xProd>
+          <NCM>02032900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>31.0000</qCom>
+          <vUnCom>20.5480</vUnCom>
+          <vProd>636.99</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P23C</cProd>
+          <xProd>LINGUICA FRESCAL REZENDE 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>20.0000</qCom>
+          <vUnCom>20.4419</vUnCom>
+          <vProd>408.84</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1900.49</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

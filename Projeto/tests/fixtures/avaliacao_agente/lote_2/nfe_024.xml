@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260933444555000143550010000000631000000630" versao="4.00">
+      <ide>
+        <nNF>63</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-14T03:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>33444555000143</CNPJ>
+        <xNome>FRIGORIFICO GAMA COMERCIAL LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P01A</cProd>
+          <xProd>PEIT DE FRGO SADIA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>14.0000</qCom>
+          <vUnCom>20.3348</vUnCom>
+          <vProd>284.69</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P23A</cProd>
+          <xProd>LING FRESCAL REZENDE 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>8.0000</qCom>
+          <vUnCom>19.7173</vUnCom>
+          <vProd>157.74</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P16A</cProd>
+          <xProd>LOMBO SUIN SEARA 1KG</xProd>
+          <NCM>02031200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>27.0000</qCom>
+          <vUnCom>24.3421</vUnCom>
+          <vProd>657.24</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1099.67</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

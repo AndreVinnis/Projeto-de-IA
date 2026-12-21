@@ -1,0 +1,245 @@
+{
+  "aviso": "Dados sintéticos. 'regra' = resolvido sem IA; 'ia' = vai ao modelo.",
+  "itens": [
+    {
+      "arquivo": "nfe_01.xml",
+      "descricao": "LING TOSC AURORA 5KG",
+      "desfecho": "regra",
+      "produto": "LINGUICA TOSCANA AURORA"
+    },
+    {
+      "arquivo": "nfe_01.xml",
+      "descricao": "LING CALAB DEFUM SEARA 2KG",
+      "desfecho": "regra",
+      "produto": "LINGUICA CALABRESA DEFUMADO SEARA"
+    },
+    {
+      "arquivo": "nfe_02.xml",
+      "descricao": "PRES COZ PERDIGAO 3KG",
+      "desfecho": "regra",
+      "produto": "PRESUNTO COZIDO PERDIGAO"
+    },
+    {
+      "arquivo": "nfe_02.xml",
+      "descricao": "MORT DEFUM FRIMESA 1KG",
+      "desfecho": "regra",
+      "produto": "MORTADELA DEFUMADO FRIMESA"
+    },
+    {
+      "arquivo": "nfe_03.xml",
+      "descricao": "QUEIJO MUSS FRIMESA 4KG",
+      "desfecho": "regra",
+      "produto": "QUEIJO MUSSARELA FRIMESA"
+    },
+    {
+      "arquivo": "nfe_03.xml",
+      "descricao": "HAMB BOV SEARA 672G",
+      "desfecho": "regra",
+      "produto": "HAMBURGUER BOVINO SEARA"
+    },
+    {
+      "arquivo": "nfe_04.xml",
+      "descricao": "COSTL SUIN AURORA 1KG",
+      "desfecho": "regra",
+      "produto": "COSTELA SUINO AURORA"
+    },
+    {
+      "arquivo": "nfe_04.xml",
+      "descricao": "BACON DEFUM SADIA 1KG",
+      "desfecho": "regra",
+      "produto": "BACON DEFUMADO SADIA"
+    },
+    {
+      "arquivo": "nfe_05.xml",
+      "descricao": "SALS HOT DOG PERDIGAO 3KG",
+      "desfecho": "regra",
+      "produto": "SALSICHA HOT DOG PERDIGAO"
+    },
+    {
+      "arquivo": "nfe_05.xml",
+      "descricao": "REQ CREM BATAVO 1KG",
+      "desfecho": "regra",
+      "produto": "REQUEIJAO CREMOSO BATAVO"
+    },
+    {
+      "arquivo": "nfe_06.xml",
+      "descricao": "MANT COM SAL BATAVO 500G",
+      "desfecho": "regra",
+      "produto": "MANTEIGA COM SAL BATAVO"
+    },
+    {
+      "arquivo": "nfe_06.xml",
+      "descricao": "PATINHO BOV FRIBOI 1KG",
+      "desfecho": "regra",
+      "produto": "PATINHO BOVINO FRIBOI"
+    },
+    {
+      "arquivo": "nfe_07.xml",
+      "descricao": "ACEM BOV FRIBOI 1KG",
+      "desfecho": "regra",
+      "produto": "ACEM BOVINO FRIBOI"
+    },
+    {
+      "arquivo": "nfe_07.xml",
+      "descricao": "LOMBO SUIN SEARA 1KG",
+      "desfecho": "regra",
+      "produto": "LOMBO SUINO SEARA"
+    },
+    {
+      "arquivo": "nfe_08.xml",
+      "descricao": "LING TOSC AURORA 5KG",
+      "desfecho": "regra",
+      "produto": "LINGUICA TOSCANA AURORA"
+    },
+    {
+      "arquivo": "nfe_08.xml",
+      "descricao": "LING CALAB DEFUM SEARA 2KG",
+      "desfecho": "regra",
+      "produto": "LINGUICA CALABRESA DEFUMADO SEARA"
+    },
+    {
+      "arquivo": "nfe_09.xml",
+      "descricao": "COXA E SOBRECOXA DE FRANGO SEARA 1KG",
+      "desfecho": "regra",
+      "produto": "COXA E SOBRECOXA DE FRANGO SEARA"
+    },
+    {
+      "arquivo": "nfe_09.xml",
+      "descricao": "QUEIJO MUSSARELA FRIMESA 4KG",
+      "desfecho": "regra",
+      "produto": "QUEIJO MUSSARELA FRIMESA"
+    },
+    {
+      "arquivo": "nfe_10.xml",
+      "descricao": "MORTADELA DEFUMADO FRIMESA 1KG",
+      "desfecho": "regra",
+      "produto": "MORTADELA DEFUMADO FRIMESA"
+    },
+    {
+      "arquivo": "nfe_10.xml",
+      "descricao": "SALSICHA HOT DOG PERDIGAO 3KG",
+      "desfecho": "regra",
+      "produto": "SALSICHA HOT DOG PERDIGAO"
+    },
+    {
+      "arquivo": "nfe_11.xml",
+      "descricao": "BACON DEFUMADO SADIA 1KG",
+      "desfecho": "regra",
+      "produto": "BACON DEFUMADO SADIA"
+    },
+    {
+      "arquivo": "nfe_11.xml",
+      "descricao": "ACEM BOVINO FRIBOI 1KG",
+      "desfecho": "regra",
+      "produto": "ACEM BOVINO FRIBOI"
+    },
+    {
+      "arquivo": "nfe_12.xml",
+      "descricao": "PATINHO BOVINO FRIBOI 1KG",
+      "desfecho": "regra",
+      "produto": "PATINHO BOVINO FRIBOI"
+    },
+    {
+      "arquivo": "nfe_12.xml",
+      "descricao": "LINGUICA TOSCANA AURORA 5KG",
+      "desfecho": "regra",
+      "produto": "LINGUICA TOSCANA AURORA"
+    },
+    {
+      "arquivo": "nfe_13.xml",
+      "descricao": "PEIT DE PERU DEFUM SADIA 2KG",
+      "desfecho": "ia",
+      "produto": "PEITO DE PERU DEFUMADO SADIA"
+    },
+    {
+      "arquivo": "nfe_13.xml",
+      "descricao": "NUGGETS DE FRGO SEARA 300G",
+      "desfecho": "ia",
+      "produto": "NUGGETS DE FRANGO SEARA"
+    },
+    {
+      "arquivo": "nfe_14.xml",
+      "descricao": "SALAME ITAL PERDIGAO 500G",
+      "desfecho": "ia",
+      "produto": "SALAME ITALIANO PERDIGAO"
+    },
+    {
+      "arquivo": "nfe_14.xml",
+      "descricao": "COXINHA DA ASA DE FRGO AURORA 1KG",
+      "desfecho": "ia",
+      "produto": "COXINHA DA ASA DE FRANGO AURORA"
+    },
+    {
+      "arquivo": "nfe_15.xml",
+      "descricao": "PERNIL SUIN AURORA 1KG",
+      "desfecho": "ia",
+      "produto": "PERNIL SUINO AURORA"
+    },
+    {
+      "arquivo": "nfe_15.xml",
+      "descricao": "FILE DE PEIT DE FRGO SADIA 1KG",
+      "desfecho": "ia",
+      "produto": "FILE DE PEITO DE FRANGO SADIA"
+    },
+    {
+      "arquivo": "nfe_16.xml",
+      "descricao": "LING FRESCAL REZENDE 5KG",
+      "desfecho": "ia",
+      "produto": "LINGUICA FRESCAL REZENDE"
+    },
+    {
+      "arquivo": "nfe_16.xml",
+      "descricao": "PRES DEFUM NOBRE 3KG",
+      "desfecho": "ia",
+      "produto": "PRESUNTO DEFUMADO NOBRE"
+    },
+    {
+      "arquivo": "nfe_17.xml",
+      "descricao": "PEITO DE PERU DEFUMADO SADIA 2KG",
+      "desfecho": "ia",
+      "produto": "PEITO DE PERU DEFUMADO SADIA"
+    },
+    {
+      "arquivo": "nfe_17.xml",
+      "descricao": "NUGGETS DE FRANGO SEARA 300G",
+      "desfecho": "ia",
+      "produto": "NUGGETS DE FRANGO SEARA"
+    },
+    {
+      "arquivo": "nfe_18.xml",
+      "descricao": "SALAME ITALIANO PERDIGAO 500G",
+      "desfecho": "ia",
+      "produto": "SALAME ITALIANO PERDIGAO"
+    },
+    {
+      "arquivo": "nfe_18.xml",
+      "descricao": "COXINHA DA ASA DE FRANGO AURORA 1KG",
+      "desfecho": "ia",
+      "produto": "COXINHA DA ASA DE FRANGO AURORA"
+    },
+    {
+      "arquivo": "nfe_19.xml",
+      "descricao": "PERNIL SUINO AURORA 1KG",
+      "desfecho": "ia",
+      "produto": "PERNIL SUINO AURORA"
+    },
+    {
+      "arquivo": "nfe_19.xml",
+      "descricao": "FILE DE PEITO DE FRANGO SADIA 1KG",
+      "desfecho": "ia",
+      "produto": "FILE DE PEITO DE FRANGO SADIA"
+    },
+    {
+      "arquivo": "nfe_20.xml",
+      "descricao": "LINGUICA FRESCAL REZENDE 5KG",
+      "desfecho": "ia",
+      "produto": "LINGUICA FRESCAL REZENDE"
+    },
+    {
+      "arquivo": "nfe_20.xml",
+      "descricao": "PRESUNTO DEFUMADO NOBRE 3KG",
+      "desfecho": "ia",
+      "produto": "PRESUNTO DEFUMADO NOBRE"
+    }
+  ]
+}

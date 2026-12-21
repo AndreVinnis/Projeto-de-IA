@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260911222333000181550010000000501000000500" versao="4.00">
+      <ide>
+        <nNF>50</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-11T10:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P29C</cProd>
+          <xProd>MANTEIGA SEM SAL BATAVO 500G</xProd>
+          <NCM>04051000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>34.0000</qCom>
+          <vUnCom>33.3876</vUnCom>
+          <vProd>1135.18</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P30C</cProd>
+          <xProd>PRESUNTO COZIDO FATIADO FRIMESA 1KG</xProd>
+          <NCM>16024900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>10.0000</qCom>
+          <vUnCom>28.7221</vUnCom>
+          <vProd>287.22</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1422.40</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

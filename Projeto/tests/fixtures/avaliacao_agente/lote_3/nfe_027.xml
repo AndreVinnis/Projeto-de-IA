@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261044555666000124550010000001091000001090" versao="4.00">
+      <ide>
+        <nNF>109</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-23T17:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>44555666000124</CNPJ>
+        <xNome>COMERCIAL DELTA EIRELI</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P23I</cProd>
+          <xProd>LINGUICA FRESCAL REZENDE 5KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>21.0000</qCom>
+          <vUnCom>21.3159</vUnCom>
+          <vProd>447.63</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P05P</cProd>
+          <xProd>PRES COZIDO PERDIGAO 3KG</xProd>
+          <NCM>16024900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>40.0000</qCom>
+          <vUnCom>28.5064</vUnCom>
+          <vProd>1140.26</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P10P</cProd>
+          <xProd>BACON DEFUMADO SADIA 1KG</xProd>
+          <NCM>02101900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>30.0000</qCom>
+          <vUnCom>39.1821</vUnCom>
+          <vProd>1175.46</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P02P</cProd>
+          <xProd>COXA E SOBRECX DE FRGO SEARA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>34.0000</qCom>
+          <vUnCom>13.2341</vUnCom>
+          <vProd>449.96</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>3213.31</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

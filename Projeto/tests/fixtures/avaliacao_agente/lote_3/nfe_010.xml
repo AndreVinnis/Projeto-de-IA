@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261022333444000162550010000000921000000920" versao="4.00">
+      <ide>
+        <nNF>92</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-20T04:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>22333444000162</CNPJ>
+        <xNome>ATACADO BETA COMERCIO LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P33A</cProd>
+          <xProd>REQ CREM FRIMESA 1KG</xProd>
+          <NCM>04061010</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>20.0000</qCom>
+          <vUnCom>16.8418</vUnCom>
+          <vProd>336.84</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P34A</cProd>
+          <xProd>HAMB BOV AURORA 672G</xProd>
+          <NCM>16025000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>9.0000</qCom>
+          <vUnCom>26.2949</vUnCom>
+          <vProd>236.65</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P35A</cProd>
+          <xProd>LOMBO SUIN DEFUM REZENDE 1KG</xProd>
+          <NCM>02101900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>13.0000</qCom>
+          <vUnCom>25.5854</vUnCom>
+          <vProd>332.61</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>906.10</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

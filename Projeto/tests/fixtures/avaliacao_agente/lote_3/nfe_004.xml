@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261011222333000181550010000000861000000860" versao="4.00">
+      <ide>
+        <nNF>86</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-18T22:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P38C</cProd>
+          <xProd>BACON COZIDO SEARA 1KG</xProd>
+          <NCM>02101900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>33.0000</qCom>
+          <vUnCom>35.3388</vUnCom>
+          <vProd>1166.18</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P40C</cProd>
+          <xProd>SALAME ITALIANO SEARA 500G</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>31.0000</qCom>
+          <vUnCom>24.6799</vUnCom>
+          <vProd>765.08</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1931.26</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

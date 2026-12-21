@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261211222333000181550010009100191009100190" versao="4.00">
+      <ide>
+        <nNF>9119</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-12-11T07:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P211</cProd>
+          <xProd>PERNIL SUINO AURORA 1KG</xProd>
+          <NCM>02032200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>33.0000</qCom>
+          <vUnCom>20.9092</vUnCom>
+          <vProd>690.00</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P222</cProd>
+          <xProd>FILE DE PEITO DE FRANGO SADIA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>17.0000</qCom>
+          <vUnCom>24.5419</vUnCom>
+          <vProd>417.21</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1107.21</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

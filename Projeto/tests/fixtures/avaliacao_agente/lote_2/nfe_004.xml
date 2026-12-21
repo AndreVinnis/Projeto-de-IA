@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260911222333000181550010000000431000000430" versao="4.00">
+      <ide>
+        <nNF>43</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-09T23:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P28C</cProd>
+          <xProd>PEITO DE FRANGO DEFUMADO NOBRE 1KG</xProd>
+          <NCM>16023200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>33.0000</qCom>
+          <vUnCom>27.5519</vUnCom>
+          <vProd>909.21</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P32C</cProd>
+          <xProd>COSTELA BOVINO FRIBOI 1KG</xProd>
+          <NCM>02012020</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>7.0000</qCom>
+          <vUnCom>28.2562</vUnCom>
+          <vProd>197.79</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P02C</cProd>
+          <xProd>COXA E SOBRECOXA DE FRANGO SEARA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>23.0000</qCom>
+          <vUnCom>13.1762</vUnCom>
+          <vProd>303.05</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>P29C</cProd>
+          <xProd>MANTEIGA SEM SAL BATAVO 500G</xProd>
+          <NCM>04051000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>20.0000</qCom>
+          <vUnCom>32.1511</vUnCom>
+          <vProd>643.02</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>2053.07</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

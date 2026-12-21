@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260933444555000143550010000000711000000710" versao="4.00">
+      <ide>
+        <nNF>71</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-15T19:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>33444555000143</CNPJ>
+        <xNome>FRIGORIFICO GAMA COMERCIAL LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P06A</cProd>
+          <xProd>MORT DEFUM FRIMESA 1KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>18.0000</qCom>
+          <vUnCom>15.9586</vUnCom>
+          <vProd>287.25</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P18A</cProd>
+          <xProd>NUGGETS DE FRGO SEARA 300G</xProd>
+          <NCM>16023200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>29.0000</qCom>
+          <vUnCom>16.0016</vUnCom>
+          <vProd>464.05</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P05A</cProd>
+          <xProd>PRES COZ PERDIGAO 3KG</xProd>
+          <NCM>16024900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>36.0000</qCom>
+          <vUnCom>28.6152</vUnCom>
+          <vProd>1030.15</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1781.45</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

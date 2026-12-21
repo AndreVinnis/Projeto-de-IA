@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260933444555000143550010000000681000000680" versao="4.00">
+      <ide>
+        <nNF>68</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-15T04:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>33444555000143</CNPJ>
+        <xNome>FRIGORIFICO GAMA COMERCIAL LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P09A</cProd>
+          <xProd>COSTL SUIN AURORA 1KG</xProd>
+          <NCM>02032900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>13.0000</qCom>
+          <vUnCom>19.2232</vUnCom>
+          <vProd>249.90</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P20A</cProd>
+          <xProd>COXINHA DA ASA DE FRGO AURORA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>39.0000</qCom>
+          <vUnCom>14.4477</vUnCom>
+          <vProd>563.46</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>813.36</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

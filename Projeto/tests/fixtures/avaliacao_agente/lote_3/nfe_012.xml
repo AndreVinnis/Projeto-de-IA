@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261022333444000162550010000000941000000940" versao="4.00">
+      <ide>
+        <nNF>94</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-20T14:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>22333444000162</CNPJ>
+        <xNome>ATACADO BETA COMERCIO LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P35A</cProd>
+          <xProd>LOMBO SUIN DEFUM REZENDE 1KG</xProd>
+          <NCM>02101900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>12.0000</qCom>
+          <vUnCom>26.1579</vUnCom>
+          <vProd>313.89</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P36A</cProd>
+          <xProd>SOBRECX DE FRGO SADIA 1KG</xProd>
+          <NCM>02071400</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>28.0000</qCom>
+          <vUnCom>11.8974</vUnCom>
+          <vProd>333.13</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>647.02</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

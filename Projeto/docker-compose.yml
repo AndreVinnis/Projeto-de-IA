@@ -55,7 +55,12 @@ services:
     # exato, o uvicorn pega o último endereço não confiável do header, que é
     # o que o Vite acrescenta. Nunca usar "*": com "*" o uvicorn 0.30 pega o
     # primeiro endereço do header, que o próprio cliente escolhe.
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --proxy-headers --forwarded-allow-ips ${FORWARDED_ALLOW_IPS:-172.28.70.10}
+    # Clone universitário: a cada início aplica as migrations e garante o
+    # administrador e o caso de demonstração (idempotente, não duplica).
+    command: >-
+      sh -c "alembic upgrade head &&
+      python -m app.scripts.garantir_demonstracao &&
+      exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --proxy-headers --forwarded-allow-ips ${FORWARDED_ALLOW_IPS:-172.28.70.10}"
     volumes:
       - .:/code
       - nfe_uploads:/tmp/nfe_uploads

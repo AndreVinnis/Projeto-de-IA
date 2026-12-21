@@ -1,0 +1,957 @@
+{
+  "abreviacoes": {
+    "BOV": "BOVINO",
+    "CALAB": "CALABRESA",
+    "COSTL": "COSTELA",
+    "COZ": "COZIDO",
+    "CREM": "CREMOSO",
+    "DEFUM": "DEFUMADO",
+    "FRGO": "FRANGO",
+    "HAMB": "HAMBURGUER",
+    "ITAL": "ITALIANO",
+    "LING": "LINGUICA",
+    "MANT": "MANTEIGA",
+    "MORT": "MORTADELA",
+    "MUSS": "MUSSARELA",
+    "PEIT": "PEITO",
+    "PRES": "PRESUNTO",
+    "REQ": "REQUEIJAO",
+    "SALS": "SALSICHA",
+    "SOBRECX": "SOBRECOXA",
+    "SUIN": "SUINO",
+    "TOSC": "TOSCANA"
+  },
+  "aviso": "Dados sintéticos gerados por tests/gerar_lote_avaliacao.py. Não há nota real aqui.",
+  "descricoes": {
+    "ACEM BOV FRIBOI 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P15"
+    },
+    "ACEM BOVINO FRIBOI 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        3
+      ],
+      "produto": "P15"
+    },
+    "BACON COZIDO SEARA 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        3
+      ],
+      "produto": "P38"
+    },
+    "BACON DEFUM SADIA 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        2
+      ],
+      "produto": "P10"
+    },
+    "BACON DEFUMADO SADIA 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        3
+      ],
+      "produto": "P10"
+    },
+    "BISTECA SUIN AURORA 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        2
+      ],
+      "produto": "P26"
+    },
+    "BISTECA SUINO AURORA 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P26"
+    },
+    "CARNE MOIDA BOV FRIBOI 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P25"
+    },
+    "CARNE MOIDA BOVINO FRIBOI 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P25"
+    },
+    "COSTELA BOVINO FRIBOI 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        2
+      ],
+      "produto": "P32"
+    },
+    "COSTELA SUIN AURORA 1KG": {
+      "estilo": "impar",
+      "lotes": [
+        3
+      ],
+      "produto": "P09"
+    },
+    "COSTELA SUINO AURORA 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        1
+      ],
+      "produto": "P09"
+    },
+    "COSTL BOVINO FRIBOI 1KG": {
+      "estilo": "par",
+      "lotes": [
+        3
+      ],
+      "produto": "P32"
+    },
+    "COSTL SUIN AURORA 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        1,
+        2
+      ],
+      "produto": "P09"
+    },
+    "COSTL SUINO AURORA 1KG": {
+      "estilo": "par",
+      "lotes": [
+        3
+      ],
+      "produto": "P09"
+    },
+    "COXA E SOBRECOXA DE FRANGO SEARA 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        2
+      ],
+      "produto": "P02"
+    },
+    "COXA E SOBRECX DE FRGO SEARA 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        1,
+        2,
+        3
+      ],
+      "produto": "P02"
+    },
+    "COXINHA DA ASA DE FRANGO AURORA 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        1
+      ],
+      "produto": "P20"
+    },
+    "COXINHA DA ASA DE FRGO AURORA 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P20"
+    },
+    "FILE DE PEIT DE FRGO SADIA 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P22"
+    },
+    "FILE DE PEITO DE FRANGO SADIA 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        1
+      ],
+      "produto": "P22"
+    },
+    "HAMB BOV AURORA 672G": {
+      "estilo": "abrev",
+      "lotes": [
+        3
+      ],
+      "produto": "P34"
+    },
+    "HAMB BOV SEARA 672G": {
+      "estilo": "abrev",
+      "lotes": [
+        1,
+        2
+      ],
+      "produto": "P08"
+    },
+    "HAMB BOVINO SEARA 672G": {
+      "estilo": "par",
+      "lotes": [
+        3
+      ],
+      "produto": "P08"
+    },
+    "HAMBURGUER BOVINO AURORA 672G": {
+      "estilo": "completo",
+      "lotes": [
+        3
+      ],
+      "produto": "P34"
+    },
+    "HAMBURGUER BOVINO SEARA 672G": {
+      "estilo": "completo",
+      "lotes": [
+        1
+      ],
+      "produto": "P08"
+    },
+    "LING CALAB DEFUM SEARA 2KG": {
+      "estilo": "abrev",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P04"
+    },
+    "LING CALABRESA DEFUM SEARA 2KG": {
+      "estilo": "par",
+      "lotes": [
+        3
+      ],
+      "produto": "P04"
+    },
+    "LING FRESCAL REZENDE 5KG": {
+      "estilo": "abrev",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P23"
+    },
+    "LING TOSC AURORA 5KG": {
+      "estilo": "abrev",
+      "lotes": [
+        1,
+        2,
+        3
+      ],
+      "produto": "P03"
+    },
+    "LING TOSCANA AURORA 5KG": {
+      "estilo": "par",
+      "lotes": [
+        3
+      ],
+      "produto": "P03"
+    },
+    "LING TOSCANA SEARA 5KG": {
+      "estilo": "par",
+      "lotes": [
+        3
+      ],
+      "produto": "P31"
+    },
+    "LINGUICA CALABRESA DEFUMADO SEARA 2KG": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        2
+      ],
+      "produto": "P04"
+    },
+    "LINGUICA FRESCAL REZENDE 5KG": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        3
+      ],
+      "produto": "P23"
+    },
+    "LINGUICA TOSC AURORA 5KG": {
+      "estilo": "impar",
+      "lotes": [
+        3
+      ],
+      "produto": "P03"
+    },
+    "LINGUICA TOSC SEARA 5KG": {
+      "estilo": "impar",
+      "lotes": [
+        3
+      ],
+      "produto": "P31"
+    },
+    "LINGUICA TOSCANA AURORA 5KG": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        2
+      ],
+      "produto": "P03"
+    },
+    "LINGUICA TOSCANA SEARA 5KG": {
+      "estilo": "completo",
+      "lotes": [
+        2
+      ],
+      "produto": "P31"
+    },
+    "LOMBO SUIN DEFUM REZENDE 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        3
+      ],
+      "produto": "P35"
+    },
+    "LOMBO SUIN SEARA 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        1,
+        2
+      ],
+      "produto": "P16"
+    },
+    "LOMBO SUINO DEFUMADO REZENDE 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        3
+      ],
+      "produto": "P35"
+    },
+    "LOMBO SUINO SEARA 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        3
+      ],
+      "produto": "P16"
+    },
+    "MANT COM SAL BATAVO 500G": {
+      "estilo": "abrev",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P13"
+    },
+    "MANT SEM SAL BATAVO 500G": {
+      "estilo": "par",
+      "lotes": [
+        3
+      ],
+      "produto": "P29"
+    },
+    "MANTEIGA COM SAL BATAVO 500G": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        3
+      ],
+      "produto": "P13"
+    },
+    "MANTEIGA SEM SAL BATAVO 500G": {
+      "estilo": "completo",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P29"
+    },
+    "MORT DEFUM FRIMESA 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P06"
+    },
+    "MORT DEFUMADO FRIMESA 1KG": {
+      "estilo": "par",
+      "lotes": [
+        3
+      ],
+      "produto": "P06"
+    },
+    "MORTADELA COZIDO NOBRE 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        3
+      ],
+      "produto": "P37"
+    },
+    "MORTADELA DEFUMADO FRIMESA 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        2
+      ],
+      "produto": "P06"
+    },
+    "NUGGETS DE FRANGO SEARA 300G": {
+      "estilo": "completo",
+      "lotes": [
+        1
+      ],
+      "produto": "P18"
+    },
+    "NUGGETS DE FRGO SEARA 300G": {
+      "estilo": "abrev",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P18"
+    },
+    "PATINHO BOV FRIBOI 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        1,
+        2
+      ],
+      "produto": "P14"
+    },
+    "PATINHO BOVINO FRIBOI 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        3
+      ],
+      "produto": "P14"
+    },
+    "PEIT DE FRGO DEFUM NOBRE 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        2
+      ],
+      "produto": "P28"
+    },
+    "PEIT DE FRGO DEFUMADO NOBRE 1KG": {
+      "estilo": "par",
+      "lotes": [
+        3
+      ],
+      "produto": "P28"
+    },
+    "PEIT DE FRGO SADIA 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        1,
+        2,
+        3
+      ],
+      "produto": "P01"
+    },
+    "PEIT DE PERU DEFUM SADIA 2KG": {
+      "estilo": "abrev",
+      "lotes": [
+        1,
+        2
+      ],
+      "produto": "P17"
+    },
+    "PEIT DE PERU DEFUMADO SADIA 2KG": {
+      "estilo": "par",
+      "lotes": [
+        3
+      ],
+      "produto": "P17"
+    },
+    "PEITO DE FRANGO DEFUMADO NOBRE 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        2
+      ],
+      "produto": "P28"
+    },
+    "PEITO DE FRANGO SADIA 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        2,
+        3
+      ],
+      "produto": "P01"
+    },
+    "PEITO DE PERU COZIDO PERDIGAO 2KG": {
+      "estilo": "completo",
+      "lotes": [
+        3
+      ],
+      "produto": "P39"
+    },
+    "PEITO DE PERU DEFUM SADIA 2KG": {
+      "estilo": "impar",
+      "lotes": [
+        3
+      ],
+      "produto": "P17"
+    },
+    "PEITO DE PERU DEFUMADO SADIA 2KG": {
+      "estilo": "completo",
+      "lotes": [
+        1
+      ],
+      "produto": "P17"
+    },
+    "PERNIL SUIN AURORA 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P21"
+    },
+    "PERNIL SUINO AURORA 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        3
+      ],
+      "produto": "P21"
+    },
+    "PRES COZ PERDIGAO 3KG": {
+      "estilo": "abrev",
+      "lotes": [
+        1,
+        2,
+        3
+      ],
+      "produto": "P05"
+    },
+    "PRES COZIDO FATIADO FRIMESA 1KG": {
+      "estilo": "par",
+      "lotes": [
+        3
+      ],
+      "produto": "P30"
+    },
+    "PRES COZIDO PERDIGAO 3KG": {
+      "estilo": "par",
+      "lotes": [
+        3
+      ],
+      "produto": "P05"
+    },
+    "PRES DEFUM NOBRE 3KG": {
+      "estilo": "abrev",
+      "lotes": [
+        2
+      ],
+      "produto": "P24"
+    },
+    "PRES DEFUMADO NOBRE 3KG": {
+      "estilo": "par",
+      "lotes": [
+        3
+      ],
+      "produto": "P24"
+    },
+    "PRESUNTO COZ PERDIGAO 3KG": {
+      "estilo": "impar",
+      "lotes": [
+        3
+      ],
+      "produto": "P05"
+    },
+    "PRESUNTO COZIDO FATIADO FRIMESA 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        2
+      ],
+      "produto": "P30"
+    },
+    "PRESUNTO COZIDO PERDIGAO 3KG": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        2
+      ],
+      "produto": "P05"
+    },
+    "PRESUNTO DEFUMADO NOBRE 3KG": {
+      "estilo": "completo",
+      "lotes": [
+        1
+      ],
+      "produto": "P24"
+    },
+    "QUEIJO MUSS FRIMESA 4KG": {
+      "estilo": "abrev",
+      "lotes": [
+        1,
+        2,
+        3
+      ],
+      "produto": "P07"
+    },
+    "QUEIJO MUSSARELA FRIMESA 4KG": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        3
+      ],
+      "produto": "P07"
+    },
+    "REQ CREM BATAVO 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        1,
+        2
+      ],
+      "produto": "P12"
+    },
+    "REQ CREM FRIMESA 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        3
+      ],
+      "produto": "P33"
+    },
+    "REQ CREMOSO BATAVO 1KG": {
+      "estilo": "par",
+      "lotes": [
+        3
+      ],
+      "produto": "P12"
+    },
+    "REQUEIJAO CREMOSO BATAVO 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        1
+      ],
+      "produto": "P12"
+    },
+    "REQUEIJAO CREMOSO FRIMESA 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        3
+      ],
+      "produto": "P33"
+    },
+    "SALAME ITAL PERDIGAO 500G": {
+      "estilo": "abrev",
+      "lotes": [
+        1,
+        2,
+        3
+      ],
+      "produto": "P19"
+    },
+    "SALAME ITALIANO PERDIGAO 500G": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        3
+      ],
+      "produto": "P19"
+    },
+    "SALAME ITALIANO SEARA 500G": {
+      "estilo": "completo",
+      "lotes": [
+        3
+      ],
+      "produto": "P40"
+    },
+    "SALS HOT DOG PERDIGAO 3KG": {
+      "estilo": "abrev",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P11"
+    },
+    "SALS VIENA SEARA 3KG": {
+      "estilo": "abrev",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P27"
+    },
+    "SALSICHA HOT DOG PERDIGAO 3KG": {
+      "estilo": "completo",
+      "lotes": [
+        1,
+        3
+      ],
+      "produto": "P11"
+    },
+    "SALSICHA VIENA SEARA 3KG": {
+      "estilo": "completo",
+      "lotes": [
+        2,
+        3
+      ],
+      "produto": "P27"
+    },
+    "SOBRECOXA DE FRANGO SADIA 1KG": {
+      "estilo": "completo",
+      "lotes": [
+        3
+      ],
+      "produto": "P36"
+    },
+    "SOBRECX DE FRGO SADIA 1KG": {
+      "estilo": "abrev",
+      "lotes": [
+        3
+      ],
+      "produto": "P36"
+    }
+  },
+  "produtos": {
+    "P01": {
+      "lote_de_origem": 1,
+      "marca": "SADIA",
+      "ncm": "02071400",
+      "nome": "PEITO DE FRANGO SADIA"
+    },
+    "P02": {
+      "lote_de_origem": 1,
+      "marca": "SEARA",
+      "ncm": "02071400",
+      "nome": "COXA E SOBRECOXA DE FRANGO SEARA"
+    },
+    "P03": {
+      "lote_de_origem": 1,
+      "marca": "AURORA",
+      "ncm": "16010000",
+      "nome": "LINGUICA TOSCANA AURORA"
+    },
+    "P04": {
+      "lote_de_origem": 1,
+      "marca": "SEARA",
+      "ncm": "16010000",
+      "nome": "LINGUICA CALABRESA DEFUMADO SEARA"
+    },
+    "P05": {
+      "lote_de_origem": 1,
+      "marca": "PERDIGAO",
+      "ncm": "16024900",
+      "nome": "PRESUNTO COZIDO PERDIGAO"
+    },
+    "P06": {
+      "lote_de_origem": 1,
+      "marca": "FRIMESA",
+      "ncm": "16010000",
+      "nome": "MORTADELA DEFUMADO FRIMESA"
+    },
+    "P07": {
+      "lote_de_origem": 1,
+      "marca": "FRIMESA",
+      "ncm": "04061010",
+      "nome": "QUEIJO MUSSARELA FRIMESA"
+    },
+    "P08": {
+      "lote_de_origem": 1,
+      "marca": "SEARA",
+      "ncm": "16025000",
+      "nome": "HAMBURGUER BOVINO SEARA"
+    },
+    "P09": {
+      "lote_de_origem": 1,
+      "marca": "AURORA",
+      "ncm": "02032900",
+      "nome": "COSTELA SUINO AURORA"
+    },
+    "P10": {
+      "lote_de_origem": 1,
+      "marca": "SADIA",
+      "ncm": "02101900",
+      "nome": "BACON DEFUMADO SADIA"
+    },
+    "P11": {
+      "lote_de_origem": 1,
+      "marca": "PERDIGAO",
+      "ncm": "16010000",
+      "nome": "SALSICHA HOT DOG PERDIGAO"
+    },
+    "P12": {
+      "lote_de_origem": 1,
+      "marca": "BATAVO",
+      "ncm": "04061010",
+      "nome": "REQUEIJAO CREMOSO BATAVO"
+    },
+    "P13": {
+      "lote_de_origem": 1,
+      "marca": "BATAVO",
+      "ncm": "04051000",
+      "nome": "MANTEIGA COM SAL BATAVO"
+    },
+    "P14": {
+      "lote_de_origem": 1,
+      "marca": "FRIBOI",
+      "ncm": "02023000",
+      "nome": "PATINHO BOVINO FRIBOI"
+    },
+    "P15": {
+      "lote_de_origem": 1,
+      "marca": "FRIBOI",
+      "ncm": "02023000",
+      "nome": "ACEM BOVINO FRIBOI"
+    },
+    "P16": {
+      "lote_de_origem": 1,
+      "marca": "SEARA",
+      "ncm": "02031200",
+      "nome": "LOMBO SUINO SEARA"
+    },
+    "P17": {
+      "lote_de_origem": 1,
+      "marca": "SADIA",
+      "ncm": "16022000",
+      "nome": "PEITO DE PERU DEFUMADO SADIA"
+    },
+    "P18": {
+      "lote_de_origem": 1,
+      "marca": "SEARA",
+      "ncm": "16023200",
+      "nome": "NUGGETS DE FRANGO SEARA"
+    },
+    "P19": {
+      "lote_de_origem": 1,
+      "marca": "PERDIGAO",
+      "ncm": "16010000",
+      "nome": "SALAME ITALIANO PERDIGAO"
+    },
+    "P20": {
+      "lote_de_origem": 1,
+      "marca": "AURORA",
+      "ncm": "02071400",
+      "nome": "COXINHA DA ASA DE FRANGO AURORA"
+    },
+    "P21": {
+      "lote_de_origem": 1,
+      "marca": "AURORA",
+      "ncm": "02032200",
+      "nome": "PERNIL SUINO AURORA"
+    },
+    "P22": {
+      "lote_de_origem": 1,
+      "marca": "SADIA",
+      "ncm": "02071400",
+      "nome": "FILE DE PEITO DE FRANGO SADIA"
+    },
+    "P23": {
+      "lote_de_origem": 1,
+      "marca": "REZENDE",
+      "ncm": "16010000",
+      "nome": "LINGUICA FRESCAL REZENDE"
+    },
+    "P24": {
+      "lote_de_origem": 1,
+      "marca": "NOBRE",
+      "ncm": "16024900",
+      "nome": "PRESUNTO DEFUMADO NOBRE"
+    },
+    "P25": {
+      "lote_de_origem": 2,
+      "marca": "FRIBOI",
+      "ncm": "02023000",
+      "nome": "CARNE MOIDA BOVINO FRIBOI"
+    },
+    "P26": {
+      "lote_de_origem": 2,
+      "marca": "AURORA",
+      "ncm": "02032900",
+      "nome": "BISTECA SUINO AURORA"
+    },
+    "P27": {
+      "lote_de_origem": 2,
+      "marca": "SEARA",
+      "ncm": "16010000",
+      "nome": "SALSICHA VIENA SEARA"
+    },
+    "P28": {
+      "lote_de_origem": 2,
+      "marca": "NOBRE",
+      "ncm": "16023200",
+      "nome": "PEITO DE FRANGO DEFUMADO NOBRE"
+    },
+    "P29": {
+      "lote_de_origem": 2,
+      "marca": "BATAVO",
+      "ncm": "04051000",
+      "nome": "MANTEIGA SEM SAL BATAVO"
+    },
+    "P30": {
+      "lote_de_origem": 2,
+      "marca": "FRIMESA",
+      "ncm": "16024900",
+      "nome": "PRESUNTO COZIDO FATIADO FRIMESA"
+    },
+    "P31": {
+      "lote_de_origem": 2,
+      "marca": "SEARA",
+      "ncm": "16010000",
+      "nome": "LINGUICA TOSCANA SEARA"
+    },
+    "P32": {
+      "lote_de_origem": 2,
+      "marca": "FRIBOI",
+      "ncm": "02012020",
+      "nome": "COSTELA BOVINO FRIBOI"
+    },
+    "P33": {
+      "lote_de_origem": 3,
+      "marca": "FRIMESA",
+      "ncm": "04061010",
+      "nome": "REQUEIJAO CREMOSO FRIMESA"
+    },
+    "P34": {
+      "lote_de_origem": 3,
+      "marca": "AURORA",
+      "ncm": "16025000",
+      "nome": "HAMBURGUER BOVINO AURORA"
+    },
+    "P35": {
+      "lote_de_origem": 3,
+      "marca": "REZENDE",
+      "ncm": "02101900",
+      "nome": "LOMBO SUINO DEFUMADO REZENDE"
+    },
+    "P36": {
+      "lote_de_origem": 3,
+      "marca": "SADIA",
+      "ncm": "02071400",
+      "nome": "SOBRECOXA DE FRANGO SADIA"
+    },
+    "P37": {
+      "lote_de_origem": 3,
+      "marca": "NOBRE",
+      "ncm": "16010000",
+      "nome": "MORTADELA COZIDO NOBRE"
+    },
+    "P38": {
+      "lote_de_origem": 3,
+      "marca": "SEARA",
+      "ncm": "02101900",
+      "nome": "BACON COZIDO SEARA"
+    },
+    "P39": {
+      "lote_de_origem": 3,
+      "marca": "PERDIGAO",
+      "ncm": "16022000",
+      "nome": "PEITO DE PERU COZIDO PERDIGAO"
+    },
+    "P40": {
+      "lote_de_origem": 3,
+      "marca": "SEARA",
+      "ncm": "16010000",
+      "nome": "SALAME ITALIANO SEARA"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261044555666000124550010000001351000001350" versao="4.00">
+      <ide>
+        <nNF>135</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-10-29T03:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>44555666000124</CNPJ>
+        <xNome>COMERCIAL DELTA EIRELI</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P06P</cProd>
+          <xProd>MORT DEFUMADO FRIMESA 1KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>27.0000</qCom>
+          <vUnCom>15.1793</vUnCom>
+          <vProd>409.84</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P05I</cProd>
+          <xProd>PRESUNTO COZ PERDIGAO 3KG</xProd>
+          <NCM>16024900</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>21.0000</qCom>
+          <vUnCom>29.2817</vUnCom>
+          <vProd>614.92</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>P07P</cProd>
+          <xProd>QUEIJO MUSSARELA FRIMESA 4KG</xProd>
+          <NCM>04061010</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>17.0000</qCom>
+          <vUnCom>39.9621</vUnCom>
+          <vProd>679.36</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1704.12</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

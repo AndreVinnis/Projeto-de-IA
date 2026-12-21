@@ -21,7 +21,7 @@ import { useCategoriasDoCaso } from "../../api/useCategoriasDoCaso";
 import { useAuth } from "../../auth/ContextoAuth";
 import { ehAdministrador } from "../../auth/papeis";
 import { ErroApi } from "../../api/cliente";
-import type { GrupoDescricao, TipoNota, ProdutoCanonico, ResultadoRevisao, StatusRevisao, SugestaoNormalizacao } from "../../api/tipos";
+import type { GrupoDescricao, OrigemSugestao, TipoNota, ProdutoCanonico, ResultadoRevisao, StatusRevisao, SugestaoNormalizacao } from "../../api/tipos";
 import { Badge, type StatusBadge } from "../../componentes/Badge";
 import { Botao } from "../../componentes/Botao";
 import { CampoTexto } from "../../componentes/CampoTexto";
@@ -32,10 +32,12 @@ import { SeletorProdutoCanonico } from "../../componentes/SeletorProdutoCanonico
 import { SeletorCategoria } from "../../componentes/SeletorCategoria";
 import { Tabela, type ColunaTabela } from "../../componentes/Tabela";
 import { useToast } from "../../componentes/Toast";
+import { AbaVocabulario } from "./AbaVocabulario";
+import { CardAgente } from "./CardAgente";
 import { ModalNormalizar } from "./ModalNormalizar";
 import estilos from "./Produtos.module.css";
 
-type Aba = "sugestoes" | "canonicos" | "descricoes";
+type Aba = "sugestoes" | "canonicos" | "descricoes" | "vocabulario";
 
 const ABAS_STATUS: { valor: StatusRevisao | "todos"; rotulo: string }[] = [
   { valor: "todos", rotulo: "Todos" },
@@ -55,6 +57,12 @@ const STATUS_PARA_ROTULO: Record<StatusRevisao, string> = {
   confirmado: "Aprovado",
   rejeitado: "Rejeitado",
 };
+
+const ORIGENS_FILTRO: { valor: OrigemSugestao | ""; rotulo: string }[] = [
+  { valor: "", rotulo: "Todas as origens" },
+  { valor: "regra", rotulo: "Regra" },
+  { valor: "ia", rotulo: "IA" },
+];
 
 const LIMITE_SUGESTOES = 20;
 const LIMITE_CANONICOS = 10;
@@ -188,13 +196,15 @@ export function Produtos() {
       notificar(`Falha na normalização: ${resultado?.motivo ?? "motivo desconhecido"}`, "erro");
     } else {
       const sugestoesCriadas = resultado?.sugestoes_criadas ?? 0;
+      const sugestoesRegra = resultado?.sugestoes_regra ?? 0;
       const marcados = resultado?.itens_marcados_sem_sugestao ?? 0;
       const comFiltro = resultado?.itens_aprovados_filtro !== undefined;
       const aprovados = resultado?.itens_aprovados_filtro ?? 0;
       const retidos = resultado?.itens_retidos_filtro ?? 0;
       notificar(
-        (sugestoesCriadas > 0
-          ? `Normalização concluída: ${sugestoesCriadas} sugestão(ões) criada(s) para revisão.`
+        (sugestoesCriadas > 0 || sugestoesRegra > 0
+          ? `Normalização concluída: ${sugestoesCriadas + sugestoesRegra} sugestão(ões) criada(s) para revisão` +
+            (sugestoesRegra > 0 ? `, ${sugestoesRegra} delas por regra, sem chamada à IA.` : ".")
           : comFiltro && aprovados === 0
             ? "Normalização concluída: nenhum item pendente parecido com os produtos informados."
             : "Normalização concluída: nenhum item pendente encontrado.") +
@@ -210,6 +220,8 @@ export function Produtos() {
     // Invalida também nas falhas: os lotes anteriores já foram salvos.
     queryClient.invalidateQueries({ queryKey: ["sugestoes", casoIdNumero] });
     queryClient.invalidateQueries({ queryKey: ["itens-sem-sugestao", casoIdNumero] });
+    queryClient.invalidateQueries({ queryKey: ["agente-metricas", casoIdNumero] });
+    queryClient.invalidateQueries({ queryKey: ["vocabulario", casoIdNumero] });
     queryClient.invalidateQueries({ queryKey: ["canonicos-categorias", casoIdNumero] });
     queryClient.invalidateQueries({ queryKey: ["canonicos-busca", casoIdNumero] });
     queryClient.invalidateQueries({ queryKey: ["canonicos-tabela", casoIdNumero] });
@@ -265,6 +277,8 @@ export function Produtos() {
         />
       )}
 
+      <CardAgente />
+
       <div className={estilos.tabs}>
         <button
           type="button"
@@ -287,9 +301,24 @@ export function Produtos() {
         >
           Itens por descrição
         </button>
+        <button
+          type="button"
+          className={`${estilos.tab} ${aba === "vocabulario" ? estilos.tabAtiva : ""}`}
+          onClick={() => setAba("vocabulario")}
+        >
+          Vocabulário
+        </button>
       </div>
 
-      {aba === "sugestoes" ? <AbaSugestoes /> : aba === "canonicos" ? <AbaCanonicos /> : <AbaDescricoes />}
+      {aba === "sugestoes" ? (
+        <AbaSugestoes />
+      ) : aba === "canonicos" ? (
+        <AbaCanonicos />
+      ) : aba === "vocabulario" ? (
+        <AbaVocabulario />
+      ) : (
+        <AbaDescricoes />
+      )}
 
       {normalizando && (
         <div className={estilos.avisoNormalizando} role="status">
@@ -324,6 +353,7 @@ function AbaSugestoes() {
   const [statusFiltro, setStatusFiltro] = useState<StatusRevisao | "todos">("pendente");
   const [categoriaFiltro, setCategoriaFiltro] = useState("");
   const [fornecedorFiltro, setFornecedorFiltro] = useState("");
+  const [origemFiltro, setOrigemFiltro] = useState<OrigemSugestao | "">("");
   const [buscaDigitada, setBuscaDigitada] = useState("");
   const [busca, setBusca] = useState("");
   const [offset, setOffset] = useState(0);
@@ -338,7 +368,7 @@ function AbaSugestoes() {
   const categorias = useCategoriasDoCaso(casoIdNumero).data ?? [];
 
   const sugestoes = useQuery({
-    queryKey: ["sugestoes", casoIdNumero, statusFiltro, categoriaFiltro, fornecedorFiltro, busca, offset],
+    queryKey: ["sugestoes", casoIdNumero, statusFiltro, categoriaFiltro, fornecedorFiltro, origemFiltro, busca, offset],
     queryFn: () =>
       listarSugestoes({
         clienteCasoId: casoIdNumero,
@@ -346,6 +376,7 @@ function AbaSugestoes() {
         categoria: categoriaFiltro || undefined,
         fornecedor: fornecedorFiltro || undefined,
         busca: busca || undefined,
+        origem: origemFiltro || undefined,
         limit: LIMITE_SUGESTOES,
         offset,
       }),
@@ -379,6 +410,9 @@ function AbaSugestoes() {
   async function invalidarSugestoes() {
     await queryClient.invalidateQueries({ queryKey: ["sugestoes", casoIdNumero] });
     await queryClient.invalidateQueries({ queryKey: ["itens-sem-sugestao", casoIdNumero] });
+    // Revisar muda o acerto do card e pode gerar regras propostas (gancho do agente, depois do commit).
+    await queryClient.invalidateQueries({ queryKey: ["agente-metricas", casoIdNumero] });
+    await queryClient.invalidateQueries({ queryKey: ["vocabulario", casoIdNumero] });
     await queryClient.invalidateQueries({ queryKey: ["canonicos-categorias", casoIdNumero] });
     await queryClient.invalidateQueries({ queryKey: ["canonicos-busca", casoIdNumero] });
     await queryClient.invalidateQueries({ queryKey: ["canonicos-tabela", casoIdNumero] });
@@ -483,10 +517,19 @@ function AbaSugestoes() {
     },
     {
       chave: "nome_canonico",
-      titulo: "Sugestão da IA",
+      titulo: "Sugestão",
       renderizar: (sugestao) => (
         <>
           <span className={estilos.pilula}>{sugestao.nome_canonico}</span>
+          <span
+            className={`${estilos.seloOrigem} ${sugestao.origem === "regra" ? estilos.seloRegra : estilos.seloIa}`}
+            title={sugestao.origem === "regra" ? "Sugerida por regra, sem chamada à IA" : "Sugerida pela IA"}
+          >
+            {sugestao.origem === "regra" ? "Regra" : "IA"}
+          </span>
+          {sugestao.origem === "regra" && sugestao.motivo_triagem && (
+            <div className={estilos.textoVinculado}>{sugestao.motivo_triagem}</div>
+          )}
           {sugestao.nome_canonico_vinculado && sugestao.nome_canonico_vinculado !== sugestao.nome_canonico && (
             <div className={estilos.textoVinculado}>Vinculado: {sugestao.nome_canonico_vinculado}</div>
           )}
@@ -584,6 +627,22 @@ function AbaSugestoes() {
           {categorias.map((categoria) => (
             <option key={categoria} value={categoria}>
               {categoria}
+            </option>
+          ))}
+        </select>
+
+        <select
+          className={estilos.selectNativo}
+          value={origemFiltro}
+          onChange={(evento) => {
+            setOrigemFiltro(evento.target.value as OrigemSugestao | "");
+            resetarPagina();
+          }}
+          aria-label="Filtrar por origem"
+        >
+          {ORIGENS_FILTRO.map((item) => (
+            <option key={item.valor} value={item.valor}>
+              {item.rotulo}
             </option>
           ))}
         </select>

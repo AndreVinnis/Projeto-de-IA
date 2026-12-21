@@ -1,0 +1,43 @@
+.previa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2) var(--espaco-3);
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.conflito {
+  color: var(--cor-erro);
+  font-weight: 600;
+}
+
+.seta {
+  color: var(--cor-texto-secundario);
+  margin: 0 4px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+}
+
+.mensagemConflito {
+  margin: 0;
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio-borda);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+  font-size: 13px;
+}
+
+.areaMotivo {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: inherit;
+  resize: vertical;
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35260911222333000181550010000000401000000400" versao="4.00">
+      <ide>
+        <nNF>40</nNF>
+        <serie>1</serie>
+        <dhEmi>2026-09-09T08:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>DISTRIBUIDORA ALFA LTDA</xNome>
+      </emit>
+      <dest>
+        <CNPJ>98765432000198</CNPJ>
+        <xNome>CLIENTE EXEMPLO LTDA</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>P28C</cProd>
+          <xProd>PEITO DE FRANGO DEFUMADO NOBRE 1KG</xProd>
+          <NCM>16023200</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>40.0000</qCom>
+          <vUnCom>30.0990</vUnCom>
+          <vProd>1203.96</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>P06C</cProd>
+          <xProd>MORTADELA DEFUMADO FRIMESA 1KG</xProd>
+          <NCM>16010000</NCM>
+          <CFOP>1102</CFOP>
+          <uCom>KG</uCom>
+          <qCom>32.0000</qCom>
+          <vUnCom>16.3802</vUnCom>
+          <vProd>524.17</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>1728.13</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>
