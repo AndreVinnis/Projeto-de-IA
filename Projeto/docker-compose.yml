@@ -72,6 +72,9 @@ services:
       # /docs e /openapi.json só em dev (default do app é desligado, ver
       # app/core/config.py::expor_docs_api).
       EXPOR_DOCS_API: "true"
+      # Clone universitário: agente ligado na apresentação (vale sobre o .env).
+      AGENTE_MODO: "ativo"
+      AGENTE_DISPARO: "automatico"
     depends_on:
       db:
         condition: service_healthy
@@ -88,6 +91,9 @@ services:
       - nfe_uploads:/tmp/nfe_uploads
     env_file:
       - .env
+    environment:
+      AGENTE_MODO: "ativo"
+      AGENTE_DISPARO: "automatico"
     depends_on:
       db:
         condition: service_healthy
